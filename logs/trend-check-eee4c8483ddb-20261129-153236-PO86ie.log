@@ -1,0 +1,78 @@
+2026-11-29T15:32:36+03:00
+eee4c8483ddb
+Project: /workspace/scratch/7c5debb1a04a/CMP625
+f73ca3171c4e4a32bb968a7f274561fb55f0983e
+ M ns3/src/aodv/model/aodv-neighbor-etx.cc
+ M ns3/src/aodv/model/aodv-neighbor-etx.h
+ M ns3/src/aodv/model/aodv-routing-protocol.cc
+ M ns3/src/aodv/model/aodv-routing-protocol.h
+?? logs/build-eee4c8483ddb-20261129-152937-vDkIEH.log
+?? logs/build-eee4c8483ddb-20261129-152937-vDkIEH.log.exit-status
+?? logs/trend-check-eee4c8483ddb-20261129-153236-PO86ie.log
+?? ns3/scratch/plr-trend-metric-check.cc
+?? results/trend-checkpoint/
+?? scripts/run-trend-check.sh
++ main
++ require_python310
++ /home/agent/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/bin/python3.10 -c '
+import sys
+if sys.version_info[:2] != (3, 10):
+    raise SystemExit("Use Python 3.10 for this baseline; set CMP625_PYTHON to its executable.")
+print(sys.version)
+'
+3.10.22 (main, Oct  9 2026, 15:21:30) [Clang 22.1.3 ]
++ mkdir -p /workspace/scratch/7c5debb1a04a/CMP625/results
++ local output
++++ hostname
++++ date +%Y%m%d-%H%M%S
+++ mktemp -d /workspace/scratch/7c5debb1a04a/CMP625/results/trend-eee4c8483ddb-20261129-153236-XXXXXX
++ output=/workspace/scratch/7c5debb1a04a/CMP625/results/trend-eee4c8483ddb-20261129-153236-GwyqIs
++ printf 'Results: %s\n' /workspace/scratch/7c5debb1a04a/CMP625/results/trend-eee4c8483ddb-20261129-153236-GwyqIs
+Results: /workspace/scratch/7c5debb1a04a/CMP625/results/trend-eee4c8483ddb-20261129-153236-GwyqIs
++ git -C /workspace/scratch/7c5debb1a04a/CMP625 rev-parse HEAD
++ cd /workspace/scratch/7c5debb1a04a/CMP625/ns3
++ cp NS3_COMMIT.txt UPSTREAM_COMMIT.txt /workspace/scratch/7c5debb1a04a/CMP625/results/trend-eee4c8483ddb-20261129-153236-GwyqIs/
++ /home/agent/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/bin/python3.10 waf build -j 8
++ /home/agent/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/bin/python3.10 waf --cwd=/workspace/scratch/7c5debb1a04a/CMP625/results/trend-eee4c8483ddb-20261129-153236-GwyqIs --run plr-trend-metric-check
++ sed -n '/^case,base,observed,expected$/,$p' /workspace/scratch/7c5debb1a04a/CMP625/results/trend-eee4c8483ddb-20261129-153236-GwyqIs/metric.log
+case,base,observed,expected
+one-sample,66,66,66
+two-samples,48,48,48
+same-instant-duplicate,48,48,48
+half-scale-decline,38,42,42
+steady-neighbor,38,38,38
+improving-neighbor,38,38,38
+capped-decline,32,40,40
+saturation,32,255,255
+latest-probe-recovery,26,26,26
+decline-before-gap,22,30,30
+stale-history,22,22,22
+first-after-gap,19,19,19
++ local name weight folder
++ for name in zero enabled
++ weight=0
++ [[ zero == enabled ]]
++ folder=/workspace/scratch/7c5debb1a04a/CMP625/results/trend-eee4c8483ddb-20261129-153236-GwyqIs/zero
++ mkdir /workspace/scratch/7c5debb1a04a/CMP625/results/trend-eee4c8483ddb-20261129-153236-GwyqIs/zero
++ local 'arguments=plr-diamond-check --ns3::aodv::RoutingProtocol::TrendWeight=0'
++ printf '%s\n' 'plr-diamond-check --ns3::aodv::RoutingProtocol::TrendWeight=0'
++ /home/agent/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/bin/python3.10 waf --cwd=/workspace/scratch/7c5debb1a04a/CMP625/results/trend-eee4c8483ddb-20261129-153236-GwyqIs/zero --run 'plr-diamond-check --ns3::aodv::RoutingProtocol::TrendWeight=0'
++ tail -2 /workspace/scratch/7c5debb1a04a/CMP625/results/trend-eee4c8483ddb-20261129-153236-GwyqIs/zero/console.log
+sent,received,fading_forwards,steady_forwards
+8,8,8,0
++ for name in zero enabled
++ weight=0
++ [[ enabled == enabled ]]
++ weight=8
++ folder=/workspace/scratch/7c5debb1a04a/CMP625/results/trend-eee4c8483ddb-20261129-153236-GwyqIs/enabled
++ mkdir /workspace/scratch/7c5debb1a04a/CMP625/results/trend-eee4c8483ddb-20261129-153236-GwyqIs/enabled
++ local 'arguments=plr-diamond-check --ns3::aodv::RoutingProtocol::TrendWeight=8'
++ printf '%s\n' 'plr-diamond-check --ns3::aodv::RoutingProtocol::TrendWeight=8'
++ /home/agent/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/bin/python3.10 waf --cwd=/workspace/scratch/7c5debb1a04a/CMP625/results/trend-eee4c8483ddb-20261129-153236-GwyqIs/enabled --run 'plr-diamond-check --ns3::aodv::RoutingProtocol::TrendWeight=8'
++ tail -2 /workspace/scratch/7c5debb1a04a/CMP625/results/trend-eee4c8483ddb-20261129-153236-GwyqIs/enabled/console.log
+sent,received,fading_forwards,steady_forwards
+8,8,0,8
++ /home/agent/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/bin/python3.10 - /workspace/scratch/7c5debb1a04a/CMP625/results/trend-eee4c8483ddb-20261129-153236-GwyqIs /workspace/scratch/7c5debb1a04a/CMP625/results/trend-checkpoint/upstream/forwarding.csv
+PASS: zero weight matches the original trace; enabling the penalty selects the steady relay.
+++ printf 'Stage exit code: %s\n' 0
+Stage exit code: 0

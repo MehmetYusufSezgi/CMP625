@@ -1,0 +1,6 @@
+Waf: Entering directory `/workspace/scratch/7c5debb1a04a/CMP625/ns3/build'
+Waf: Leaving directory `/workspace/scratch/7c5debb1a04a/CMP625/ns3/build'
+Build commands will be stored in build/compile_commands.json
+'build' finished successfully (2.098s)
+sent,received,fading_forwards,steady_forwards
+8,8,8,0

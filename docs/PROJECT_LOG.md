@@ -12,6 +12,8 @@ Keep this document updated after each project step discussed in this conversatio
 
 ## Current checkpoint
 
+29 November 2026: see Steps 18–19 for the implemented prototype, controlled two-relay result and latest run evidence. Earlier entries below preserve the decisions at the time.
+
 Restart update (2026-11-25): the user created a public Git repository at `/home/ekin/Desktop/cmp625/CMP625`. The work computer has now built the baseline successfully (2m5.072s) and passed the smoke test with 595/595 packets and exit status 0. The assistant's separate validation also passed. Preserve both sets of evidence. The source/scripts/logs/results have not yet been confirmed committed and pushed.
 
 - Proposal and both supplied archives inspected.
@@ -580,3 +582,33 @@ Results: /home/ekin/Desktop/cmp625/CMP625/results/multihop-ekin-20261127-073654-
 Outcome: all three case assertions passed; see per-case summary.csv, forwarding.csv and routing-tables.txt.
 
 The routing algorithm is unchanged. This checks one controlled topology, not loop freedom or performance under mobility.
+
+## Step 18 - Establish an original-protocol route-choice reference
+
+29 November 2026, separate validation machine, Python 3.10.22 and G++ 14.2.0. Starting revision `7205075` on `validation/route-audit`. A fresh clone and baseline build succeeded. The four-node scratch scenario was added before editing routing code. The tree at `f73ca31` captures that scenario with the original routing implementation.
+
+The source and destination can communicate through either of two relays. Both hops on path A receive a symmetric loss starting at 57 dB, rising by 3 dB each second from 9.9 through 16.9 seconds. Both hops on path B stay at 90 dB loss. Other pairs receive 300 dB loss. All radios use 20 dBm transmit power. Traffic starts at 15.5 seconds, after probe history has accumulated. Eight UDP packets are generated at 200 ms intervals. Seed and run are 1. Only the destination may reply to a route request in this fixture.
+
+Command from configured ns3 directory: `python3.10 waf --cwd=<empty-result-directory> --run plr-diamond-check`. The scratch program recorded eight deliveries and eight forwards via A. [Original per-packet trace](../results/trend-checkpoint/upstream/forwarding.csv) and [console](../results/trend-checkpoint/upstream/console.log).
+
+## Step 19 - Implement and test the probe-power trend
+
+Source revision `9e4c15f`. Each neighbor keeps its last three distinct-time probe power samples when the extension is enabled. The declining slope uses the oldest and latest of those samples. The most recent interval must also be declining. A gap longer than 2.5 probe intervals restarts the history, and stale history at lookup adds zero. The prototype normalizes the decline by 3 dB/s and clips to [0,1]. It adds the rounded weighted penalty to the existing integer link cost and saturates at 255. The routing attribute `TrendWeight` defaults to zero. The RREQ/RREP processing and packet formats retain the baseline implementation. The 3 dB/s scale, gap threshold and example weight of 8 are engineering choices for the demonstration.
+
+Commands: `bash scripts/build-baseline.sh`, `bash scripts/run-smoke.sh`, and `bash scripts/run-trend-check.sh` with `CMP625_PYTHON` set to the local Python 3.10 executable. The original smoke case still delivered 595/595. The trend script checked twelve metric cases, then reran the diamond at weights 0 and 8. The zero-weight trace matched the original in all eight sequence numbers, relay IDs and nanosecond forwarding times. At weight 8, all eight packets went through B. Both runs delivered eight. The data demonstrates a route-choice effect under controlled attenuation.
+
+During development a targeted Waf build of the new metric test used an outdated exported header and failed to find `ConfigureTrend`. A full `waf build` refreshed exported headers and passed. The repeatable runner includes that step. [Failed attempt and build evidence](../logs/trend-development-20261129). The first successful run used uncommitted edits. The dated run below repeated it from committed routing and scenario source.
+
+**Presentation checkpoint — approximately 50% by milestone judgment.** The earlier 30% covered provenance, reproducibility and baseline validation. The configurable metric, edge-case tests and controlled route-choice demonstration add approximately 20 percentage points. This checkpoint was run on a separate validation machine. A home-PC rerun can be recorded with the same script. Outstanding work includes the baseline route-reply freshness and self-route questions from Step 17, additional equivalence checks across inputs, Nomadic mobility traces, paired repeated trials, delivery/delay/control-overhead analysis and the final report. No mobility performance estimate is available yet.
+
+[Turkish presentation script, speaking questions and study plan](PRESENTATION_RECAP_TR.md).
+
+### Trend validation run on 2026-11-29T15:34:09+03:00
+
+Host `eee4c8483ddb`, source `9e4c15f`. Command `bash scripts/run-trend-check.sh`.
+
+Exit status `0`. [Run evidence](../results/trend-eee4c8483ddb-20261129-153400-fXuOka).
+
+zero (sent, received, fading forwards, steady forwards) `8,8,8,0`.
+
+enabled (sent, received, fading forwards, steady forwards) `8,8,0,8`.
