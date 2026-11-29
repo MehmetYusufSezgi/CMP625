@@ -22,6 +22,7 @@
 #include "aodv-neighbor-etx.h"
 #include "ns3/log.h"
 #include "ns3/simulator.h"
+#include <algorithm>
 #include <cmath>
 #include <stdint.h>
 
@@ -124,27 +125,68 @@ NeighborEtx::GotoNextTimeStampAndClearOldest ()
 bool 
 NeighborEtx::UpdateNeighborEtx (Ipv4Address addr, uint8_t lppTimeStamp, double power)
 {
-  std::map<Ipv4Address, Etx>::iterator i = m_neighborEtx.find (addr);
-  if (i == m_neighborEtx.end ())
+  Etx &entry = m_neighborEtx[addr];
+  entry.m_lppMyCnt10bMap |= (uint16_t)0x0001 << lppTimeStamp;
+  entry.m_rxPower = power;
+  if (m_trendWeight > 0)
     {
-      // No address, insert new entry
-      Etx etx;
-      etx.m_lppMyCnt10bMap = (uint16_t)0x0001 << lppTimeStamp;
-      etx.m_rxPower = power;
-      std::pair<std::map<Ipv4Address, Etx>::iterator, bool> result = m_neighborEtx.insert (std::make_pair (addr, etx));
-      return result.second;
+      RecordPower (entry, power);
     }
-  else
+  return true;
+}
+
+void
+NeighborEtx::ConfigureTrend (double weight, Time maxGap)
+{
+  m_trendWeight = weight;
+  m_maxGap = maxGap;
+}
+
+void
+NeighborEtx::RecordPower (Etx &entry, double power)
+{
+  const Time now = Simulator::Now ();
+  if (entry.sampleCount > 0)
     {
-      // Address found, update existing entry
-      (i->second.m_lppMyCnt10bMap) |= ((uint16_t)0x0001 << lppTimeStamp);
-      i->second.m_rxPower = power;
-      return true;
+      const Time gap = now - entry.samples[entry.sampleCount - 1].time;
+      if (gap.IsZero ())
+        {
+          return; // Multiple receptions at one instant do not supply a slope.
+        }
+      if (gap > m_maxGap)
+        {
+          entry.sampleCount = 0;
+        }
     }
+  if (entry.sampleCount == entry.samples.size ())
+    {
+      std::move (entry.samples.begin () + 1, entry.samples.end (), entry.samples.begin ());
+      --entry.sampleCount;
+    }
+  entry.samples[entry.sampleCount++] = {now, power};
+}
+
+double
+NeighborEtx::TrendPenalty (const Etx &entry) const
+{
+  if (entry.sampleCount < entry.samples.size ())
+    {
+      return 0;
+    }
+  const auto &first = entry.samples.front ();
+  const auto &previous = entry.samples[1];
+  const auto &last = entry.samples.back ();
+  if (Simulator::Now () - last.time > m_maxGap || last.power >= previous.power)
+    {
+      return 0;
+    }
+  // Three-sample average decline, normalized by the prototype scale of 3 dB/s.
+  const double decline = (first.power - last.power) / (last.time - first.time).GetSeconds ();
+  return std::min (1.0, std::max (0.0, decline / 3.0));
 }
 
 uint8_t
-NeighborEtx::CalculateBinaryShiftedEtx (Etx etxStruct) const
+NeighborEtx::CalculateBinaryShiftedEtx (const Etx &etxStruct) const
 {
   uint8_t etx = EtxMaxValue ();
   if (Lpp10bMapToCnt (etxStruct.m_lppMyCnt10bMap)!=0)
@@ -163,6 +205,10 @@ NeighborEtx::CalculateBinaryShiftedEtx (Etx etxStruct) const
         x = std::abs (etxStruct.m_rxPower);
       }
       double etxd = std::round (m_b * std::log10 (10.0 / (double)Lpp10bMapToCnt (etxStruct.m_lppMyCnt10bMap) * (1.0+m_a*x) ));
+      if (m_trendWeight > 0)
+        {
+          etxd += std::round (m_trendWeight * TrendPenalty (etxStruct));
+        }
       if (etxd < EtxMaxValue ())
         {
           etx = (uint8_t) etxd;

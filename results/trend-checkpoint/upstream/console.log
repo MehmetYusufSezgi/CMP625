@@ -1,0 +1,93 @@
+Waf: Entering directory `/workspace/scratch/7c5debb1a04a/CMP625/ns3/build'
+[1723/1767] Compiling scratch/multi-run-power.cc
+[1724/1767] Compiling scratch/scratch-simulator.cc
+[1726/1767] Compiling scratch/plr-chain-check.cc
+In file included from ./ns3/core-module.h:72,
+                 from ../scratch/scratch-simulator.cc:17:
+./ns3/simulation-singleton.h:81:26: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+   81 |   SimulationSingleton<T> (void);
+      |                          ^
+./ns3/simulation-singleton.h:81:26: note: remove the ‘< >’
+./ns3/simulation-singleton.h:84:26: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+   84 |   SimulationSingleton<T> (const SimulationSingleton<T> &);
+      |                          ^
+./ns3/simulation-singleton.h:84:26: note: remove the ‘< >’
+
+[1734/1767] Linking build/scratch/scratch-simulator
+In file included from ./ns3/core-module.h:72,
+                 from ../scratch/plr-chain-check.cc:2:
+./ns3/simulation-singleton.h:81:26: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+   81 |   SimulationSingleton<T> (void);
+      |                          ^
+./ns3/simulation-singleton.h:81:26: note: remove the ‘< >’
+./ns3/simulation-singleton.h:84:26: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+   84 |   SimulationSingleton<T> (const SimulationSingleton<T> &);
+      |                          ^
+./ns3/simulation-singleton.h:84:26: note: remove the ‘< >’
+In file included from ./ns3/address-utils.h:24,
+                 from ./ns3/network-module.h:10,
+                 from ../scratch/plr-chain-check.cc:3:
+./ns3/ipv4-address.h:404:37: warning: ‘template<class _Arg, class _Result> struct std::unary_function’ is deprecated [-Wdeprecated-declarations]
+  404 | class Ipv4AddressHash : public std::unary_function<Ipv4Address, size_t> {
+      |                                     ^~~~~~~~~~~~~~
+In file included from /usr/include/c++/14/string:49,
+                 from /usr/include/c++/14/bits/locale_classes.h:40,
+                 from /usr/include/c++/14/bits/ios_base.h:41,
+                 from /usr/include/c++/14/ios:44,
+                 from /usr/include/c++/14/ostream:40,
+                 from /usr/include/c++/14/iostream:41,
+                 from ./ns3/fatal-error.h:24,
+                 from ./ns3/abort.h:24,
+                 from ./ns3/core-module.h:10:
+/usr/include/c++/14/bits/stl_function.h:117:12: note: declared here
+  117 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+In file included from ./ns3/address-utils.h:25:
+./ns3/ipv6-address.h:618:37: warning: ‘template<class _Arg, class _Result> struct std::unary_function’ is deprecated [-Wdeprecated-declarations]
+  618 | class Ipv6AddressHash : public std::unary_function<Ipv6Address, size_t>
+      |                                     ^~~~~~~~~~~~~~
+/usr/include/c++/14/bits/stl_function.h:117:12: note: declared here
+  117 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+
+[1735/1767] Linking build/scratch/plr-chain-check
+In file included from ./ns3/core-module.h:72,
+                 from ../scratch/multi-run-power.cc:26:
+./ns3/simulation-singleton.h:81:26: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+   81 |   SimulationSingleton<T> (void);
+      |                          ^
+./ns3/simulation-singleton.h:81:26: note: remove the ‘< >’
+./ns3/simulation-singleton.h:84:26: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+   84 |   SimulationSingleton<T> (const SimulationSingleton<T> &);
+      |                          ^
+./ns3/simulation-singleton.h:84:26: note: remove the ‘< >’
+In file included from ./ns3/address-utils.h:24,
+                 from ./ns3/network-module.h:10,
+                 from ../scratch/multi-run-power.cc:27:
+./ns3/ipv4-address.h:404:37: warning: ‘template<class _Arg, class _Result> struct std::unary_function’ is deprecated [-Wdeprecated-declarations]
+  404 | class Ipv4AddressHash : public std::unary_function<Ipv4Address, size_t> {
+      |                                     ^~~~~~~~~~~~~~
+In file included from /usr/include/c++/14/string:49,
+                 from /usr/include/c++/14/bits/locale_classes.h:40,
+                 from /usr/include/c++/14/bits/ios_base.h:41,
+                 from /usr/include/c++/14/ios:44,
+                 from /usr/include/c++/14/istream:40,
+                 from /usr/include/c++/14/fstream:40,
+                 from ../scratch/multi-run-power.cc:23:
+/usr/include/c++/14/bits/stl_function.h:117:12: note: declared here
+  117 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+In file included from ./ns3/address-utils.h:25:
+./ns3/ipv6-address.h:618:37: warning: ‘template<class _Arg, class _Result> struct std::unary_function’ is deprecated [-Wdeprecated-declarations]
+  618 | class Ipv6AddressHash : public std::unary_function<Ipv6Address, size_t>
+      |                                     ^~~~~~~~~~~~~~
+/usr/include/c++/14/bits/stl_function.h:117:12: note: declared here
+  117 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+
+[1744/1767] Linking build/scratch/multi-run-power
+Waf: Leaving directory `/workspace/scratch/7c5debb1a04a/CMP625/ns3/build'
+Build commands will be stored in build/compile_commands.json
+'build' finished successfully (6.265s)
+sent,received,fading_forwards,steady_forwards
+8,8,8,0

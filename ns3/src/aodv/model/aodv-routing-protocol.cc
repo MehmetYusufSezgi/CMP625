@@ -314,6 +314,10 @@ RoutingProtocol::GetTypeId (void)
                    TimeValue (Seconds (1)),
                    MakeTimeAccessor (&RoutingProtocol::m_lppInterval),
                    MakeTimeChecker ())
+    .AddAttribute ("TrendWeight", "Maximum added link cost for declining probe power.",
+                   DoubleValue (0.0),
+                   MakeDoubleAccessor (&RoutingProtocol::m_trendWeight),
+                   MakeDoubleChecker<double> (0.0, 255.0))
     .AddAttribute ("Alpha", "ETX parmeter alpha.", /*etx*/
                    DoubleValue (0.05),
                    MakeDoubleAccessor (&RoutingProtocol::m_a),
@@ -403,6 +407,7 @@ RoutingProtocol::Start ()
   if (m_enableEtx) /*etx*/
     {
       m_nbEtx.SetCoeficients (m_a, m_b);
+      m_nbEtx.ConfigureTrend (m_trendWeight, Seconds (2.5 * m_lppInterval.GetSeconds ()));
     }  
 }
 

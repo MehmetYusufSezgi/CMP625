@@ -265,6 +265,7 @@ private:
   /// ETX for neighbors
   NeighborEtx m_nbEtx; /*etx*/
   double m_a, m_b;
+  double m_trendWeight;
   
 private:
   /// Start protocol operation

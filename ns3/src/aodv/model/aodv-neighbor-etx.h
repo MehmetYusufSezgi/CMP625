@@ -22,7 +22,9 @@
 #ifndef AODVNEIGHBORETX_H
 #define AODVNEIGHBORETX_H
 
+#include <array>
 #include <map>
+#include "ns3/nstime.h"
 #include "ns3/ipv4-address.h"
 #include "ns3/aodv-packet.h"
 
@@ -39,6 +41,13 @@ public:
   {
     uint16_t m_lppMyCnt10bMap;
     double m_rxPower;
+    struct Sample
+    {
+      Time time;
+      double power;
+    };
+    std::array<Sample, 3> samples{};
+    unsigned int sampleCount = 0;
     Etx () : m_lppMyCnt10bMap (0), m_rxPower (0.0) {}
   };
   
@@ -63,11 +72,16 @@ public:
     m_neighborEtx.clear ();
   }
   void SetCoeficients (double a, double b) { m_a = a; m_b = b; }
+  void ConfigureTrend (double weight, Time maxGap);
 private:
+  double m_trendWeight = 0;
+  Time m_maxGap;
+  void RecordPower (Etx &entry, double power);
+  double TrendPenalty (const Etx &entry) const;
   std::map<Ipv4Address, Etx> m_neighborEtx;
   uint8_t m_lppTimeStamp; // has to be incremented every lpp time period; holds last 10 events  
   
-  uint8_t CalculateBinaryShiftedEtx (struct Etx etxStruct) const;
+  uint8_t CalculateBinaryShiftedEtx (const Etx &etxStruct) const;
   uint8_t Lpp10bMapToCnt (uint16_t lpp10bMap) const;
   void GotoNextLppTimeStamp ();
   static uint8_t CalculateNextLppTimeStamp (uint8_t currTimeStamp);
