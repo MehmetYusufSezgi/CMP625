@@ -612,3 +612,13 @@ Exit status `0`. [Run evidence](../results/trend-eee4c8483ddb-20261129-153400-fX
 zero (sent, received, fading forwards, steady forwards) `8,8,8,0`.
 
 enabled (sent, received, fading forwards, steady forwards) `8,8,0,8`.
+
+### Trend validation run on 2026-11-29T15:42:35+03:00
+
+Host `yusuf`, source `0f7d738`. Command `bash scripts/run-trend-check.sh`.
+
+Exit status `0`. [Run evidence](../results/trend-yusuf-20261129-154228-Ou5bRz).
+
+zero (sent, received, fading forwards, steady forwards) `8,8,8,0`.
+
+enabled (sent, received, fading forwards, steady forwards) `8,8,0,8`.
