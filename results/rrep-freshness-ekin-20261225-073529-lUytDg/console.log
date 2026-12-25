@@ -1,0 +1,1112 @@
+Waf: Entering directory `/home/ekin/Desktop/cmp625/CMP625/ns3/build'
+[1729/1771] Compiling scratch/plr-rrep-freshness-check.cc
+[1731/1771] Compiling scratch/multi-run-power.cc
+[1739/1771] Linking build/scratch/plr-rrep-freshness-check
+[1771/1771] Linking build/scratch/multi-run-power
+Waf: Leaving directory `/home/ekin/Desktop/cmp625/CMP625/ns3/build'
+Build commands will be stored in build/compile_commands.json
+'build' finished successfully (3.664s)
++0.000000000s -1 [node 0] AodvRoutingProtocol:NotifyAddAddress(0x58810cdff5c0, " interface ", 1, " address ", m_local=10.2.0.1; m_mask=255.255.255.0; m_broadcast=10.2.0.255; m_scope=2; m_secondary=0)
++0.000000000s -1 [node 0] AodvRoutingProtocol:NotifyInterfaceUp(0x58810cdff5c0, 10.2.0.1)
++0.000000000s -1 [node 1] AodvRoutingProtocol:NotifyAddAddress(0x58810cdf6470, " interface ", 1, " address ", m_local=10.2.0.2; m_mask=255.255.255.0; m_broadcast=10.2.0.255; m_scope=2; m_secondary=0)
++0.000000000s -1 [node 1] AodvRoutingProtocol:NotifyInterfaceUp(0x58810cdf6470, 10.2.0.2)
++0.000000000s -1 [node 2] AodvRoutingProtocol:NotifyAddAddress(0x58810cdf28a0, " interface ", 1, " address ", m_local=10.2.0.3; m_mask=255.255.255.0; m_broadcast=10.2.0.255; m_scope=2; m_secondary=0)
++0.000000000s -1 [node 2] AodvRoutingProtocol:NotifyInterfaceUp(0x58810cdf28a0, 10.2.0.3)
++0.000000000s 0 [node 0] AodvRoutingProtocol:DoInitialize(0x58810cdff5c0)
++0.000000000s 0 [node 0] LPP timer starting at time 63ms
++0.000000000s 1 [node 1] AodvRoutingProtocol:DoInitialize(0x58810cdf6470)
++0.000000000s 1 [node 1] LPP timer starting at time 49ms
++0.000000000s 2 [node 2] AodvRoutingProtocol:DoInitialize(0x58810cdf28a0)
++0.000000000s 2 [node 2] LPP timer starting at time 89ms
++0.000000000s -1 [node 0] AodvRoutingProtocol:Start(0x58810cdff5c0)
++0.000000000s -1 [node 1] AodvRoutingProtocol:Start(0x58810cdf6470)
++0.000000000s -1 [node 2] AodvRoutingProtocol:Start(0x58810cdf28a0)
++0.049000000s 1 [node 1] AodvRoutingProtocol:LppTimerExpire(0x58810cdf6470)
++0.049000000s 1 [node 1] AodvRoutingProtocol:SendLpp(0x58810cdf6470)
++0.053871333s 0 [node 0] AodvRoutingProtocol:RouteInput(0x58810cdff5c0, 0, 10.2.0.255, 03-06-00:00:00:00:00:01)
++0.053871333s 0 [node 0] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdff5c0, 10.2.0.2)
++0.053871333s 0 [node 0] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdff5c0, 10.2.0.2, +3000000000.0ns)
++0.053871333s 0 [node 0] Broadcast local delivery to 10.2.0.1
++0.053871333s 0 [node 0] AodvRoutingProtocol:RecvAodv(0x58810cdff5c0, 0x58810cd7a960)
++0.053871333s 0 [node 0] AODV node 0x58810cdff5c0 received a AODV packet from 10.2.0.2 to 10.2.0.1
++0.053871333s 0 [node 0] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdff5c0, "sender ", 10.2.0.2, " receiver ", 10.2.0.1)
++0.053871333s 0 [node 0] AodvRoutingProtocol:RecvLpp(0x58810cdff5c0)
++0.053871333s 2 [node 2] AodvRoutingProtocol:RouteInput(0x58810cdf28a0, 0, 10.2.0.255, 03-06-00:00:00:00:00:03)
++0.053871333s 2 [node 2] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf28a0, 10.2.0.2)
++0.053871333s 2 [node 2] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf28a0, 10.2.0.2, +3000000000.0ns)
++0.053871333s 2 [node 2] Broadcast local delivery to 10.2.0.3
++0.053871333s 2 [node 2] AodvRoutingProtocol:RecvAodv(0x58810cdf28a0, 0x58810cdd37b0)
++0.053871333s 2 [node 2] AODV node 0x58810cdf28a0 received a AODV packet from 10.2.0.2 to 10.2.0.3
++0.053871333s 2 [node 2] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf28a0, "sender ", 10.2.0.2, " receiver ", 10.2.0.3)
++0.053871333s 2 [node 2] AodvRoutingProtocol:RecvLpp(0x58810cdf28a0)
++0.063000000s 0 [node 0] AodvRoutingProtocol:LppTimerExpire(0x58810cdff5c0)
++0.063000000s 0 [node 0] AodvRoutingProtocol:SendLpp(0x58810cdff5c0)
++0.068568333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 3, 10.2.0.255, 03-06-00:00:00:00:00:02)
++0.068568333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.1)
++0.068568333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.1, +3000000000.0ns)
++0.068568333s 1 [node 1] Broadcast local delivery to 10.2.0.2
++0.068568333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1d10)
++0.068568333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.1 to 10.2.0.2
++0.068568333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.1, " receiver ", 10.2.0.2)
++0.068568333s 1 [node 1] AodvRoutingProtocol:RecvLpp(0x58810cdf6470)
++0.089000000s 2 [node 2] AodvRoutingProtocol:LppTimerExpire(0x58810cdf28a0)
++0.089000000s 2 [node 2] AodvRoutingProtocol:SendLpp(0x58810cdf28a0)
++0.090069333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 6, 10.2.0.255, 03-06-00:00:00:00:00:02)
++0.090069333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.3)
++0.090069333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.3, +3000000000.0ns)
++0.090069333s 1 [node 1] Broadcast local delivery to 10.2.0.2
++0.090069333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1d10)
++0.090069333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.3 to 10.2.0.2
++0.090069333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.3, " receiver ", 10.2.0.2)
++0.090069333s 1 [node 1] AodvRoutingProtocol:RecvLpp(0x58810cdf6470)
++1.000000000s -1 [node 0] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdff5c0)
++1.000000000s -1 [node 0] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdff5c0)
++1.000000000s -1 [node 1] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdf6470)
++1.000000000s -1 [node 1] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdf6470)
++1.000000000s -1 [node 2] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdf28a0)
++1.000000000s -1 [node 2] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdf28a0)
++1.049000000s 1 [node 1] AodvRoutingProtocol:LppTimerExpire(0x58810cdf6470)
++1.049000000s 1 [node 1] AodvRoutingProtocol:SendLpp(0x58810cdf6470)
++1.057609333s 0 [node 0] AodvRoutingProtocol:RouteInput(0x58810cdff5c0, 9, 10.2.0.255, 03-06-00:00:00:00:00:01)
++1.057609333s 0 [node 0] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdff5c0, 10.2.0.2)
++1.057609333s 0 [node 0] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdff5c0, 10.2.0.2, +3000000000.0ns)
++1.057609333s 0 [node 0] Updating VALID route
++1.057609333s 0 [node 0] Broadcast local delivery to 10.2.0.1
++1.057609333s 0 [node 0] AodvRoutingProtocol:RecvAodv(0x58810cdff5c0, 0x58810cd7a960)
++1.057609333s 0 [node 0] AODV node 0x58810cdff5c0 received a AODV packet from 10.2.0.2 to 10.2.0.1
++1.057609333s 0 [node 0] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdff5c0, "sender ", 10.2.0.2, " receiver ", 10.2.0.1)
++1.057609333s 0 [node 0] AodvRoutingProtocol:RecvLpp(0x58810cdff5c0)
++1.057609333s 2 [node 2] AodvRoutingProtocol:RouteInput(0x58810cdf28a0, 9, 10.2.0.255, 03-06-00:00:00:00:00:03)
++1.057609333s 2 [node 2] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf28a0, 10.2.0.2)
++1.057609333s 2 [node 2] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf28a0, 10.2.0.2, +3000000000.0ns)
++1.057609333s 2 [node 2] Updating VALID route
++1.057609333s 2 [node 2] Broadcast local delivery to 10.2.0.3
++1.057609333s 2 [node 2] AodvRoutingProtocol:RecvAodv(0x58810cdf28a0, 0x58810cdd37b0)
++1.057609333s 2 [node 2] AODV node 0x58810cdf28a0 received a AODV packet from 10.2.0.2 to 10.2.0.3
++1.057609333s 2 [node 2] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf28a0, "sender ", 10.2.0.2, " receiver ", 10.2.0.3)
++1.057609333s 2 [node 2] AodvRoutingProtocol:RecvLpp(0x58810cdf28a0)
++1.063000000s 0 [node 0] AodvRoutingProtocol:LppTimerExpire(0x58810cdff5c0)
++1.063000000s 0 [node 0] AodvRoutingProtocol:SendLpp(0x58810cdff5c0)
++1.070073333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 12, 10.2.0.255, 03-06-00:00:00:00:00:02)
++1.070073333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.1)
++1.070073333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.1, +3000000000.0ns)
++1.070073333s 1 [node 1] Updating VALID route
++1.070073333s 1 [node 1] Broadcast local delivery to 10.2.0.2
++1.070073333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1d10)
++1.070073333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.1 to 10.2.0.2
++1.070073333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.1, " receiver ", 10.2.0.2)
++1.070073333s 1 [node 1] AodvRoutingProtocol:RecvLpp(0x58810cdf6470)
++1.089000000s 2 [node 2] AodvRoutingProtocol:LppTimerExpire(0x58810cdf28a0)
++1.089000000s 2 [node 2] AodvRoutingProtocol:SendLpp(0x58810cdf28a0)
++1.089438333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 15, 10.2.0.255, 03-06-00:00:00:00:00:02)
++1.089438333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.3)
++1.089438333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.3, +3000000000.0ns)
++1.089438333s 1 [node 1] Updating VALID route
++1.089438333s 1 [node 1] Broadcast local delivery to 10.2.0.2
++1.089438333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1d10)
++1.089438333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.3 to 10.2.0.2
++1.089438333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.3, " receiver ", 10.2.0.2)
++1.089438333s 1 [node 1] AodvRoutingProtocol:RecvLpp(0x58810cdf6470)
++2.000000000s -1 [node 0] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdff5c0)
++2.000000000s -1 [node 0] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdff5c0)
++2.000000000s -1 [node 1] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdf6470)
++2.000000000s -1 [node 1] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdf6470)
++2.000000000s -1 [node 2] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdf28a0)
++2.000000000s -1 [node 2] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdf28a0)
++2.049000000s 1 [node 1] AodvRoutingProtocol:LppTimerExpire(0x58810cdf6470)
++2.049000000s 1 [node 1] AodvRoutingProtocol:SendLpp(0x58810cdf6470)
++2.058957333s 0 [node 0] AodvRoutingProtocol:RouteInput(0x58810cdff5c0, 18, 10.2.0.255, 03-06-00:00:00:00:00:01)
++2.058957333s 0 [node 0] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdff5c0, 10.2.0.2)
++2.058957333s 0 [node 0] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdff5c0, 10.2.0.2, +3000000000.0ns)
++2.058957333s 0 [node 0] Updating VALID route
++2.058957333s 0 [node 0] Broadcast local delivery to 10.2.0.1
++2.058957333s 0 [node 0] AodvRoutingProtocol:RecvAodv(0x58810cdff5c0, 0x58810cd7a960)
++2.058957333s 0 [node 0] AODV node 0x58810cdff5c0 received a AODV packet from 10.2.0.2 to 10.2.0.1
++2.058957333s 0 [node 0] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdff5c0, "sender ", 10.2.0.2, " receiver ", 10.2.0.1)
++2.058957333s 0 [node 0] AodvRoutingProtocol:RecvLpp(0x58810cdff5c0)
++2.058957333s 2 [node 2] AodvRoutingProtocol:RouteInput(0x58810cdf28a0, 18, 10.2.0.255, 03-06-00:00:00:00:00:03)
++2.058957333s 2 [node 2] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf28a0, 10.2.0.2)
++2.058957333s 2 [node 2] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf28a0, 10.2.0.2, +3000000000.0ns)
++2.058957333s 2 [node 2] Updating VALID route
++2.058957333s 2 [node 2] Broadcast local delivery to 10.2.0.3
++2.058957333s 2 [node 2] AodvRoutingProtocol:RecvAodv(0x58810cdf28a0, 0x58810cdd37b0)
++2.058957333s 2 [node 2] AODV node 0x58810cdf28a0 received a AODV packet from 10.2.0.2 to 10.2.0.3
++2.058957333s 2 [node 2] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf28a0, "sender ", 10.2.0.2, " receiver ", 10.2.0.3)
++2.058957333s 2 [node 2] AodvRoutingProtocol:RecvLpp(0x58810cdf28a0)
++2.063000000s 0 [node 0] AodvRoutingProtocol:LppTimerExpire(0x58810cdff5c0)
++2.063000000s 0 [node 0] AodvRoutingProtocol:SendLpp(0x58810cdff5c0)
++2.070327333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 21, 10.2.0.255, 03-06-00:00:00:00:00:02)
++2.070327333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.1)
++2.070327333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.1, +3000000000.0ns)
++2.070327333s 1 [node 1] Updating VALID route
++2.070327333s 1 [node 1] Broadcast local delivery to 10.2.0.2
++2.070327333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1d10)
++2.070327333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.1 to 10.2.0.2
++2.070327333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.1, " receiver ", 10.2.0.2)
++2.070327333s 1 [node 1] AodvRoutingProtocol:RecvLpp(0x58810cdf6470)
++2.089000000s 2 [node 2] AodvRoutingProtocol:LppTimerExpire(0x58810cdf28a0)
++2.089000000s 2 [node 2] AodvRoutingProtocol:SendLpp(0x58810cdf28a0)
++2.094100333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 24, 10.2.0.255, 03-06-00:00:00:00:00:02)
++2.094100333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.3)
++2.094100333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.3, +3000000000.0ns)
++2.094100333s 1 [node 1] Updating VALID route
++2.094100333s 1 [node 1] Broadcast local delivery to 10.2.0.2
++2.094100333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1d10)
++2.094100333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.3 to 10.2.0.2
++2.094100333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.3, " receiver ", 10.2.0.2)
++2.094100333s 1 [node 1] AodvRoutingProtocol:RecvLpp(0x58810cdf6470)
++3.000000000s -1 [node 0] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdff5c0)
++3.000000000s -1 [node 0] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdff5c0)
++3.000000000s -1 [node 1] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdf6470)
++3.000000000s -1 [node 1] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdf6470)
++3.000000000s -1 [node 2] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdf28a0)
++3.000000000s -1 [node 2] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdf28a0)
++3.049000000s 1 [node 1] AodvRoutingProtocol:LppTimerExpire(0x58810cdf6470)
++3.049000000s 1 [node 1] AodvRoutingProtocol:SendLpp(0x58810cdf6470)
++3.058051333s 0 [node 0] AodvRoutingProtocol:RouteInput(0x58810cdff5c0, 27, 10.2.0.255, 03-06-00:00:00:00:00:01)
++3.058051333s 0 [node 0] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdff5c0, 10.2.0.2)
++3.058051333s 0 [node 0] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdff5c0, 10.2.0.2, +3000000000.0ns)
++3.058051333s 0 [node 0] Updating VALID route
++3.058051333s 0 [node 0] Broadcast local delivery to 10.2.0.1
++3.058051333s 0 [node 0] AodvRoutingProtocol:RecvAodv(0x58810cdff5c0, 0x58810cd7a960)
++3.058051333s 0 [node 0] AODV node 0x58810cdff5c0 received a AODV packet from 10.2.0.2 to 10.2.0.1
++3.058051333s 0 [node 0] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdff5c0, "sender ", 10.2.0.2, " receiver ", 10.2.0.1)
++3.058051333s 0 [node 0] AodvRoutingProtocol:RecvLpp(0x58810cdff5c0)
++3.058051333s 2 [node 2] AodvRoutingProtocol:RouteInput(0x58810cdf28a0, 27, 10.2.0.255, 03-06-00:00:00:00:00:03)
++3.058051333s 2 [node 2] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf28a0, 10.2.0.2)
++3.058051333s 2 [node 2] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf28a0, 10.2.0.2, +3000000000.0ns)
++3.058051333s 2 [node 2] Updating VALID route
++3.058051333s 2 [node 2] Broadcast local delivery to 10.2.0.3
++3.058051333s 2 [node 2] AodvRoutingProtocol:RecvAodv(0x58810cdf28a0, 0x58810cdd37b0)
++3.058051333s 2 [node 2] AODV node 0x58810cdf28a0 received a AODV packet from 10.2.0.2 to 10.2.0.3
++3.058051333s 2 [node 2] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf28a0, "sender ", 10.2.0.2, " receiver ", 10.2.0.3)
++3.058051333s 2 [node 2] AodvRoutingProtocol:RecvLpp(0x58810cdf28a0)
++3.063000000s 0 [node 0] AodvRoutingProtocol:LppTimerExpire(0x58810cdff5c0)
++3.063000000s 0 [node 0] AodvRoutingProtocol:SendLpp(0x58810cdff5c0)
++3.069017333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 30, 10.2.0.255, 03-06-00:00:00:00:00:02)
++3.069017333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.1)
++3.069017333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.1, +3000000000.0ns)
++3.069017333s 1 [node 1] Updating VALID route
++3.069017333s 1 [node 1] Broadcast local delivery to 10.2.0.2
++3.069017333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1d10)
++3.069017333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.1 to 10.2.0.2
++3.069017333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.1, " receiver ", 10.2.0.2)
++3.069017333s 1 [node 1] AodvRoutingProtocol:RecvLpp(0x58810cdf6470)
++3.089000000s 2 [node 2] AodvRoutingProtocol:LppTimerExpire(0x58810cdf28a0)
++3.089000000s 2 [node 2] AodvRoutingProtocol:SendLpp(0x58810cdf28a0)
++3.093455333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 33, 10.2.0.255, 03-06-00:00:00:00:00:02)
++3.093455333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.3)
++3.093455333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.3, +3000000000.0ns)
++3.093455333s 1 [node 1] Updating VALID route
++3.093455333s 1 [node 1] Broadcast local delivery to 10.2.0.2
++3.093455333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1d10)
++3.093455333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.3 to 10.2.0.2
++3.093455333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.3, " receiver ", 10.2.0.2)
++3.093455333s 1 [node 1] AodvRoutingProtocol:RecvLpp(0x58810cdf6470)
++4.000000000s -1 [node 0] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdff5c0)
++4.000000000s -1 [node 0] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdff5c0)
++4.000000000s -1 [node 1] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdf6470)
++4.000000000s -1 [node 1] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdf6470)
++4.000000000s -1 [node 2] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdf28a0)
++4.000000000s -1 [node 2] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdf28a0)
++4.049000000s 1 [node 1] AodvRoutingProtocol:LppTimerExpire(0x58810cdf6470)
++4.049000000s 1 [node 1] AodvRoutingProtocol:SendLpp(0x58810cdf6470)
++4.055214333s 0 [node 0] AodvRoutingProtocol:RouteInput(0x58810cdff5c0, 36, 10.2.0.255, 03-06-00:00:00:00:00:01)
++4.055214333s 0 [node 0] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdff5c0, 10.2.0.2)
++4.055214333s 0 [node 0] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdff5c0, 10.2.0.2, +3000000000.0ns)
++4.055214333s 0 [node 0] Updating VALID route
++4.055214333s 0 [node 0] Broadcast local delivery to 10.2.0.1
++4.055214333s 0 [node 0] AodvRoutingProtocol:RecvAodv(0x58810cdff5c0, 0x58810cd7a960)
++4.055214333s 0 [node 0] AODV node 0x58810cdff5c0 received a AODV packet from 10.2.0.2 to 10.2.0.1
++4.055214333s 0 [node 0] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdff5c0, "sender ", 10.2.0.2, " receiver ", 10.2.0.1)
++4.055214333s 0 [node 0] AodvRoutingProtocol:RecvLpp(0x58810cdff5c0)
++4.055214333s 2 [node 2] AodvRoutingProtocol:RouteInput(0x58810cdf28a0, 36, 10.2.0.255, 03-06-00:00:00:00:00:03)
++4.055214333s 2 [node 2] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf28a0, 10.2.0.2)
++4.055214333s 2 [node 2] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf28a0, 10.2.0.2, +3000000000.0ns)
++4.055214333s 2 [node 2] Updating VALID route
++4.055214333s 2 [node 2] Broadcast local delivery to 10.2.0.3
++4.055214333s 2 [node 2] AodvRoutingProtocol:RecvAodv(0x58810cdf28a0, 0x58810cdd37b0)
++4.055214333s 2 [node 2] AODV node 0x58810cdf28a0 received a AODV packet from 10.2.0.2 to 10.2.0.3
++4.055214333s 2 [node 2] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf28a0, "sender ", 10.2.0.2, " receiver ", 10.2.0.3)
++4.055214333s 2 [node 2] AodvRoutingProtocol:RecvLpp(0x58810cdf28a0)
++4.063000000s 0 [node 0] AodvRoutingProtocol:LppTimerExpire(0x58810cdff5c0)
++4.063000000s 0 [node 0] AodvRoutingProtocol:SendLpp(0x58810cdff5c0)
++4.063282333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 39, 10.2.0.255, 03-06-00:00:00:00:00:02)
++4.063282333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.1)
++4.063282333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.1, +3000000000.0ns)
++4.063282333s 1 [node 1] Updating VALID route
++4.063282333s 1 [node 1] Broadcast local delivery to 10.2.0.2
++4.063282333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1d10)
++4.063282333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.1 to 10.2.0.2
++4.063282333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.1, " receiver ", 10.2.0.2)
++4.063282333s 1 [node 1] AodvRoutingProtocol:RecvLpp(0x58810cdf6470)
++4.089000000s 2 [node 2] AodvRoutingProtocol:LppTimerExpire(0x58810cdf28a0)
++4.089000000s 2 [node 2] AodvRoutingProtocol:SendLpp(0x58810cdf28a0)
++4.095236333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 42, 10.2.0.255, 03-06-00:00:00:00:00:02)
++4.095236333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.3)
++4.095236333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.3, +3000000000.0ns)
++4.095236333s 1 [node 1] Updating VALID route
++4.095236333s 1 [node 1] Broadcast local delivery to 10.2.0.2
++4.095236333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1d10)
++4.095236333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.3 to 10.2.0.2
++4.095236333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.3, " receiver ", 10.2.0.2)
++4.095236333s 1 [node 1] AodvRoutingProtocol:RecvLpp(0x58810cdf6470)
++5.000000000s -1 [node 0] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdff5c0)
++5.000000000s -1 [node 0] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdff5c0)
++5.000000000s -1 [node 1] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdf6470)
++5.000000000s -1 [node 1] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdf6470)
++5.000000000s -1 [node 2] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdf28a0)
++5.000000000s -1 [node 2] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdf28a0)
++5.049000000s 1 [node 1] AodvRoutingProtocol:LppTimerExpire(0x58810cdf6470)
++5.049000000s 1 [node 1] AodvRoutingProtocol:SendLpp(0x58810cdf6470)
++5.058367333s 0 [node 0] AodvRoutingProtocol:RouteInput(0x58810cdff5c0, 45, 10.2.0.255, 03-06-00:00:00:00:00:01)
++5.058367333s 0 [node 0] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdff5c0, 10.2.0.2)
++5.058367333s 0 [node 0] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdff5c0, 10.2.0.2, +3000000000.0ns)
++5.058367333s 0 [node 0] Updating VALID route
++5.058367333s 0 [node 0] Broadcast local delivery to 10.2.0.1
++5.058367333s 0 [node 0] AodvRoutingProtocol:RecvAodv(0x58810cdff5c0, 0x58810cd7a960)
++5.058367333s 0 [node 0] AODV node 0x58810cdff5c0 received a AODV packet from 10.2.0.2 to 10.2.0.1
++5.058367333s 0 [node 0] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdff5c0, "sender ", 10.2.0.2, " receiver ", 10.2.0.1)
++5.058367333s 0 [node 0] AodvRoutingProtocol:RecvLpp(0x58810cdff5c0)
++5.058367333s 2 [node 2] AodvRoutingProtocol:RouteInput(0x58810cdf28a0, 45, 10.2.0.255, 03-06-00:00:00:00:00:03)
++5.058367333s 2 [node 2] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf28a0, 10.2.0.2)
++5.058367333s 2 [node 2] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf28a0, 10.2.0.2, +3000000000.0ns)
++5.058367333s 2 [node 2] Updating VALID route
++5.058367333s 2 [node 2] Broadcast local delivery to 10.2.0.3
++5.058367333s 2 [node 2] AodvRoutingProtocol:RecvAodv(0x58810cdf28a0, 0x58810cdd37b0)
++5.058367333s 2 [node 2] AODV node 0x58810cdf28a0 received a AODV packet from 10.2.0.2 to 10.2.0.3
++5.058367333s 2 [node 2] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf28a0, "sender ", 10.2.0.2, " receiver ", 10.2.0.3)
++5.058367333s 2 [node 2] AodvRoutingProtocol:RecvLpp(0x58810cdf28a0)
++5.063000000s 0 [node 0] AodvRoutingProtocol:LppTimerExpire(0x58810cdff5c0)
++5.063000000s 0 [node 0] AodvRoutingProtocol:SendLpp(0x58810cdff5c0)
++5.064967333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 48, 10.2.0.255, 03-06-00:00:00:00:00:02)
++5.064967333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.1)
++5.064967333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.1, +3000000000.0ns)
++5.064967333s 1 [node 1] Updating VALID route
++5.064967333s 1 [node 1] Broadcast local delivery to 10.2.0.2
++5.064967333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1d10)
++5.064967333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.1 to 10.2.0.2
++5.064967333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.1, " receiver ", 10.2.0.2)
++5.064967333s 1 [node 1] AodvRoutingProtocol:RecvLpp(0x58810cdf6470)
++5.089000000s 2 [node 2] AodvRoutingProtocol:LppTimerExpire(0x58810cdf28a0)
++5.089000000s 2 [node 2] AodvRoutingProtocol:SendLpp(0x58810cdf28a0)
++5.091117333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 51, 10.2.0.255, 03-06-00:00:00:00:00:02)
++5.091117333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.3)
++5.091117333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.3, +3000000000.0ns)
++5.091117333s 1 [node 1] Updating VALID route
++5.091117333s 1 [node 1] Broadcast local delivery to 10.2.0.2
++5.091117333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1d10)
++5.091117333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.3 to 10.2.0.2
++5.091117333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.3, " receiver ", 10.2.0.2)
++5.091117333s 1 [node 1] AodvRoutingProtocol:RecvLpp(0x58810cdf6470)
++6.000000000s -1 [node 0] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdff5c0)
++6.000000000s -1 [node 0] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdff5c0)
++6.000000000s -1 [node 1] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdf6470)
++6.000000000s -1 [node 1] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdf6470)
++6.000000000s -1 [node 2] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdf28a0)
++6.000000000s -1 [node 2] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdf28a0)
++6.049000000s 1 [node 1] AodvRoutingProtocol:LppTimerExpire(0x58810cdf6470)
++6.049000000s 1 [node 1] AodvRoutingProtocol:SendLpp(0x58810cdf6470)
++6.057509333s 0 [node 0] AodvRoutingProtocol:RouteInput(0x58810cdff5c0, 54, 10.2.0.255, 03-06-00:00:00:00:00:01)
++6.057509333s 0 [node 0] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdff5c0, 10.2.0.2)
++6.057509333s 0 [node 0] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdff5c0, 10.2.0.2, +3000000000.0ns)
++6.057509333s 0 [node 0] Updating VALID route
++6.057509333s 0 [node 0] Broadcast local delivery to 10.2.0.1
++6.057509333s 0 [node 0] AodvRoutingProtocol:RecvAodv(0x58810cdff5c0, 0x58810cd7a960)
++6.057509333s 0 [node 0] AODV node 0x58810cdff5c0 received a AODV packet from 10.2.0.2 to 10.2.0.1
++6.057509333s 0 [node 0] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdff5c0, "sender ", 10.2.0.2, " receiver ", 10.2.0.1)
++6.057509333s 0 [node 0] AodvRoutingProtocol:RecvLpp(0x58810cdff5c0)
++6.057509333s 2 [node 2] AodvRoutingProtocol:RouteInput(0x58810cdf28a0, 54, 10.2.0.255, 03-06-00:00:00:00:00:03)
++6.057509333s 2 [node 2] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf28a0, 10.2.0.2)
++6.057509333s 2 [node 2] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf28a0, 10.2.0.2, +3000000000.0ns)
++6.057509333s 2 [node 2] Updating VALID route
++6.057509333s 2 [node 2] Broadcast local delivery to 10.2.0.3
++6.057509333s 2 [node 2] AodvRoutingProtocol:RecvAodv(0x58810cdf28a0, 0x58810cdd37b0)
++6.057509333s 2 [node 2] AODV node 0x58810cdf28a0 received a AODV packet from 10.2.0.2 to 10.2.0.3
++6.057509333s 2 [node 2] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf28a0, "sender ", 10.2.0.2, " receiver ", 10.2.0.3)
++6.057509333s 2 [node 2] AodvRoutingProtocol:RecvLpp(0x58810cdf28a0)
++6.063000000s 0 [node 0] AodvRoutingProtocol:LppTimerExpire(0x58810cdff5c0)
++6.063000000s 0 [node 0] AodvRoutingProtocol:SendLpp(0x58810cdff5c0)
++6.065720333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 57, 10.2.0.255, 03-06-00:00:00:00:00:02)
++6.065720333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.1)
++6.065720333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.1, +3000000000.0ns)
++6.065720333s 1 [node 1] Updating VALID route
++6.065720333s 1 [node 1] Broadcast local delivery to 10.2.0.2
++6.065720333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1d10)
++6.065720333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.1 to 10.2.0.2
++6.065720333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.1, " receiver ", 10.2.0.2)
++6.065720333s 1 [node 1] AodvRoutingProtocol:RecvLpp(0x58810cdf6470)
++6.089000000s 2 [node 2] AodvRoutingProtocol:LppTimerExpire(0x58810cdf28a0)
++6.089000000s 2 [node 2] AodvRoutingProtocol:SendLpp(0x58810cdf28a0)
++6.095019333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 60, 10.2.0.255, 03-06-00:00:00:00:00:02)
++6.095019333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.3)
++6.095019333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.3, +3000000000.0ns)
++6.095019333s 1 [node 1] Updating VALID route
++6.095019333s 1 [node 1] Broadcast local delivery to 10.2.0.2
++6.095019333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1d10)
++6.095019333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.3 to 10.2.0.2
++6.095019333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.3, " receiver ", 10.2.0.2)
++6.095019333s 1 [node 1] AodvRoutingProtocol:RecvLpp(0x58810cdf6470)
++7.000000000s -1 [node 0] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdff5c0)
++7.000000000s -1 [node 0] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdff5c0)
++7.000000000s -1 [node 1] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdf6470)
++7.000000000s -1 [node 1] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdf6470)
++7.000000000s -1 [node 2] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdf28a0)
++7.000000000s -1 [node 2] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdf28a0)
++7.049000000s 1 [node 1] AodvRoutingProtocol:LppTimerExpire(0x58810cdf6470)
++7.049000000s 1 [node 1] AodvRoutingProtocol:SendLpp(0x58810cdf6470)
++7.050121333s 0 [node 0] AodvRoutingProtocol:RouteInput(0x58810cdff5c0, 63, 10.2.0.255, 03-06-00:00:00:00:00:01)
++7.050121333s 0 [node 0] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdff5c0, 10.2.0.2)
++7.050121333s 0 [node 0] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdff5c0, 10.2.0.2, +3000000000.0ns)
++7.050121333s 0 [node 0] Updating VALID route
++7.050121333s 0 [node 0] Broadcast local delivery to 10.2.0.1
++7.050121333s 0 [node 0] AodvRoutingProtocol:RecvAodv(0x58810cdff5c0, 0x58810cd7a960)
++7.050121333s 0 [node 0] AODV node 0x58810cdff5c0 received a AODV packet from 10.2.0.2 to 10.2.0.1
++7.050121333s 0 [node 0] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdff5c0, "sender ", 10.2.0.2, " receiver ", 10.2.0.1)
++7.050121333s 0 [node 0] AodvRoutingProtocol:RecvLpp(0x58810cdff5c0)
++7.050121333s 2 [node 2] AodvRoutingProtocol:RouteInput(0x58810cdf28a0, 63, 10.2.0.255, 03-06-00:00:00:00:00:03)
++7.050121333s 2 [node 2] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf28a0, 10.2.0.2)
++7.050121333s 2 [node 2] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf28a0, 10.2.0.2, +3000000000.0ns)
++7.050121333s 2 [node 2] Updating VALID route
++7.050121333s 2 [node 2] Broadcast local delivery to 10.2.0.3
++7.050121333s 2 [node 2] AodvRoutingProtocol:RecvAodv(0x58810cdf28a0, 0x58810cdd37b0)
++7.050121333s 2 [node 2] AODV node 0x58810cdf28a0 received a AODV packet from 10.2.0.2 to 10.2.0.3
++7.050121333s 2 [node 2] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf28a0, "sender ", 10.2.0.2, " receiver ", 10.2.0.3)
++7.050121333s 2 [node 2] AodvRoutingProtocol:RecvLpp(0x58810cdf28a0)
++7.063000000s 0 [node 0] AodvRoutingProtocol:LppTimerExpire(0x58810cdff5c0)
++7.063000000s 0 [node 0] AodvRoutingProtocol:SendLpp(0x58810cdff5c0)
++7.068511333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 66, 10.2.0.255, 03-06-00:00:00:00:00:02)
++7.068511333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.1)
++7.068511333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.1, +3000000000.0ns)
++7.068511333s 1 [node 1] Updating VALID route
++7.068511333s 1 [node 1] Broadcast local delivery to 10.2.0.2
++7.068511333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1d10)
++7.068511333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.1 to 10.2.0.2
++7.068511333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.1, " receiver ", 10.2.0.2)
++7.068511333s 1 [node 1] AodvRoutingProtocol:RecvLpp(0x58810cdf6470)
++7.089000000s 2 [node 2] AodvRoutingProtocol:LppTimerExpire(0x58810cdf28a0)
++7.089000000s 2 [node 2] AodvRoutingProtocol:SendLpp(0x58810cdf28a0)
++7.098217333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 69, 10.2.0.255, 03-06-00:00:00:00:00:02)
++7.098217333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.3)
++7.098217333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.3, +3000000000.0ns)
++7.098217333s 1 [node 1] Updating VALID route
++7.098217333s 1 [node 1] Broadcast local delivery to 10.2.0.2
++7.098217333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1d10)
++7.098217333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.3 to 10.2.0.2
++7.098217333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.3, " receiver ", 10.2.0.2)
++7.098217333s 1 [node 1] AodvRoutingProtocol:RecvLpp(0x58810cdf6470)
++8.000000000s -1 [node 0] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdff5c0)
++8.000000000s -1 [node 0] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdff5c0)
++8.000000000s -1 [node 1] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdf6470)
++8.000000000s -1 [node 1] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdf6470)
++8.000000000s -1 [node 2] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdf28a0)
++8.000000000s -1 [node 2] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdf28a0)
++8.049000000s 1 [node 1] AodvRoutingProtocol:LppTimerExpire(0x58810cdf6470)
++8.049000000s 1 [node 1] AodvRoutingProtocol:SendLpp(0x58810cdf6470)
++8.057735333s 0 [node 0] AodvRoutingProtocol:RouteInput(0x58810cdff5c0, 72, 10.2.0.255, 03-06-00:00:00:00:00:01)
++8.057735333s 0 [node 0] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdff5c0, 10.2.0.2)
++8.057735333s 0 [node 0] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdff5c0, 10.2.0.2, +3000000000.0ns)
++8.057735333s 0 [node 0] Updating VALID route
++8.057735333s 0 [node 0] Broadcast local delivery to 10.2.0.1
++8.057735333s 0 [node 0] AodvRoutingProtocol:RecvAodv(0x58810cdff5c0, 0x58810cd7a960)
++8.057735333s 0 [node 0] AODV node 0x58810cdff5c0 received a AODV packet from 10.2.0.2 to 10.2.0.1
++8.057735333s 0 [node 0] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdff5c0, "sender ", 10.2.0.2, " receiver ", 10.2.0.1)
++8.057735333s 0 [node 0] AodvRoutingProtocol:RecvLpp(0x58810cdff5c0)
++8.057735333s 2 [node 2] AodvRoutingProtocol:RouteInput(0x58810cdf28a0, 72, 10.2.0.255, 03-06-00:00:00:00:00:03)
++8.057735333s 2 [node 2] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf28a0, 10.2.0.2)
++8.057735333s 2 [node 2] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf28a0, 10.2.0.2, +3000000000.0ns)
++8.057735333s 2 [node 2] Updating VALID route
++8.057735333s 2 [node 2] Broadcast local delivery to 10.2.0.3
++8.057735333s 2 [node 2] AodvRoutingProtocol:RecvAodv(0x58810cdf28a0, 0x58810cdd37b0)
++8.057735333s 2 [node 2] AODV node 0x58810cdf28a0 received a AODV packet from 10.2.0.2 to 10.2.0.3
++8.057735333s 2 [node 2] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf28a0, "sender ", 10.2.0.2, " receiver ", 10.2.0.3)
++8.057735333s 2 [node 2] AodvRoutingProtocol:RecvLpp(0x58810cdf28a0)
++8.063000000s 0 [node 0] AodvRoutingProtocol:LppTimerExpire(0x58810cdff5c0)
++8.063000000s 0 [node 0] AodvRoutingProtocol:SendLpp(0x58810cdff5c0)
++8.068474333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 75, 10.2.0.255, 03-06-00:00:00:00:00:02)
++8.068474333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.1)
++8.068474333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.1, +3000000000.0ns)
++8.068474333s 1 [node 1] Updating VALID route
++8.068474333s 1 [node 1] Broadcast local delivery to 10.2.0.2
++8.068474333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1d10)
++8.068474333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.1 to 10.2.0.2
++8.068474333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.1, " receiver ", 10.2.0.2)
++8.068474333s 1 [node 1] AodvRoutingProtocol:RecvLpp(0x58810cdf6470)
++8.089000000s 2 [node 2] AodvRoutingProtocol:LppTimerExpire(0x58810cdf28a0)
++8.089000000s 2 [node 2] AodvRoutingProtocol:SendLpp(0x58810cdf28a0)
++8.094457333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 78, 10.2.0.255, 03-06-00:00:00:00:00:02)
++8.094457333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.3)
++8.094457333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.3, +3000000000.0ns)
++8.094457333s 1 [node 1] Updating VALID route
++8.094457333s 1 [node 1] Broadcast local delivery to 10.2.0.2
++8.094457333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1d10)
++8.094457333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.3 to 10.2.0.2
++8.094457333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.3, " receiver ", 10.2.0.2)
++8.094457333s 1 [node 1] AodvRoutingProtocol:RecvLpp(0x58810cdf6470)
++9.000000000s -1 [node 0] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdff5c0)
++9.000000000s -1 [node 0] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdff5c0)
++9.000000000s -1 [node 1] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdf6470)
++9.000000000s -1 [node 1] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdf6470)
++9.000000000s -1 [node 2] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdf28a0)
++9.000000000s -1 [node 2] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdf28a0)
++9.049000000s 1 [node 1] AodvRoutingProtocol:LppTimerExpire(0x58810cdf6470)
++9.049000000s 1 [node 1] AodvRoutingProtocol:SendLpp(0x58810cdf6470)
++9.051362333s 0 [node 0] AodvRoutingProtocol:RouteInput(0x58810cdff5c0, 81, 10.2.0.255, 03-06-00:00:00:00:00:01)
++9.051362333s 0 [node 0] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdff5c0, 10.2.0.2)
++9.051362333s 0 [node 0] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdff5c0, 10.2.0.2, +3000000000.0ns)
++9.051362333s 0 [node 0] Updating VALID route
++9.051362333s 0 [node 0] Broadcast local delivery to 10.2.0.1
++9.051362333s 0 [node 0] AodvRoutingProtocol:RecvAodv(0x58810cdff5c0, 0x58810cd7a960)
++9.051362333s 0 [node 0] AODV node 0x58810cdff5c0 received a AODV packet from 10.2.0.2 to 10.2.0.1
++9.051362333s 0 [node 0] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdff5c0, "sender ", 10.2.0.2, " receiver ", 10.2.0.1)
++9.051362333s 0 [node 0] AodvRoutingProtocol:RecvLpp(0x58810cdff5c0)
++9.051362333s 2 [node 2] AodvRoutingProtocol:RouteInput(0x58810cdf28a0, 81, 10.2.0.255, 03-06-00:00:00:00:00:03)
++9.051362333s 2 [node 2] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf28a0, 10.2.0.2)
++9.051362333s 2 [node 2] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf28a0, 10.2.0.2, +3000000000.0ns)
++9.051362333s 2 [node 2] Updating VALID route
++9.051362333s 2 [node 2] Broadcast local delivery to 10.2.0.3
++9.051362333s 2 [node 2] AodvRoutingProtocol:RecvAodv(0x58810cdf28a0, 0x58810cdd37b0)
++9.051362333s 2 [node 2] AODV node 0x58810cdf28a0 received a AODV packet from 10.2.0.2 to 10.2.0.3
++9.051362333s 2 [node 2] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf28a0, "sender ", 10.2.0.2, " receiver ", 10.2.0.3)
++9.051362333s 2 [node 2] AodvRoutingProtocol:RecvLpp(0x58810cdf28a0)
++9.063000000s 0 [node 0] AodvRoutingProtocol:LppTimerExpire(0x58810cdff5c0)
++9.063000000s 0 [node 0] AodvRoutingProtocol:SendLpp(0x58810cdff5c0)
++9.065171333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 84, 10.2.0.255, 03-06-00:00:00:00:00:02)
++9.065171333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.1)
++9.065171333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.1, +3000000000.0ns)
++9.065171333s 1 [node 1] Updating VALID route
++9.065171333s 1 [node 1] Broadcast local delivery to 10.2.0.2
++9.065171333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1d10)
++9.065171333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.1 to 10.2.0.2
++9.065171333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.1, " receiver ", 10.2.0.2)
++9.065171333s 1 [node 1] AodvRoutingProtocol:RecvLpp(0x58810cdf6470)
++9.089000000s 2 [node 2] AodvRoutingProtocol:LppTimerExpire(0x58810cdf28a0)
++9.089000000s 2 [node 2] AodvRoutingProtocol:SendLpp(0x58810cdf28a0)
++9.094440333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 87, 10.2.0.255, 03-06-00:00:00:00:00:02)
++9.094440333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.3)
++9.094440333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.3, +3000000000.0ns)
++9.094440333s 1 [node 1] Updating VALID route
++9.094440333s 1 [node 1] Broadcast local delivery to 10.2.0.2
++9.094440333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1d10)
++9.094440333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.3 to 10.2.0.2
++9.094440333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.3, " receiver ", 10.2.0.2)
++9.094440333s 1 [node 1] AodvRoutingProtocol:RecvLpp(0x58810cdf6470)
++10.000000000s -1 [node 0] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdff5c0)
++10.000000000s -1 [node 0] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdff5c0)
++10.000000000s -1 [node 1] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdf6470)
++10.000000000s -1 [node 1] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdf6470)
++10.000000000s -1 [node 2] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdf28a0)
++10.000000000s -1 [node 2] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdf28a0)
++10.049000000s 1 [node 1] AodvRoutingProtocol:LppTimerExpire(0x58810cdf6470)
++10.049000000s 1 [node 1] AodvRoutingProtocol:SendLpp(0x58810cdf6470)
++10.052158333s 0 [node 0] AodvRoutingProtocol:RouteInput(0x58810cdff5c0, 90, 10.2.0.255, 03-06-00:00:00:00:00:01)
++10.052158333s 0 [node 0] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdff5c0, 10.2.0.2)
++10.052158333s 0 [node 0] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdff5c0, 10.2.0.2, +3000000000.0ns)
++10.052158333s 0 [node 0] Updating VALID route
++10.052158333s 0 [node 0] Broadcast local delivery to 10.2.0.1
++10.052158333s 0 [node 0] AodvRoutingProtocol:RecvAodv(0x58810cdff5c0, 0x58810cd7a960)
++10.052158333s 0 [node 0] AODV node 0x58810cdff5c0 received a AODV packet from 10.2.0.2 to 10.2.0.1
++10.052158333s 0 [node 0] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdff5c0, "sender ", 10.2.0.2, " receiver ", 10.2.0.1)
++10.052158333s 0 [node 0] AodvRoutingProtocol:RecvLpp(0x58810cdff5c0)
++10.052158333s 2 [node 2] AodvRoutingProtocol:RouteInput(0x58810cdf28a0, 90, 10.2.0.255, 03-06-00:00:00:00:00:03)
++10.052158333s 2 [node 2] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf28a0, 10.2.0.2)
++10.052158333s 2 [node 2] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf28a0, 10.2.0.2, +3000000000.0ns)
++10.052158333s 2 [node 2] Updating VALID route
++10.052158333s 2 [node 2] Broadcast local delivery to 10.2.0.3
++10.052158333s 2 [node 2] AodvRoutingProtocol:RecvAodv(0x58810cdf28a0, 0x58810cdd37b0)
++10.052158333s 2 [node 2] AODV node 0x58810cdf28a0 received a AODV packet from 10.2.0.2 to 10.2.0.3
++10.052158333s 2 [node 2] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf28a0, "sender ", 10.2.0.2, " receiver ", 10.2.0.3)
++10.052158333s 2 [node 2] AodvRoutingProtocol:RecvLpp(0x58810cdf28a0)
++10.063000000s 0 [node 0] AodvRoutingProtocol:LppTimerExpire(0x58810cdff5c0)
++10.063000000s 0 [node 0] AodvRoutingProtocol:SendLpp(0x58810cdff5c0)
++10.072990333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 93, 10.2.0.255, 03-06-00:00:00:00:00:02)
++10.072990333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.1)
++10.072990333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.1, +3000000000.0ns)
++10.072990333s 1 [node 1] Updating VALID route
++10.072990333s 1 [node 1] Broadcast local delivery to 10.2.0.2
++10.072990333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1d10)
++10.072990333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.1 to 10.2.0.2
++10.072990333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.1, " receiver ", 10.2.0.2)
++10.072990333s 1 [node 1] AodvRoutingProtocol:RecvLpp(0x58810cdf6470)
++10.089000000s 2 [node 2] AodvRoutingProtocol:LppTimerExpire(0x58810cdf28a0)
++10.089000000s 2 [node 2] AodvRoutingProtocol:SendLpp(0x58810cdf28a0)
++10.098212333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 96, 10.2.0.255, 03-06-00:00:00:00:00:02)
++10.098212333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.3)
++10.098212333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.3, +3000000000.0ns)
++10.098212333s 1 [node 1] Updating VALID route
++10.098212333s 1 [node 1] Broadcast local delivery to 10.2.0.2
++10.098212333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1d10)
++10.098212333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.3 to 10.2.0.2
++10.098212333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.3, " receiver ", 10.2.0.2)
++10.098212333s 1 [node 1] AodvRoutingProtocol:RecvLpp(0x58810cdf6470)
++11.000000000s -1 [node 0] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdff5c0)
++11.000000000s -1 [node 0] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdff5c0)
++11.000000000s -1 [node 1] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdf6470)
++11.000000000s -1 [node 1] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdf6470)
++11.000000000s -1 [node 2] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdf28a0)
++11.000000000s -1 [node 2] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdf28a0)
++11.049000000s 1 [node 1] AodvRoutingProtocol:LppTimerExpire(0x58810cdf6470)
++11.049000000s 1 [node 1] AodvRoutingProtocol:SendLpp(0x58810cdf6470)
++11.052100333s 0 [node 0] AodvRoutingProtocol:RouteInput(0x58810cdff5c0, 99, 10.2.0.255, 03-06-00:00:00:00:00:01)
++11.052100333s 0 [node 0] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdff5c0, 10.2.0.2)
++11.052100333s 0 [node 0] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdff5c0, 10.2.0.2, +3000000000.0ns)
++11.052100333s 0 [node 0] Updating VALID route
++11.052100333s 0 [node 0] Broadcast local delivery to 10.2.0.1
++11.052100333s 0 [node 0] AodvRoutingProtocol:RecvAodv(0x58810cdff5c0, 0x58810cd7a960)
++11.052100333s 0 [node 0] AODV node 0x58810cdff5c0 received a AODV packet from 10.2.0.2 to 10.2.0.1
++11.052100333s 0 [node 0] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdff5c0, "sender ", 10.2.0.2, " receiver ", 10.2.0.1)
++11.052100333s 0 [node 0] AodvRoutingProtocol:RecvLpp(0x58810cdff5c0)
++11.052100333s 2 [node 2] AodvRoutingProtocol:RouteInput(0x58810cdf28a0, 99, 10.2.0.255, 03-06-00:00:00:00:00:03)
++11.052100333s 2 [node 2] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf28a0, 10.2.0.2)
++11.052100333s 2 [node 2] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf28a0, 10.2.0.2, +3000000000.0ns)
++11.052100333s 2 [node 2] Updating VALID route
++11.052100333s 2 [node 2] Broadcast local delivery to 10.2.0.3
++11.052100333s 2 [node 2] AodvRoutingProtocol:RecvAodv(0x58810cdf28a0, 0x58810cdd37b0)
++11.052100333s 2 [node 2] AODV node 0x58810cdf28a0 received a AODV packet from 10.2.0.2 to 10.2.0.3
++11.052100333s 2 [node 2] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf28a0, "sender ", 10.2.0.2, " receiver ", 10.2.0.3)
++11.052100333s 2 [node 2] AodvRoutingProtocol:RecvLpp(0x58810cdf28a0)
++11.063000000s 0 [node 0] AodvRoutingProtocol:LppTimerExpire(0x58810cdff5c0)
++11.063000000s 0 [node 0] AodvRoutingProtocol:SendLpp(0x58810cdff5c0)
++11.071115333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 102, 10.2.0.255, 03-06-00:00:00:00:00:02)
++11.071115333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.1)
++11.071115333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.1, +3000000000.0ns)
++11.071115333s 1 [node 1] Updating VALID route
++11.071115333s 1 [node 1] Broadcast local delivery to 10.2.0.2
++11.071115333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1d10)
++11.071115333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.1 to 10.2.0.2
++11.071115333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.1, " receiver ", 10.2.0.2)
++11.071115333s 1 [node 1] AodvRoutingProtocol:RecvLpp(0x58810cdf6470)
++11.089000000s 2 [node 2] AodvRoutingProtocol:LppTimerExpire(0x58810cdf28a0)
++11.089000000s 2 [node 2] AodvRoutingProtocol:SendLpp(0x58810cdf28a0)
++11.092988333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 105, 10.2.0.255, 03-06-00:00:00:00:00:02)
++11.092988333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.3)
++11.092988333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.3, +3000000000.0ns)
++11.092988333s 1 [node 1] Updating VALID route
++11.092988333s 1 [node 1] Broadcast local delivery to 10.2.0.2
++11.092988333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1d10)
++11.092988333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.3 to 10.2.0.2
++11.092988333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.3, " receiver ", 10.2.0.2)
++11.092988333s 1 [node 1] AodvRoutingProtocol:RecvLpp(0x58810cdf6470)
++12.000000000s -1 [node 0] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdff5c0)
++12.000000000s -1 [node 0] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdff5c0)
++12.000000000s -1 [node 1] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdf6470)
++12.000000000s -1 [node 1] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdf6470)
++12.000000000s -1 [node 2] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdf28a0)
++12.000000000s -1 [node 2] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdf28a0)
++12.049000000s 1 [node 1] AodvRoutingProtocol:LppTimerExpire(0x58810cdf6470)
++12.049000000s 1 [node 1] AodvRoutingProtocol:SendLpp(0x58810cdf6470)
++12.053419333s 0 [node 0] AodvRoutingProtocol:RouteInput(0x58810cdff5c0, 108, 10.2.0.255, 03-06-00:00:00:00:00:01)
++12.053419333s 0 [node 0] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdff5c0, 10.2.0.2)
++12.053419333s 0 [node 0] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdff5c0, 10.2.0.2, +3000000000.0ns)
++12.053419333s 0 [node 0] Updating VALID route
++12.053419333s 0 [node 0] Broadcast local delivery to 10.2.0.1
++12.053419333s 0 [node 0] AodvRoutingProtocol:RecvAodv(0x58810cdff5c0, 0x58810cd7a960)
++12.053419333s 0 [node 0] AODV node 0x58810cdff5c0 received a AODV packet from 10.2.0.2 to 10.2.0.1
++12.053419333s 0 [node 0] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdff5c0, "sender ", 10.2.0.2, " receiver ", 10.2.0.1)
++12.053419333s 0 [node 0] AodvRoutingProtocol:RecvLpp(0x58810cdff5c0)
++12.053419333s 2 [node 2] AodvRoutingProtocol:RouteInput(0x58810cdf28a0, 108, 10.2.0.255, 03-06-00:00:00:00:00:03)
++12.053419333s 2 [node 2] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf28a0, 10.2.0.2)
++12.053419333s 2 [node 2] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf28a0, 10.2.0.2, +3000000000.0ns)
++12.053419333s 2 [node 2] Updating VALID route
++12.053419333s 2 [node 2] Broadcast local delivery to 10.2.0.3
++12.053419333s 2 [node 2] AodvRoutingProtocol:RecvAodv(0x58810cdf28a0, 0x58810cdd37b0)
++12.053419333s 2 [node 2] AODV node 0x58810cdf28a0 received a AODV packet from 10.2.0.2 to 10.2.0.3
++12.053419333s 2 [node 2] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf28a0, "sender ", 10.2.0.2, " receiver ", 10.2.0.3)
++12.053419333s 2 [node 2] AodvRoutingProtocol:RecvLpp(0x58810cdf28a0)
++12.063000000s 0 [node 0] AodvRoutingProtocol:LppTimerExpire(0x58810cdff5c0)
++12.063000000s 0 [node 0] AodvRoutingProtocol:SendLpp(0x58810cdff5c0)
++12.066662333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 111, 10.2.0.255, 03-06-00:00:00:00:00:02)
++12.066662333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.1)
++12.066662333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.1, +3000000000.0ns)
++12.066662333s 1 [node 1] Updating VALID route
++12.066662333s 1 [node 1] Broadcast local delivery to 10.2.0.2
++12.066662333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1d10)
++12.066662333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.1 to 10.2.0.2
++12.066662333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.1, " receiver ", 10.2.0.2)
++12.066662333s 1 [node 1] AodvRoutingProtocol:RecvLpp(0x58810cdf6470)
++12.089000000s 2 [node 2] AodvRoutingProtocol:LppTimerExpire(0x58810cdf28a0)
++12.089000000s 2 [node 2] AodvRoutingProtocol:SendLpp(0x58810cdf28a0)
++12.096389333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 114, 10.2.0.255, 03-06-00:00:00:00:00:02)
++12.096389333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.3)
++12.096389333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.3, +3000000000.0ns)
++12.096389333s 1 [node 1] Updating VALID route
++12.096389333s 1 [node 1] Broadcast local delivery to 10.2.0.2
++12.096389333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1d10)
++12.096389333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.3 to 10.2.0.2
++12.096389333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.3, " receiver ", 10.2.0.2)
++12.096389333s 1 [node 1] AodvRoutingProtocol:RecvLpp(0x58810cdf6470)
++13.000000000s -1 [node 0] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdff5c0)
++13.000000000s -1 [node 0] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdff5c0)
++13.000000000s -1 [node 1] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdf6470)
++13.000000000s -1 [node 1] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdf6470)
++13.000000000s -1 [node 2] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdf28a0)
++13.000000000s -1 [node 2] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdf28a0)
++13.049000000s 1 [node 1] AodvRoutingProtocol:LppTimerExpire(0x58810cdf6470)
++13.049000000s 1 [node 1] AodvRoutingProtocol:SendLpp(0x58810cdf6470)
++13.051259333s 0 [node 0] AodvRoutingProtocol:RouteInput(0x58810cdff5c0, 117, 10.2.0.255, 03-06-00:00:00:00:00:01)
++13.051259333s 0 [node 0] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdff5c0, 10.2.0.2)
++13.051259333s 0 [node 0] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdff5c0, 10.2.0.2, +3000000000.0ns)
++13.051259333s 0 [node 0] Updating VALID route
++13.051259333s 0 [node 0] Broadcast local delivery to 10.2.0.1
++13.051259333s 0 [node 0] AodvRoutingProtocol:RecvAodv(0x58810cdff5c0, 0x58810cd7a960)
++13.051259333s 0 [node 0] AODV node 0x58810cdff5c0 received a AODV packet from 10.2.0.2 to 10.2.0.1
++13.051259333s 0 [node 0] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdff5c0, "sender ", 10.2.0.2, " receiver ", 10.2.0.1)
++13.051259333s 0 [node 0] AodvRoutingProtocol:RecvLpp(0x58810cdff5c0)
++13.051259333s 2 [node 2] AodvRoutingProtocol:RouteInput(0x58810cdf28a0, 117, 10.2.0.255, 03-06-00:00:00:00:00:03)
++13.051259333s 2 [node 2] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf28a0, 10.2.0.2)
++13.051259333s 2 [node 2] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf28a0, 10.2.0.2, +3000000000.0ns)
++13.051259333s 2 [node 2] Updating VALID route
++13.051259333s 2 [node 2] Broadcast local delivery to 10.2.0.3
++13.051259333s 2 [node 2] AodvRoutingProtocol:RecvAodv(0x58810cdf28a0, 0x58810cdd37b0)
++13.051259333s 2 [node 2] AODV node 0x58810cdf28a0 received a AODV packet from 10.2.0.2 to 10.2.0.3
++13.051259333s 2 [node 2] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf28a0, "sender ", 10.2.0.2, " receiver ", 10.2.0.3)
++13.051259333s 2 [node 2] AodvRoutingProtocol:RecvLpp(0x58810cdf28a0)
++13.063000000s 0 [node 0] AodvRoutingProtocol:LppTimerExpire(0x58810cdff5c0)
++13.063000000s 0 [node 0] AodvRoutingProtocol:SendLpp(0x58810cdff5c0)
++13.070765333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 120, 10.2.0.255, 03-06-00:00:00:00:00:02)
++13.070765333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.1)
++13.070765333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.1, +3000000000.0ns)
++13.070765333s 1 [node 1] Updating VALID route
++13.070765333s 1 [node 1] Broadcast local delivery to 10.2.0.2
++13.070765333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1d10)
++13.070765333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.1 to 10.2.0.2
++13.070765333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.1, " receiver ", 10.2.0.2)
++13.070765333s 1 [node 1] AodvRoutingProtocol:RecvLpp(0x58810cdf6470)
++13.089000000s 2 [node 2] AodvRoutingProtocol:LppTimerExpire(0x58810cdf28a0)
++13.089000000s 2 [node 2] AodvRoutingProtocol:SendLpp(0x58810cdf28a0)
++13.089877333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 123, 10.2.0.255, 03-06-00:00:00:00:00:02)
++13.089877333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.3)
++13.089877333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.3, +3000000000.0ns)
++13.089877333s 1 [node 1] Updating VALID route
++13.089877333s 1 [node 1] Broadcast local delivery to 10.2.0.2
++13.089877333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1d10)
++13.089877333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.3 to 10.2.0.2
++13.089877333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.3, " receiver ", 10.2.0.2)
++13.089877333s 1 [node 1] AodvRoutingProtocol:RecvLpp(0x58810cdf6470)
++14.000000000s -1 [node 0] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdff5c0)
++14.000000000s -1 [node 0] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdff5c0)
++14.000000000s -1 [node 1] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdf6470)
++14.000000000s -1 [node 1] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdf6470)
++14.000000000s -1 [node 2] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdf28a0)
++14.000000000s -1 [node 2] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdf28a0)
++14.049000000s 1 [node 1] AodvRoutingProtocol:LppTimerExpire(0x58810cdf6470)
++14.049000000s 1 [node 1] AodvRoutingProtocol:SendLpp(0x58810cdf6470)
++14.055327333s 0 [node 0] AodvRoutingProtocol:RouteInput(0x58810cdff5c0, 126, 10.2.0.255, 03-06-00:00:00:00:00:01)
++14.055327333s 0 [node 0] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdff5c0, 10.2.0.2)
++14.055327333s 0 [node 0] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdff5c0, 10.2.0.2, +3000000000.0ns)
++14.055327333s 0 [node 0] Updating VALID route
++14.055327333s 0 [node 0] Broadcast local delivery to 10.2.0.1
++14.055327333s 0 [node 0] AodvRoutingProtocol:RecvAodv(0x58810cdff5c0, 0x58810cd7a960)
++14.055327333s 0 [node 0] AODV node 0x58810cdff5c0 received a AODV packet from 10.2.0.2 to 10.2.0.1
++14.055327333s 0 [node 0] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdff5c0, "sender ", 10.2.0.2, " receiver ", 10.2.0.1)
++14.055327333s 0 [node 0] AodvRoutingProtocol:RecvLpp(0x58810cdff5c0)
++14.055327333s 2 [node 2] AodvRoutingProtocol:RouteInput(0x58810cdf28a0, 126, 10.2.0.255, 03-06-00:00:00:00:00:03)
++14.055327333s 2 [node 2] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf28a0, 10.2.0.2)
++14.055327333s 2 [node 2] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf28a0, 10.2.0.2, +3000000000.0ns)
++14.055327333s 2 [node 2] Updating VALID route
++14.055327333s 2 [node 2] Broadcast local delivery to 10.2.0.3
++14.055327333s 2 [node 2] AodvRoutingProtocol:RecvAodv(0x58810cdf28a0, 0x58810cdd37b0)
++14.055327333s 2 [node 2] AODV node 0x58810cdf28a0 received a AODV packet from 10.2.0.2 to 10.2.0.3
++14.055327333s 2 [node 2] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf28a0, "sender ", 10.2.0.2, " receiver ", 10.2.0.3)
++14.055327333s 2 [node 2] AodvRoutingProtocol:RecvLpp(0x58810cdf28a0)
++14.063000000s 0 [node 0] AodvRoutingProtocol:LppTimerExpire(0x58810cdff5c0)
++14.063000000s 0 [node 0] AodvRoutingProtocol:SendLpp(0x58810cdff5c0)
++14.072149333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 129, 10.2.0.255, 03-06-00:00:00:00:00:02)
++14.072149333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.1)
++14.072149333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.1, +3000000000.0ns)
++14.072149333s 1 [node 1] Updating VALID route
++14.072149333s 1 [node 1] Broadcast local delivery to 10.2.0.2
++14.072149333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1d10)
++14.072149333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.1 to 10.2.0.2
++14.072149333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.1, " receiver ", 10.2.0.2)
++14.072149333s 1 [node 1] AodvRoutingProtocol:RecvLpp(0x58810cdf6470)
++14.089000000s 2 [node 2] AodvRoutingProtocol:LppTimerExpire(0x58810cdf28a0)
++14.089000000s 2 [node 2] AodvRoutingProtocol:SendLpp(0x58810cdf28a0)
++14.096647333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 132, 10.2.0.255, 03-06-00:00:00:00:00:02)
++14.096647333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.3)
++14.096647333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.3, +3000000000.0ns)
++14.096647333s 1 [node 1] Updating VALID route
++14.096647333s 1 [node 1] Broadcast local delivery to 10.2.0.2
++14.096647333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1d10)
++14.096647333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.3 to 10.2.0.2
++14.096647333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.3, " receiver ", 10.2.0.2)
++14.096647333s 1 [node 1] AodvRoutingProtocol:RecvLpp(0x58810cdf6470)
++15.000000000s -1 [node 0] AodvRoutingProtocol:RouteOutput(0x58810cdff5c0, tos 0x0 DSCP Default ECN Not-ECT ttl 64 id 0 protocol 17 offset (bytes) 0 flags [none] length: 49 10.2.0.1 > 10.2.0.2, 0)
++15.000000000s -1 [node 0] Exist route to 10.2.0.2 from interface 10.2.0.1
++15.000000000s -1 [node 0] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdff5c0, 10.2.0.2, +3000000000.0ns)
++15.000000000s -1 [node 0] Updating VALID route
++15.000000000s -1 [node 0] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdff5c0, 10.2.0.2, +3000000000.0ns)
++15.000000000s -1 [node 0] Updating VALID route
++15.000000000s -1 [node 0] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdff5c0)
++15.000000000s -1 [node 0] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdff5c0)
++15.000000000s -1 [node 1] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdf6470)
++15.000000000s -1 [node 1] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdf6470)
++15.000000000s -1 [node 2] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdf28a0)
++15.000000000s -1 [node 2] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdf28a0)
++15.001862999s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 135, 10.2.0.2, 03-06-00:00:00:00:00:02)
++15.001862999s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.1)
++15.001862999s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.1, +3000000000.0ns)
++15.001862999s 1 [node 1] Updating VALID route
++15.001862999s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.1, +3000000000.0ns)
++15.001862999s 1 [node 1] Updating VALID route
++15.001862999s 1 [node 1] Unicast local delivery to 10.2.0.2
++15.001862999s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1840)
++15.001862999s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.1 to 10.2.0.2
++15.001862999s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.1, " receiver ", 10.2.0.2)
++15.001862999s 1 [node 1] AodvRoutingProtocol:RecvReply(0x58810cdf6470, " src ", 10.2.0.1)
++15.001862999s 1 [node 1] RREP destination 10.2.0.90 RREP origin 10.2.0.2
++15.001862999s 1 [node 1] add new route
++15.001862999s 1 [node 1] receiver 10.2.0.2 origin 10.2.0.2
++15.001862999s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.2)
++15.001862999s 1 [node 1] NEW ROUTE FOUND!15.0019 sec.
++15.001862999s 1 [node 1] 10.2.0.2-->10.2.0.90
++15.001862999s 1 [node 1] Etx = l, hops = 2
++15.001862999s 1 [node 1] AodvRoutingProtocol:SendPacketFromQueue(0x58810cdf6470)
++15.049000000s 1 [node 1] AodvRoutingProtocol:LppTimerExpire(0x58810cdf6470)
++15.049000000s 1 [node 1] AodvRoutingProtocol:SendLpp(0x58810cdf6470)
++15.057189333s 0 [node 0] AodvRoutingProtocol:RouteInput(0x58810cdff5c0, 146, 10.2.0.255, 03-06-00:00:00:00:00:01)
++15.057189333s 0 [node 0] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdff5c0, 10.2.0.2)
++15.057189333s 0 [node 0] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdff5c0, 10.2.0.2, +3000000000.0ns)
++15.057189333s 0 [node 0] Updating VALID route
++15.057189333s 0 [node 0] Broadcast local delivery to 10.2.0.1
++15.057189333s 0 [node 0] AodvRoutingProtocol:RecvAodv(0x58810cdff5c0, 0x58810cd7a960)
++15.057189333s 0 [node 0] AODV node 0x58810cdff5c0 received a AODV packet from 10.2.0.2 to 10.2.0.1
++15.057189333s 0 [node 0] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdff5c0, "sender ", 10.2.0.2, " receiver ", 10.2.0.1)
++15.057189333s 0 [node 0] AodvRoutingProtocol:RecvLpp(0x58810cdff5c0)
++15.057189333s 2 [node 2] AodvRoutingProtocol:RouteInput(0x58810cdf28a0, 146, 10.2.0.255, 03-06-00:00:00:00:00:03)
++15.057189333s 2 [node 2] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf28a0, 10.2.0.2)
++15.057189333s 2 [node 2] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf28a0, 10.2.0.2, +3000000000.0ns)
++15.057189333s 2 [node 2] Updating VALID route
++15.057189333s 2 [node 2] Broadcast local delivery to 10.2.0.3
++15.057189333s 2 [node 2] AodvRoutingProtocol:RecvAodv(0x58810cdf28a0, 0x58810cdd37b0)
++15.057189333s 2 [node 2] AODV node 0x58810cdf28a0 received a AODV packet from 10.2.0.2 to 10.2.0.3
++15.057189333s 2 [node 2] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf28a0, "sender ", 10.2.0.2, " receiver ", 10.2.0.3)
++15.057189333s 2 [node 2] AodvRoutingProtocol:RecvLpp(0x58810cdf28a0)
++15.063000000s 0 [node 0] AodvRoutingProtocol:LppTimerExpire(0x58810cdff5c0)
++15.063000000s 0 [node 0] AodvRoutingProtocol:SendLpp(0x58810cdff5c0)
++15.066687333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 149, 10.2.0.255, 03-06-00:00:00:00:00:02)
++15.066687333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.1)
++15.066687333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.1, +3000000000.0ns)
++15.066687333s 1 [node 1] Updating VALID route
++15.066687333s 1 [node 1] Broadcast local delivery to 10.2.0.2
++15.066687333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1d10)
++15.066687333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.1 to 10.2.0.2
++15.066687333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.1, " receiver ", 10.2.0.2)
++15.066687333s 1 [node 1] AodvRoutingProtocol:RecvLpp(0x58810cdf6470)
++15.089000000s 2 [node 2] AodvRoutingProtocol:LppTimerExpire(0x58810cdf28a0)
++15.089000000s 2 [node 2] AodvRoutingProtocol:SendLpp(0x58810cdf28a0)
++15.093766333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 152, 10.2.0.255, 03-06-00:00:00:00:00:02)
++15.093766333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.3)
++15.093766333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.3, +3000000000.0ns)
++15.093766333s 1 [node 1] Updating VALID route
++15.093766333s 1 [node 1] Broadcast local delivery to 10.2.0.2
++15.093766333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1d10)
++15.093766333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.3 to 10.2.0.2
++15.093766333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.3, " receiver ", 10.2.0.2)
++15.093766333s 1 [node 1] AodvRoutingProtocol:RecvLpp(0x58810cdf6470)
++15.300000000s -1 [node 0] AodvRoutingProtocol:RouteOutput(0x58810cdff5c0, tos 0x0 DSCP Default ECN Not-ECT ttl 64 id 1 protocol 17 offset (bytes) 0 flags [none] length: 49 10.2.0.1 > 10.2.0.2, 0)
++15.300000000s -1 [node 0] Exist route to 10.2.0.2 from interface 10.2.0.1
++15.300000000s -1 [node 0] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdff5c0, 10.2.0.2, +3000000000.0ns)
++15.300000000s -1 [node 0] Updating VALID route
++15.300000000s -1 [node 0] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdff5c0, 10.2.0.2, +3000000000.0ns)
++15.300000000s -1 [node 0] Updating VALID route
++15.300160333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 155, 10.2.0.2, 03-06-00:00:00:00:00:02)
++15.300160333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.1)
++15.300160333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.1, +3000000000.0ns)
++15.300160333s 1 [node 1] Updating VALID route
++15.300160333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.1, +3000000000.0ns)
++15.300160333s 1 [node 1] Updating VALID route
++15.300160333s 1 [node 1] Unicast local delivery to 10.2.0.2
++15.300160333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1840)
++15.300160333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.1 to 10.2.0.2
++15.300160333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.1, " receiver ", 10.2.0.2)
++15.300160333s 1 [node 1] AodvRoutingProtocol:RecvReply(0x58810cdf6470, " src ", 10.2.0.1)
++15.300160333s 1 [node 1] RREP destination 10.2.0.91 RREP origin 10.2.0.2
++15.300160333s 1 [node 1] add new route
++15.300160333s 1 [node 1] receiver 10.2.0.2 origin 10.2.0.2
++15.300160333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.2)
++15.300160333s 1 [node 1] NEW ROUTE FOUND!15.3002 sec.
++15.300160333s 1 [node 1] 10.2.0.2-->10.2.0.91
++15.300160333s 1 [node 1] Etx = l, hops = 2
++15.300160333s 1 [node 1] AodvRoutingProtocol:SendPacketFromQueue(0x58810cdf6470)
++15.599999999s -1 [node 0] AodvRoutingProtocol:RouteOutput(0x58810cdff5c0, tos 0x0 DSCP Default ECN Not-ECT ttl 64 id 2 protocol 17 offset (bytes) 0 flags [none] length: 49 10.2.0.1 > 10.2.0.2, 0)
++15.599999999s -1 [node 0] Exist route to 10.2.0.2 from interface 10.2.0.1
++15.599999999s -1 [node 0] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdff5c0, 10.2.0.2, +3000000000.0ns)
++15.599999999s -1 [node 0] Updating VALID route
++15.599999999s -1 [node 0] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdff5c0, 10.2.0.2, +3000000000.0ns)
++15.599999999s -1 [node 0] Updating VALID route
++15.600160332s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 159, 10.2.0.2, 03-06-00:00:00:00:00:02)
++15.600160332s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.1)
++15.600160332s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.1, +3000000000.0ns)
++15.600160332s 1 [node 1] Updating VALID route
++15.600160332s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.1, +3000000000.0ns)
++15.600160332s 1 [node 1] Updating VALID route
++15.600160332s 1 [node 1] Unicast local delivery to 10.2.0.2
++15.600160332s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1840)
++15.600160332s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.1 to 10.2.0.2
++15.600160332s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.1, " receiver ", 10.2.0.2)
++15.600160332s 1 [node 1] AodvRoutingProtocol:RecvReply(0x58810cdf6470, " src ", 10.2.0.1)
++15.600160332s 1 [node 1] RREP destination 10.2.0.92 RREP origin 10.2.0.2
++15.600160332s 1 [node 1] add new route
++15.600160332s 1 [node 1] receiver 10.2.0.2 origin 10.2.0.2
++15.600160332s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.2)
++15.600160332s 1 [node 1] NEW ROUTE FOUND!15.6002 sec.
++15.600160332s 1 [node 1] 10.2.0.2-->10.2.0.92
++15.600160332s 1 [node 1] Etx = l, hops = 2
++15.600160332s 1 [node 1] AodvRoutingProtocol:SendPacketFromQueue(0x58810cdf6470)
++16.000000000s -1 [node 0] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdff5c0)
++16.000000000s -1 [node 0] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdff5c0)
++16.000000000s -1 [node 1] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdf6470)
++16.000000000s -1 [node 1] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdf6470)
++16.000000000s -1 [node 2] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdf28a0)
++16.000000000s -1 [node 2] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdf28a0)
++16.049000000s 1 [node 1] AodvRoutingProtocol:LppTimerExpire(0x58810cdf6470)
++16.049000000s 1 [node 1] AodvRoutingProtocol:SendLpp(0x58810cdf6470)
++16.054222333s 0 [node 0] AodvRoutingProtocol:RouteInput(0x58810cdff5c0, 163, 10.2.0.255, 03-06-00:00:00:00:00:01)
++16.054222333s 0 [node 0] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdff5c0, 10.2.0.2)
++16.054222333s 0 [node 0] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdff5c0, 10.2.0.2, +3000000000.0ns)
++16.054222333s 0 [node 0] Updating VALID route
++16.054222333s 0 [node 0] Broadcast local delivery to 10.2.0.1
++16.054222333s 0 [node 0] AodvRoutingProtocol:RecvAodv(0x58810cdff5c0, 0x58810cd7a960)
++16.054222333s 0 [node 0] AODV node 0x58810cdff5c0 received a AODV packet from 10.2.0.2 to 10.2.0.1
++16.054222333s 0 [node 0] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdff5c0, "sender ", 10.2.0.2, " receiver ", 10.2.0.1)
++16.054222333s 0 [node 0] AodvRoutingProtocol:RecvLpp(0x58810cdff5c0)
++16.054222333s 2 [node 2] AodvRoutingProtocol:RouteInput(0x58810cdf28a0, 163, 10.2.0.255, 03-06-00:00:00:00:00:03)
++16.054222333s 2 [node 2] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf28a0, 10.2.0.2)
++16.054222333s 2 [node 2] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf28a0, 10.2.0.2, +3000000000.0ns)
++16.054222333s 2 [node 2] Updating VALID route
++16.054222333s 2 [node 2] Broadcast local delivery to 10.2.0.3
++16.054222333s 2 [node 2] AodvRoutingProtocol:RecvAodv(0x58810cdf28a0, 0x58810cdd37b0)
++16.054222333s 2 [node 2] AODV node 0x58810cdf28a0 received a AODV packet from 10.2.0.2 to 10.2.0.3
++16.054222333s 2 [node 2] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf28a0, "sender ", 10.2.0.2, " receiver ", 10.2.0.3)
++16.054222333s 2 [node 2] AodvRoutingProtocol:RecvLpp(0x58810cdf28a0)
++16.063000000s 0 [node 0] AodvRoutingProtocol:LppTimerExpire(0x58810cdff5c0)
++16.063000000s 0 [node 0] AodvRoutingProtocol:SendLpp(0x58810cdff5c0)
++16.072167333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 166, 10.2.0.255, 03-06-00:00:00:00:00:02)
++16.072167333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.1)
++16.072167333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.1, +3000000000.0ns)
++16.072167333s 1 [node 1] Updating VALID route
++16.072167333s 1 [node 1] Broadcast local delivery to 10.2.0.2
++16.072167333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1d10)
++16.072167333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.1 to 10.2.0.2
++16.072167333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.1, " receiver ", 10.2.0.2)
++16.072167333s 1 [node 1] AodvRoutingProtocol:RecvLpp(0x58810cdf6470)
++16.089000000s 2 [node 2] AodvRoutingProtocol:LppTimerExpire(0x58810cdf28a0)
++16.089000000s 2 [node 2] AodvRoutingProtocol:SendLpp(0x58810cdf28a0)
++16.090847333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 169, 10.2.0.255, 03-06-00:00:00:00:00:02)
++16.090847333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.3)
++16.090847333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.3, +3000000000.0ns)
++16.090847333s 1 [node 1] Updating VALID route
++16.090847333s 1 [node 1] Broadcast local delivery to 10.2.0.2
++16.090847333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1d10)
++16.090847333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.3 to 10.2.0.2
++16.090847333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.3, " receiver ", 10.2.0.2)
++16.090847333s 1 [node 1] AodvRoutingProtocol:RecvLpp(0x58810cdf6470)
++16.500000000s -1 [node 1] AodvRoutingProtocol:RouteOutput(0x58810cdf6470, tos 0x0 DSCP Default ECN Not-ECT ttl 0 id 0 protocol 17 offset (bytes) 0 flags [none] length: 20 10.2.0.2 > 10.2.0.90, 0)
++16.500000000s -1 [node 1] Exist route to 10.2.0.90 from interface 10.2.0.2
++16.500000000s -1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.90, +3000000000.0ns)
++16.500000000s -1 [node 1] Updating VALID route
++16.500000000s -1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.1, +3000000000.0ns)
++16.500000000s -1 [node 1] Updating VALID route
++16.500000000s -1 [node 1] AodvRoutingProtocol:RouteOutput(0x58810cdf6470, tos 0x0 DSCP Default ECN Not-ECT ttl 0 id 0 protocol 17 offset (bytes) 0 flags [none] length: 20 10.2.0.2 > 10.2.0.91, 0)
++16.500000000s -1 [node 1] Exist route to 10.2.0.91 from interface 10.2.0.2
++16.500000000s -1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.91, +3000000000.0ns)
++16.500000000s -1 [node 1] Updating VALID route
++16.500000000s -1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.1, +3000000000.0ns)
++16.500000000s -1 [node 1] Updating VALID route
++16.500000000s -1 [node 1] AodvRoutingProtocol:RouteOutput(0x58810cdf6470, tos 0x0 DSCP Default ECN Not-ECT ttl 0 id 0 protocol 17 offset (bytes) 0 flags [none] length: 20 10.2.0.2 > 10.2.0.92, 0)
++16.500000000s -1 [node 1] Exist route to 10.2.0.92 from interface 10.2.0.2
++16.500000000s -1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.92, +3000000000.0ns)
++16.500000000s -1 [node 1] Updating VALID route
++16.500000000s -1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.1, +3000000000.0ns)
++16.500000000s -1 [node 1] Updating VALID route
++17.000000000s -1 [node 2] AodvRoutingProtocol:RouteOutput(0x58810cdf28a0, tos 0x0 DSCP Default ECN Not-ECT ttl 64 id 0 protocol 17 offset (bytes) 0 flags [none] length: 49 10.2.0.3 > 10.2.0.2, 0)
++17.000000000s -1 [node 2] Exist route to 10.2.0.2 from interface 10.2.0.3
++17.000000000s -1 [node 2] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf28a0, 10.2.0.2, +3000000000.0ns)
++17.000000000s -1 [node 2] Updating VALID route
++17.000000000s -1 [node 2] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf28a0, 10.2.0.2, +3000000000.0ns)
++17.000000000s -1 [node 2] Updating VALID route
++17.000000000s -1 [node 0] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdff5c0)
++17.000000000s -1 [node 0] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdff5c0)
++17.000000000s -1 [node 1] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdf6470)
++17.000000000s -1 [node 1] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdf6470)
++17.000000000s -1 [node 2] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdf28a0)
++17.000000000s -1 [node 2] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdf28a0)
++17.001823999s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 175, 10.2.0.2, 03-06-00:00:00:00:00:02)
++17.001823999s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.3)
++17.001823999s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.3, +3000000000.0ns)
++17.001823999s 1 [node 1] Updating VALID route
++17.001823999s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.3, +3000000000.0ns)
++17.001823999s 1 [node 1] Updating VALID route
++17.001823999s 1 [node 1] Unicast local delivery to 10.2.0.2
++17.001823999s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1840)
++17.001823999s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.3 to 10.2.0.2
++17.001823999s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.3, " receiver ", 10.2.0.2)
++17.001823999s 1 [node 1] AodvRoutingProtocol:RecvReply(0x58810cdf6470, " src ", 10.2.0.3)
++17.001823999s 1 [node 1] RREP destination 10.2.0.90 RREP origin 10.2.0.2
++17.001823999s 1 [node 1]       Route updated: the sequence numbers are the same, but ETX is smaller.
++17.001823999s 1 [node 1] receiver 10.2.0.2 origin 10.2.0.2
++17.001823999s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.2)
++17.001823999s 1 [node 1] NEW ROUTE FOUND!17.0018 sec.
++17.001823999s 1 [node 1] 10.2.0.2-->10.2.0.90
++17.001823999s 1 [node 1] Etx = , hops = 2
++17.001823999s 1 [node 1] AodvRoutingProtocol:SendPacketFromQueue(0x58810cdf6470)
++17.049000000s 1 [node 1] AodvRoutingProtocol:LppTimerExpire(0x58810cdf6470)
++17.049000000s 1 [node 1] AodvRoutingProtocol:SendLpp(0x58810cdf6470)
++17.052503333s 0 [node 0] AodvRoutingProtocol:RouteInput(0x58810cdff5c0, 186, 10.2.0.255, 03-06-00:00:00:00:00:01)
++17.052503333s 0 [node 0] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdff5c0, 10.2.0.2)
++17.052503333s 0 [node 0] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdff5c0, 10.2.0.2, +3000000000.0ns)
++17.052503333s 0 [node 0] Updating VALID route
++17.052503333s 0 [node 0] Broadcast local delivery to 10.2.0.1
++17.052503333s 0 [node 0] AodvRoutingProtocol:RecvAodv(0x58810cdff5c0, 0x58810cd7a960)
++17.052503333s 0 [node 0] AODV node 0x58810cdff5c0 received a AODV packet from 10.2.0.2 to 10.2.0.1
++17.052503333s 0 [node 0] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdff5c0, "sender ", 10.2.0.2, " receiver ", 10.2.0.1)
++17.052503333s 0 [node 0] AodvRoutingProtocol:RecvLpp(0x58810cdff5c0)
++17.052503333s 2 [node 2] AodvRoutingProtocol:RouteInput(0x58810cdf28a0, 186, 10.2.0.255, 03-06-00:00:00:00:00:03)
++17.052503333s 2 [node 2] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf28a0, 10.2.0.2)
++17.052503333s 2 [node 2] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf28a0, 10.2.0.2, +3000000000.0ns)
++17.052503333s 2 [node 2] Updating VALID route
++17.052503333s 2 [node 2] Broadcast local delivery to 10.2.0.3
++17.052503333s 2 [node 2] AodvRoutingProtocol:RecvAodv(0x58810cdf28a0, 0x58810cdd37b0)
++17.052503333s 2 [node 2] AODV node 0x58810cdf28a0 received a AODV packet from 10.2.0.2 to 10.2.0.3
++17.052503333s 2 [node 2] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf28a0, "sender ", 10.2.0.2, " receiver ", 10.2.0.3)
++17.052503333s 2 [node 2] AodvRoutingProtocol:RecvLpp(0x58810cdf28a0)
++17.063000000s 0 [node 0] AodvRoutingProtocol:LppTimerExpire(0x58810cdff5c0)
++17.063000000s 0 [node 0] AodvRoutingProtocol:SendLpp(0x58810cdff5c0)
++17.072636333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 189, 10.2.0.255, 03-06-00:00:00:00:00:02)
++17.072636333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.1)
++17.072636333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.1, +3000000000.0ns)
++17.072636333s 1 [node 1] Updating VALID route
++17.072636333s 1 [node 1] Broadcast local delivery to 10.2.0.2
++17.072636333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1d10)
++17.072636333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.1 to 10.2.0.2
++17.072636333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.1, " receiver ", 10.2.0.2)
++17.072636333s 1 [node 1] AodvRoutingProtocol:RecvLpp(0x58810cdf6470)
++17.089000000s 2 [node 2] AodvRoutingProtocol:LppTimerExpire(0x58810cdf28a0)
++17.089000000s 2 [node 2] AodvRoutingProtocol:SendLpp(0x58810cdf28a0)
++17.094617333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 192, 10.2.0.255, 03-06-00:00:00:00:00:02)
++17.094617333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.3)
++17.094617333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.3, +3000000000.0ns)
++17.094617333s 1 [node 1] Updating VALID route
++17.094617333s 1 [node 1] Broadcast local delivery to 10.2.0.2
++17.094617333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1d10)
++17.094617333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.3 to 10.2.0.2
++17.094617333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.3, " receiver ", 10.2.0.2)
++17.094617333s 1 [node 1] AodvRoutingProtocol:RecvLpp(0x58810cdf6470)
++17.300000000s -1 [node 2] AodvRoutingProtocol:RouteOutput(0x58810cdf28a0, tos 0x0 DSCP Default ECN Not-ECT ttl 64 id 1 protocol 17 offset (bytes) 0 flags [none] length: 49 10.2.0.3 > 10.2.0.2, 0)
++17.300000000s -1 [node 2] Exist route to 10.2.0.2 from interface 10.2.0.3
++17.300000000s -1 [node 2] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf28a0, 10.2.0.2, +3000000000.0ns)
++17.300000000s -1 [node 2] Updating VALID route
++17.300000000s -1 [node 2] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf28a0, 10.2.0.2, +3000000000.0ns)
++17.300000000s -1 [node 2] Updating VALID route
++17.300160333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 195, 10.2.0.2, 03-06-00:00:00:00:00:02)
++17.300160333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.3)
++17.300160333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.3, +3000000000.0ns)
++17.300160333s 1 [node 1] Updating VALID route
++17.300160333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.3, +3000000000.0ns)
++17.300160333s 1 [node 1] Updating VALID route
++17.300160333s 1 [node 1] Unicast local delivery to 10.2.0.2
++17.300160333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1840)
++17.300160333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.3 to 10.2.0.2
++17.300160333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.3, " receiver ", 10.2.0.2)
++17.300160333s 1 [node 1] AodvRoutingProtocol:RecvReply(0x58810cdf6470, " src ", 10.2.0.3)
++17.300160333s 1 [node 1] RREP destination 10.2.0.91 RREP origin 10.2.0.2
++17.300160333s 1 [node 1]       Route updated: the sequence numbers are the same, but ETX is smaller.
++17.300160333s 1 [node 1] receiver 10.2.0.2 origin 10.2.0.2
++17.300160333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.2)
++17.300160333s 1 [node 1] NEW ROUTE FOUND!17.3002 sec.
++17.300160333s 1 [node 1] 10.2.0.2-->10.2.0.91
++17.300160333s 1 [node 1] Etx = , hops = 2
++17.300160333s 1 [node 1] AodvRoutingProtocol:SendPacketFromQueue(0x58810cdf6470)
++17.600000000s -1 [node 2] AodvRoutingProtocol:RouteOutput(0x58810cdf28a0, tos 0x0 DSCP Default ECN Not-ECT ttl 64 id 2 protocol 17 offset (bytes) 0 flags [none] length: 49 10.2.0.3 > 10.2.0.2, 0)
++17.600000000s -1 [node 2] Exist route to 10.2.0.2 from interface 10.2.0.3
++17.600000000s -1 [node 2] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf28a0, 10.2.0.2, +3000000000.0ns)
++17.600000000s -1 [node 2] Updating VALID route
++17.600000000s -1 [node 2] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf28a0, 10.2.0.2, +3000000000.0ns)
++17.600000000s -1 [node 2] Updating VALID route
++17.600160333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 199, 10.2.0.2, 03-06-00:00:00:00:00:02)
++17.600160333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.3)
++17.600160333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.3, +3000000000.0ns)
++17.600160333s 1 [node 1] Updating VALID route
++17.600160333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.3, +3000000000.0ns)
++17.600160333s 1 [node 1] Updating VALID route
++17.600160333s 1 [node 1] Unicast local delivery to 10.2.0.2
++17.600160333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1840)
++17.600160333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.3 to 10.2.0.2
++17.600160333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.3, " receiver ", 10.2.0.2)
++17.600160333s 1 [node 1] AodvRoutingProtocol:RecvReply(0x58810cdf6470, " src ", 10.2.0.3)
++17.600160333s 1 [node 1] RREP destination 10.2.0.92 RREP origin 10.2.0.2
++17.600160333s 1 [node 1]       Route updated: the Destination Sequence Number in the RREP is greater than the node's copy of the destination sequence number and the known value is valid.
++17.600160333s 1 [node 1] receiver 10.2.0.2 origin 10.2.0.2
++17.600160333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.2)
++17.600160333s 1 [node 1] NEW ROUTE FOUND!17.6002 sec.
++17.600160333s 1 [node 1] 10.2.0.2-->10.2.0.92
++17.600160333s 1 [node 1] Etx = ¼, hops = 2
++17.600160333s 1 [node 1] AodvRoutingProtocol:SendPacketFromQueue(0x58810cdf6470)
++18.000000000s -1 [node 0] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdff5c0)
++18.000000000s -1 [node 0] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdff5c0)
++18.000000000s -1 [node 1] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdf6470)
++18.000000000s -1 [node 1] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdf6470)
++18.000000000s -1 [node 2] AodvRoutingProtocol:RreqRateLimitTimerExpire(0x58810cdf28a0)
++18.000000000s -1 [node 2] AodvRoutingProtocol:RerrRateLimitTimerExpire(0x58810cdf28a0)
++18.049000000s 1 [node 1] AodvRoutingProtocol:LppTimerExpire(0x58810cdf6470)
++18.049000000s 1 [node 1] AodvRoutingProtocol:SendLpp(0x58810cdf6470)
++18.056448333s 0 [node 0] AodvRoutingProtocol:RouteInput(0x58810cdff5c0, 203, 10.2.0.255, 03-06-00:00:00:00:00:01)
++18.056448333s 0 [node 0] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdff5c0, 10.2.0.2)
++18.056448333s 0 [node 0] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdff5c0, 10.2.0.2, +3000000000.0ns)
++18.056448333s 0 [node 0] Updating VALID route
++18.056448333s 0 [node 0] Broadcast local delivery to 10.2.0.1
++18.056448333s 0 [node 0] AodvRoutingProtocol:RecvAodv(0x58810cdff5c0, 0x58810cd7a960)
++18.056448333s 0 [node 0] AODV node 0x58810cdff5c0 received a AODV packet from 10.2.0.2 to 10.2.0.1
++18.056448333s 0 [node 0] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdff5c0, "sender ", 10.2.0.2, " receiver ", 10.2.0.1)
++18.056448333s 0 [node 0] AodvRoutingProtocol:RecvLpp(0x58810cdff5c0)
++18.056448333s 2 [node 2] AodvRoutingProtocol:RouteInput(0x58810cdf28a0, 203, 10.2.0.255, 03-06-00:00:00:00:00:03)
++18.056448333s 2 [node 2] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf28a0, 10.2.0.2)
++18.056448333s 2 [node 2] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf28a0, 10.2.0.2, +3000000000.0ns)
++18.056448333s 2 [node 2] Updating VALID route
++18.056448333s 2 [node 2] Broadcast local delivery to 10.2.0.3
++18.056448333s 2 [node 2] AodvRoutingProtocol:RecvAodv(0x58810cdf28a0, 0x58810cdd37b0)
++18.056448333s 2 [node 2] AODV node 0x58810cdf28a0 received a AODV packet from 10.2.0.2 to 10.2.0.3
++18.056448333s 2 [node 2] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf28a0, "sender ", 10.2.0.2, " receiver ", 10.2.0.3)
++18.056448333s 2 [node 2] AodvRoutingProtocol:RecvLpp(0x58810cdf28a0)
++18.063000000s 0 [node 0] AodvRoutingProtocol:LppTimerExpire(0x58810cdff5c0)
++18.063000000s 0 [node 0] AodvRoutingProtocol:SendLpp(0x58810cdff5c0)
++18.069847333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 206, 10.2.0.255, 03-06-00:00:00:00:00:02)
++18.069847333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.1)
++18.069847333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.1, +3000000000.0ns)
++18.069847333s 1 [node 1] Updating VALID route
++18.069847333s 1 [node 1] Broadcast local delivery to 10.2.0.2
++18.069847333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1d10)
++18.069847333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.1 to 10.2.0.2
++18.069847333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.1, " receiver ", 10.2.0.2)
++18.069847333s 1 [node 1] AodvRoutingProtocol:RecvLpp(0x58810cdf6470)
++18.089000000s 2 [node 2] AodvRoutingProtocol:LppTimerExpire(0x58810cdf28a0)
++18.089000000s 2 [node 2] AodvRoutingProtocol:SendLpp(0x58810cdf28a0)
++18.098872333s 1 [node 1] AodvRoutingProtocol:RouteInput(0x58810cdf6470, 209, 10.2.0.255, 03-06-00:00:00:00:00:02)
++18.098872333s 1 [node 1] AodvRoutingProtocol:IsMyOwnAddress(0x58810cdf6470, 10.2.0.3)
++18.098872333s 1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.3, +3000000000.0ns)
++18.098872333s 1 [node 1] Updating VALID route
++18.098872333s 1 [node 1] Broadcast local delivery to 10.2.0.2
++18.098872333s 1 [node 1] AodvRoutingProtocol:RecvAodv(0x58810cdf6470, 0x58810cdd1d10)
++18.098872333s 1 [node 1] AODV node 0x58810cdf6470 received a AODV packet from 10.2.0.3 to 10.2.0.2
++18.098872333s 1 [node 1] AodvRoutingProtocol:UpdateRouteToNeighbor(0x58810cdf6470, "sender ", 10.2.0.3, " receiver ", 10.2.0.2)
++18.098872333s 1 [node 1] AodvRoutingProtocol:RecvLpp(0x58810cdf6470)
++18.500000000s -1 [node 1] AodvRoutingProtocol:RouteOutput(0x58810cdf6470, tos 0x0 DSCP Default ECN Not-ECT ttl 0 id 0 protocol 17 offset (bytes) 0 flags [none] length: 20 10.2.0.2 > 10.2.0.90, 0)
++18.500000000s -1 [node 1] Exist route to 10.2.0.90 from interface 10.2.0.2
++18.500000000s -1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.90, +3000000000.0ns)
++18.500000000s -1 [node 1] Updating VALID route
++18.500000000s -1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.3, +3000000000.0ns)
++18.500000000s -1 [node 1] Updating VALID route
++18.500000000s -1 [node 1] AodvRoutingProtocol:RouteOutput(0x58810cdf6470, tos 0x0 DSCP Default ECN Not-ECT ttl 0 id 0 protocol 17 offset (bytes) 0 flags [none] length: 20 10.2.0.2 > 10.2.0.91, 0)
++18.500000000s -1 [node 1] Exist route to 10.2.0.91 from interface 10.2.0.2
++18.500000000s -1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.91, +3000000000.0ns)
++18.500000000s -1 [node 1] Updating VALID route
++18.500000000s -1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.3, +3000000000.0ns)
++18.500000000s -1 [node 1] Updating VALID route
++18.500000000s -1 [node 1] AodvRoutingProtocol:RouteOutput(0x58810cdf6470, tos 0x0 DSCP Default ECN Not-ECT ttl 0 id 0 protocol 17 offset (bytes) 0 flags [none] length: 20 10.2.0.2 > 10.2.0.92, 0)
++18.500000000s -1 [node 1] Exist route to 10.2.0.92 from interface 10.2.0.2
++18.500000000s -1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.92, +3000000000.0ns)
++18.500000000s -1 [node 1] Updating VALID route
++18.500000000s -1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x58810cdf6470, 10.2.0.3, +3000000000.0ns)
++18.500000000s -1 [node 1] Updating VALID route
+RESULT: STALE_RREP_ACCEPTED
