@@ -1,0 +1,17 @@
+Waf: Entering directory `/home/ekin/Desktop/cmp625/CMP625/ns3/build'
+Waf: Leaving directory `/home/ekin/Desktop/cmp625/CMP625/ns3/build'
+Build commands will be stored in build/compile_commands.json
+'build' finished successfully (1.414s)
+case,base,observed,expected
+one-sample,66,66,66
+two-samples,48,48,48
+same-instant-duplicate,48,48,48
+half-scale-decline,38,42,42
+steady-neighbor,38,38,38
+improving-neighbor,38,38,38
+capped-decline,32,40,40
+saturation,32,255,255
+latest-probe-recovery,26,26,26
+decline-before-gap,22,30,30
+stale-history,22,22,22
+first-after-gap,19,19,19

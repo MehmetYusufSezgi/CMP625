@@ -622,3 +622,64 @@ Exit status `0`. [Run evidence](../results/trend-yusuf-20261129-154228-Ou5bRz).
 zero (sent, received, fading forwards, steady forwards) `8,8,8,0`.
 
 enabled (sent, received, fading forwards, steady forwards) `8,8,0,8`.
+
+### Trend validation run on 2026-12-25T07:17:38+03:00
+
+Host `ekin`, source `eda3851`. Command `bash scripts/run-trend-check.sh`.
+
+Exit status `0`. [Run evidence](../results/trend-ekin-20261225-071732-NXPTuo).
+
+zero (sent, received, fading forwards, steady forwards) `8,8,8,0`.
+
+enabled (sent, received, fading forwards, steady forwards) `8,8,0,8`.
+
+## Step 20 - Resume project and revalidate trend implementation
+
+Date: 2026-12-25
+Environment: Work computer, Python 3.10.12, GCC 11.4.0.
+Branch: milestone/trend-validation
+Source revision: eda3851
+
+Commands:
+- bash scripts/build-baseline.sh
+- bash scripts/run-smoke.sh
+- bash scripts/run-trend-check.sh
+
+Results:
+- Compilation successful (2m15.813s).
+- Smoke test: 595/595 packets delivered.
+- All twelve metric boundary cases matched expected values.
+- Zero-weight forwarding trace matches the original implementation.
+- Weight 8 selects the steady relay for all eight packets.
+- All three stages returned exit status 0.
+
+Evidence:
+- logs/build-ekin-20261225-071336-5yWDcn.log
+- logs/smoke-ekin-20261225-071717-gSzgiG.log
+- logs/trend-check-ekin-20261225-071732-6ENDcU.log
+- results/smoke-ekin-20261225-071717-YliWzy/
+- results/trend-ekin-20261225-071732-NXPTuo/
+
+No routing source changes were made.
+
+Next: Revalidate multihop forwarding on the current branch,
+then investigate RREP sequence-number freshness and self-route
+handling before starting comparative mobility experiments.
+
+## Step 17 - Controlled multihop check
+
+Date: 2026-12-25T07:21:45+03:00
+
+Command: bash scripts/run-multihop-check.sh
+
+Purpose: test a forced two-hop path, disable its relay, and check a direct-link control.
+
+Source commit: eda3851beb2a905e5bee85ab87f5fa74e653a1db (see raw log for working-tree status).
+
+Stage exit status: 0
+
+Results: /home/ekin/Desktop/cmp625/CMP625/results/multihop-ekin-20261225-072141-jzhlUc
+
+Outcome: all three case assertions passed; see per-case summary.csv, forwarding.csv and routing-tables.txt.
+
+The routing algorithm is unchanged. This checks one controlled topology, not loop freedom or performance under mobility.

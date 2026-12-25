@@ -1,0 +1,77 @@
+2026-12-25T07:21:41+03:00
+ekin
+Project: /home/ekin/Desktop/cmp625/CMP625
+eda3851beb2a905e5bee85ab87f5fa74e653a1db
+ M docs/PROJECT_LOG.md
+?? logs/build-ekin-20261225-071336-5yWDcn.log
+?? logs/build-ekin-20261225-071336-5yWDcn.log.exit-status
+?? logs/multihop-ekin-20261225-072141-DXBctq.log
+?? logs/smoke-ekin-20261225-071717-gSzgiG.log
+?? logs/smoke-ekin-20261225-071717-gSzgiG.log.exit-status
+?? logs/trend-check-ekin-20261225-071732-6ENDcU.log
+?? logs/trend-check-ekin-20261225-071732-6ENDcU.log.exit-status
+?? results/smoke-ekin-20261225-071717-YliWzy/
+?? results/trend-ekin-20261225-071732-NXPTuo/
++ main
++ require_python310
++ python3 -c '
+import sys
+if sys.version_info[:2] != (3, 10):
+    raise SystemExit("Use Python 3.10 for this baseline; set CMP625_PYTHON to its executable.")
+print(sys.version)
+'
+3.10.12 (main, Dec  2 2026, 15:13:05) [GCC 11.4.0]
++ [[ -d /home/ekin/Desktop/cmp625/CMP625/ns3/build ]]
++ cd /home/ekin/Desktop/cmp625/CMP625/ns3
++ for case_name in chain chain-relay-off direct-relay-off
++ local layout=chain forwarding=1
++ case "$case_name" in
++ local case_dir=/home/ekin/Desktop/cmp625/CMP625/results/multihop-ekin-20261225-072141-jzhlUc/chain
++ local 'arguments=plr-chain-check --layout=chain --relayForwarding=1'
++ mkdir /home/ekin/Desktop/cmp625/CMP625/results/multihop-ekin-20261225-072141-jzhlUc/chain
++ printf '%s\n' 'plr-chain-check --layout=chain --relayForwarding=1'
++ cp NS3_COMMIT.txt UPSTREAM_COMMIT.txt /home/ekin/Desktop/cmp625/CMP625/results/multihop-ekin-20261225-072141-jzhlUc/chain/
++ NS_LOG='AodvRoutingProtocol=level_debug|prefix_time|prefix_node'
++ python3 waf --cwd=/home/ekin/Desktop/cmp625/CMP625/results/multihop-ekin-20261225-072141-jzhlUc/chain --run 'plr-chain-check --layout=chain --relayForwarding=1'
++ cat /home/ekin/Desktop/cmp625/CMP625/results/multihop-ekin-20261225-072141-jzhlUc/chain/summary.csv
+layout,max_range_m,relay_forwarding,source_ip_tx,relay_ip_forward,received,source_rreq,passed
+chain,110,1,12,12,12,3,1
++ grep -aE '^Case:' /home/ekin/Desktop/cmp625/CMP625/results/multihop-ekin-20261225-072141-jzhlUc/chain/console.log
+Case: chain; relay forwarding: 1; source IP sends: 12; relay forwards: 12; received: 12; source RREQ: 3; PASS
++ for case_name in chain chain-relay-off direct-relay-off
++ local layout=chain forwarding=1
++ case "$case_name" in
++ forwarding=0
++ local case_dir=/home/ekin/Desktop/cmp625/CMP625/results/multihop-ekin-20261225-072141-jzhlUc/chain-relay-off
++ local 'arguments=plr-chain-check --layout=chain --relayForwarding=0'
++ mkdir /home/ekin/Desktop/cmp625/CMP625/results/multihop-ekin-20261225-072141-jzhlUc/chain-relay-off
++ printf '%s\n' 'plr-chain-check --layout=chain --relayForwarding=0'
++ cp NS3_COMMIT.txt UPSTREAM_COMMIT.txt /home/ekin/Desktop/cmp625/CMP625/results/multihop-ekin-20261225-072141-jzhlUc/chain-relay-off/
++ NS_LOG='AodvRoutingProtocol=level_debug|prefix_time|prefix_node'
++ python3 waf --cwd=/home/ekin/Desktop/cmp625/CMP625/results/multihop-ekin-20261225-072141-jzhlUc/chain-relay-off --run 'plr-chain-check --layout=chain --relayForwarding=0'
++ cat /home/ekin/Desktop/cmp625/CMP625/results/multihop-ekin-20261225-072141-jzhlUc/chain-relay-off/summary.csv
+layout,max_range_m,relay_forwarding,source_ip_tx,relay_ip_forward,received,source_rreq,passed
+chain,110,0,12,0,0,3,1
++ grep -aE '^Case:' /home/ekin/Desktop/cmp625/CMP625/results/multihop-ekin-20261225-072141-jzhlUc/chain-relay-off/console.log
+Case: chain; relay forwarding: 0; source IP sends: 12; relay forwards: 0; received: 0; source RREQ: 3; PASS
++ for case_name in chain chain-relay-off direct-relay-off
++ local layout=chain forwarding=1
++ case "$case_name" in
++ layout=direct
++ forwarding=0
++ local case_dir=/home/ekin/Desktop/cmp625/CMP625/results/multihop-ekin-20261225-072141-jzhlUc/direct-relay-off
++ local 'arguments=plr-chain-check --layout=direct --relayForwarding=0'
++ mkdir /home/ekin/Desktop/cmp625/CMP625/results/multihop-ekin-20261225-072141-jzhlUc/direct-relay-off
++ printf '%s\n' 'plr-chain-check --layout=direct --relayForwarding=0'
++ cp NS3_COMMIT.txt UPSTREAM_COMMIT.txt /home/ekin/Desktop/cmp625/CMP625/results/multihop-ekin-20261225-072141-jzhlUc/direct-relay-off/
++ NS_LOG='AodvRoutingProtocol=level_debug|prefix_time|prefix_node'
++ python3 waf --cwd=/home/ekin/Desktop/cmp625/CMP625/results/multihop-ekin-20261225-072141-jzhlUc/direct-relay-off --run 'plr-chain-check --layout=direct --relayForwarding=0'
++ cat /home/ekin/Desktop/cmp625/CMP625/results/multihop-ekin-20261225-072141-jzhlUc/direct-relay-off/summary.csv
+layout,max_range_m,relay_forwarding,source_ip_tx,relay_ip_forward,received,source_rreq,passed
+direct,250,0,12,0,12,0,1
++ grep -aE '^Case:' /home/ekin/Desktop/cmp625/CMP625/results/multihop-ekin-20261225-072141-jzhlUc/direct-relay-off/console.log
+Case: direct; relay forwarding: 0; source IP sends: 12; relay forwards: 0; received: 12; source RREQ: 0; PASS
++ printf 'All three controlled cases passed. Results: %s\n' /home/ekin/Desktop/cmp625/CMP625/results/multihop-ekin-20261225-072141-jzhlUc
+All three controlled cases passed. Results: /home/ekin/Desktop/cmp625/CMP625/results/multihop-ekin-20261225-072141-jzhlUc
+++ printf 'Stage exit code: %s\n' 0
+Stage exit code: 0
