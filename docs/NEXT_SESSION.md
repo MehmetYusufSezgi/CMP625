@@ -1,6 +1,6 @@
 # Next session — CMP625
 
-2026-12-27, home computer, branch `development/automated-evaluation`, base 8347d91 plus uncommitted Milestone 1 edits. Owner review pending. No commits or pushes. Start with [Steps 21–25](PROJECT_LOG.md#step-21--2026-12-27--home-computer-build-and-freshness-reproduction).
+2026-12-27, home computer, branch `development/automated-evaluation`, Milestone 1 approved and committed at 21e8cc0. Milestone 2 complete, local changes uncommitted. See [project log](PROJECT_LOG.md), Steps 26–30.
 
 ## Milestone 1 complete
 
@@ -10,8 +10,8 @@
 - [Self-route observation](MULTIHOP_VALIDATION.md) traced to duplicate RREQ processing. No observed data impairment in the chain. Count rebroadcasts in control overhead. No RREQ fix.
 - Keep this baseline correction distinct from the trend contribution. Untouched pre-trend reference at f73ca31. The 2019 implementation has no verified identity with the 2024 paper's code. No general loop-freedom or mobility performance claim.
 
-## Awaiting approval for Milestone 2
+## Milestone 2 complete — await review before Milestone 3
 
-Confirm proposal settings and BonnMotion 3.0.1 availability before preparing Nomadic traces. Ask before downloads or installation. Verify movement, trace timing and node mapping in ns-3, then run a small functional pilot. Check the existing driver's fixed 50-node source indexing before varying node counts. Do not substitute Random Waypoint.
+The supplied proposal and dependencies/bonnmotion.zip were recovered. See [Nomadic pilot](NOMADIC_PILOT.md) for commands, settings, results and limitations. Two generations and a same-seed replay matched. All 50 nodes moved, both weights delivered 594/595 with 372 data relay sends and identical control and forwarding observations. Count actual transmissions including returning duplicate RREQs. There was no observable path change in this pilot. Do not infer general equivalence or performance from it.
 
-Later milestones cover matched repeated trials, PDR, delay and control overhead, paired analysis and reporting. Present the matrix and pilot resource estimate before large batches.
+Review generator insertion warnings and realized speed overshoot before treating configured speeds as bounds. Distinguish the controlled diamond from mobile results. After approval, propose a matched experiment matrix and measurement definitions, address whether candidate ranking changes can be observed, and estimate resources before any larger batch. No Milestone 3 work has started.

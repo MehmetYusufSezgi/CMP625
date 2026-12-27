@@ -1,0 +1,8 @@
+Waf: Entering directory `/home/yusuf/Desktop/cmp625_project/CMP625/ns3/build'
+[1725/1774] Compiling scratch/plr-chain-check.cc
+[1733/1774] Compiling scratch/multi-run-power.cc
+[1742/1774] Linking build/scratch/plr-chain-check
+[1760/1774] Linking build/scratch/multi-run-power
+Waf: Leaving directory `/home/yusuf/Desktop/cmp625_project/CMP625/ns3/build'
+Build commands will be stored in build/compile_commands.json
+'build' finished successfully (4.497s)

@@ -1,0 +1,103 @@
+2026-12-27T08:56:09+03:00
+yusuf
+Project: /home/yusuf/Desktop/cmp625_project/CMP625
+21e8cc02f717d5cbb160b4af7a4d53877ccccb3e
+ M docs/NEXT_SESSION.md
+ M docs/PROJECT_LOG.md
+ M ns3/scratch/multi-run-power.cc
+ M ns3/scratch/plr-chain-check.cc
+?? CMP625_V2X_Project_Proposal.pdf
+?? dependencies/
+?? logs/control-audit-yusuf-20261227-085024-eFNulj.log
+?? logs/control-audit-yusuf-20261227-085024-eFNulj.log.exit-status
+?? logs/driver-audit-yusuf-20261227-084941-CY6RxA.log
+?? logs/driver-audit-yusuf-20261227-084941-CY6RxA.log.exit-status
+?? logs/nomadic-generation-yusuf-20261227-085432-ePyibV.log
+?? logs/nomadic-generation-yusuf-20261227-085432-ePyibV.log.exit-status
+?? logs/nomadic-generation-yusuf-20261227-085607-GFeb5l.log
+?? logs/nomadic-generation-yusuf-20261227-085607-GFeb5l.log.exit-status
+?? logs/nomadic-pilot-yusuf-20261227-085505-icBiGK.log
+?? logs/nomadic-pilot-yusuf-20261227-085505-icBiGK.log.exit-status
+?? logs/nomadic-pilot-yusuf-20261227-085609-J26rJM.log
+?? logs/smoke-yusuf-20261227-084811-ZIZ8NQ.log
+?? logs/smoke-yusuf-20261227-084811-ZIZ8NQ.log.exit-status
+?? ns3/scratch/plr-pilot-audit.h
+?? results/control-audit-20261227-085024-LEGR2s/
+?? results/driver-audit-20261227-084941-WEoqa4/
+?? results/nomadic-20261227-085432-jDJbkm/
+?? results/nomadic-20261227-085607-tvTMt3/
+?? results/pilot-20261227-085505-76jKJw/
+?? results/smoke-yusuf-20261227-084811-4ogd1V/
+?? scripts/check-nomadic-pilot.py
+?? scripts/generate-nomadic.sh
+?? scripts/run-nomadic-pilot.sh
++ pilot results/nomadic-20261227-085607-tvTMt3
++ require_python310
++ python3 -c '
+import sys
+if sys.version_info[:2] != (3, 10):
+    raise SystemExit("Use Python 3.10 for this baseline; set CMP625_PYTHON to its executable.")
+print(sys.version)
+'
+3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]
++ local trace out args weight folder
+++ realpath results/nomadic-20261227-085607-tvTMt3
++ trace=/home/yusuf/Desktop/cmp625_project/CMP625/results/nomadic-20261227-085607-tvTMt3
++ cd /home/yusuf/Desktop/cmp625_project/CMP625/results/nomadic-20261227-085607-tvTMt3
++ sha256sum -c trace.sha256
+pilot.params: OK
+pilot.movements.gz: OK
+pilot.ns_params: OK
+pilot.ns_movements: OK
++ grep -qx model=Nomadic /home/yusuf/Desktop/cmp625_project/CMP625/results/nomadic-20261227-085607-tvTMt3/pilot.params
++ grep -qx nn=50 /home/yusuf/Desktop/cmp625_project/CMP625/results/nomadic-20261227-085607-tvTMt3/pilot.params
++ grep -qx duration=41.0 /home/yusuf/Desktop/cmp625_project/CMP625/results/nomadic-20261227-085607-tvTMt3/pilot.params
++++ date +%Y%m%d-%H%M%S
+++ mktemp -d /home/yusuf/Desktop/cmp625_project/CMP625/results/pilot-20261227-085609-XXXXXX
++ out=/home/yusuf/Desktop/cmp625_project/CMP625/results/pilot-20261227-085609-YxMsmf
++ cp /home/yusuf/Desktop/cmp625_project/CMP625/results/nomadic-20261227-085607-tvTMt3/trace.sha256 /home/yusuf/Desktop/cmp625_project/CMP625/results/nomadic-20261227-085607-tvTMt3/pilot.params /home/yusuf/Desktop/cmp625_project/CMP625/results/nomadic-20261227-085607-tvTMt3/pilot.ns_movements /home/yusuf/Desktop/cmp625_project/CMP625/results/nomadic-20261227-085607-tvTMt3/pilot.movements.gz /home/yusuf/Desktop/cmp625_project/CMP625/results/nomadic-20261227-085607-tvTMt3/pilot.ns_params /home/yusuf/Desktop/cmp625_project/CMP625/results/nomadic-20261227-085607-tvTMt3/archive.sha256 /home/yusuf/Desktop/cmp625_project/CMP625/results/pilot-20261227-085609-YxMsmf/
++ cd /home/yusuf/Desktop/cmp625_project/CMP625/ns3
++ git rev-parse HEAD
++ sha256sum scratch/multi-run-power.cc scratch/plr-pilot-audit.h src/aodv/model/aodv-routing-protocol.cc src/aodv/model/aodv-neighbor-etx.cc
++ args='multi-run-power --scenario=4 --nomadicTrace=../pilot.ns_movements --pilotAudit=1 --nNodes=50 --nSources=5 --simTime=30 --width=2000 --height=2000 --dataRate=2048bps --packetSize=64 --lossModel=3 --fading=0 --routingProtocol=2 --routingProtocolName=APLRE --a=0.005 --b=60 --RngSeed=1 --startRngRun=1 --stopRngRun=1 --currentRngRun=1 --externalRngRunControl=1 --csvFileNamePrefix=pilot'
++ for weight in 0 8
++ folder=/home/yusuf/Desktop/cmp625_project/CMP625/results/pilot-20261227-085609-YxMsmf/w0
++ mkdir /home/yusuf/Desktop/cmp625_project/CMP625/results/pilot-20261227-085609-YxMsmf/w0
++ printf '%s\n' 'multi-run-power --scenario=4 --nomadicTrace=../pilot.ns_movements --pilotAudit=1 --nNodes=50 --nSources=5 --simTime=30 --width=2000 --height=2000 --dataRate=2048bps --packetSize=64 --lossModel=3 --fading=0 --routingProtocol=2 --routingProtocolName=APLRE --a=0.005 --b=60 --RngSeed=1 --startRngRun=1 --stopRngRun=1 --currentRngRun=1 --externalRngRunControl=1 --csvFileNamePrefix=pilot --ns3::aodv::RoutingProtocol::TrendWeight=0'
+++ cat /home/yusuf/Desktop/cmp625_project/CMP625/results/pilot-20261227-085609-YxMsmf/w0/arguments.txt
++ python3 waf --cwd=/home/yusuf/Desktop/cmp625_project/CMP625/results/pilot-20261227-085609-YxMsmf/w0 --run 'multi-run-power --scenario=4 --nomadicTrace=../pilot.ns_movements --pilotAudit=1 --nNodes=50 --nSources=5 --simTime=30 --width=2000 --height=2000 --dataRate=2048bps --packetSize=64 --lossModel=3 --fading=0 --routingProtocol=2 --routingProtocolName=APLRE --a=0.005 --b=60 --RngSeed=1 --startRngRun=1 --stopRngRun=1 --currentRngRun=1 --externalRngRunControl=1 --csvFileNamePrefix=pilot --ns3::aodv::RoutingProtocol::TrendWeight=0'
++ echo 0
++ head -3 /home/yusuf/Desktop/cmp625_project/CMP625/results/pilot-20261227-085609-YxMsmf/w0/pilot-Summary.csv
++ tail -1
+1,5,2061.84,10228.6,119,595,118.8,594,0.2,1,0.168067,0.168067,99.8319,99.8319,,4656,,11.0811,0.444147,0.218121,207.142,695.902,3.69946,3.70235,0.62,0.65,21.9928,36.6161
+++ grep -c '^Pilot node [0-9]* TrendWeight=0$' /home/yusuf/Desktop/cmp625_project/CMP625/results/pilot-20261227-085609-YxMsmf/w0/console.log
++ [[ 50 == 50 ]]
++ for weight in 0 8
++ folder=/home/yusuf/Desktop/cmp625_project/CMP625/results/pilot-20261227-085609-YxMsmf/w8
++ mkdir /home/yusuf/Desktop/cmp625_project/CMP625/results/pilot-20261227-085609-YxMsmf/w8
++ printf '%s\n' 'multi-run-power --scenario=4 --nomadicTrace=../pilot.ns_movements --pilotAudit=1 --nNodes=50 --nSources=5 --simTime=30 --width=2000 --height=2000 --dataRate=2048bps --packetSize=64 --lossModel=3 --fading=0 --routingProtocol=2 --routingProtocolName=APLRE --a=0.005 --b=60 --RngSeed=1 --startRngRun=1 --stopRngRun=1 --currentRngRun=1 --externalRngRunControl=1 --csvFileNamePrefix=pilot --ns3::aodv::RoutingProtocol::TrendWeight=8'
+++ cat /home/yusuf/Desktop/cmp625_project/CMP625/results/pilot-20261227-085609-YxMsmf/w8/arguments.txt
++ python3 waf --cwd=/home/yusuf/Desktop/cmp625_project/CMP625/results/pilot-20261227-085609-YxMsmf/w8 --run 'multi-run-power --scenario=4 --nomadicTrace=../pilot.ns_movements --pilotAudit=1 --nNodes=50 --nSources=5 --simTime=30 --width=2000 --height=2000 --dataRate=2048bps --packetSize=64 --lossModel=3 --fading=0 --routingProtocol=2 --routingProtocolName=APLRE --a=0.005 --b=60 --RngSeed=1 --startRngRun=1 --stopRngRun=1 --currentRngRun=1 --externalRngRunControl=1 --csvFileNamePrefix=pilot --ns3::aodv::RoutingProtocol::TrendWeight=8'
++ echo 0
++ head -3 /home/yusuf/Desktop/cmp625_project/CMP625/results/pilot-20261227-085609-YxMsmf/w8/pilot-Summary.csv
++ tail -1
+1,5,2061.84,10228.6,119,595,118.8,594,0.2,1,0.168067,0.168067,99.8319,99.8319,,4656,,11.0811,0.444147,0.218121,207.142,695.902,3.69946,3.70235,0.62,0.65,21.9928,36.6161
+++ grep -c '^Pilot node [0-9]* TrendWeight=8$' /home/yusuf/Desktop/cmp625_project/CMP625/results/pilot-20261227-085609-YxMsmf/w8/console.log
++ [[ 50 == 50 ]]
++ cmp /home/yusuf/Desktop/cmp625_project/CMP625/results/pilot-20261227-085609-YxMsmf/w0/positions.csv /home/yusuf/Desktop/cmp625_project/CMP625/results/pilot-20261227-085609-YxMsmf/w8/positions.csv
++ cmp /home/yusuf/Desktop/cmp625_project/CMP625/results/pilot-20261227-085609-YxMsmf/w0/flows.csv /home/yusuf/Desktop/cmp625_project/CMP625/results/pilot-20261227-085609-YxMsmf/w8/flows.csv
++ python3 ../scripts/check-nomadic-pilot.py /home/yusuf/Desktop/cmp625_project/CMP625/results/pilot-20261227-085609-YxMsmf
++ tee /home/yusuf/Desktop/cmp625_project/CMP625/results/pilot-20261227-085609-YxMsmf/check.txt
+Nodes moving: 50/50. Samples: 2100 per run. Max error (m): 1.3955808704327983e-09
+Identical positions and flow schedules. Startup 10 s, jitter 0-0.5 s, stop 41 s.
+Weight 0: sent=595 received=594 lost=1 relay IP sends=372 by source={'10.1.0.47': 238, '10.1.0.50': 125, '10.1.0.49': 9}
+Control sends=2398 {'LPP': 2050, 'RREQ': 316, 'RREP': 31, 'RERR': 1} UDP payload bytes=28747 {'LPP': 20500, 'RREQ': 7584, 'RREP': 651, 'RERR': 12}
+Distinct origin/ID pairs=8 RREQ sends by origin with nonzero hop count=7
+Weight 8: sent=595 received=594 lost=1 relay IP sends=372 by source={'10.1.0.47': 238, '10.1.0.50': 125, '10.1.0.49': 9}
+Control sends=2398 {'LPP': 2050, 'RREQ': 316, 'RREP': 31, 'RERR': 1} UDP payload bytes=28747 {'LPP': 20500, 'RREQ': 7584, 'RREP': 651, 'RERR': 12}
+Distinct origin/ID pairs=8 RREQ sends by origin with nonzero hop count=7
+data-ip.csv identical: True
+control-ip.csv identical: True
+pilot-Summary.csv identical: True
+++ printf 'Stage exit code: %s\n' 0
+Stage exit code: 0

@@ -20,6 +20,7 @@
 
 
 
+#include "plr-pilot-audit.h"
 #include <fstream>
 #include <iostream>
 
@@ -45,7 +46,6 @@
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("wirelessnetworks");
-
 
 void
 PrintCurrentTime ()
@@ -336,6 +336,8 @@ RoutingExperiment::Run (int argc, char **argv)
   
   bool verbose = false;
   int scenario = 1; // ManhattanGrid
+  std::string nomadicTrace;
+  bool pilotAudit = false;
   uint32_t routingProtocol = 4; ///< routing protocol, DSR default
   std::string routingProtocolName = ""; // name not specified
   int routingTables = 0; ///< routing tables
@@ -363,7 +365,9 @@ RoutingExperiment::Run (int argc, char **argv)
   cmd.AddValue ("verbose", "Turn on all WifiNetDevice log components", verbose);
   cmd.AddValue ("lossModel", "1=Friis;2=ItuR1411Los;3=TwoRayGround;4=LogDistance", lossModel);
   cmd.AddValue ("fading", "0=None;1=Nakagami;(buildings=1 overrides)", fading);
-  cmd.AddValue ("scenario", "1.ManhattanGrid from traceFile, 2.Highway, 3.RandomBox", scenario);
+  cmd.AddValue ("scenario", "1.ManhattanGrid, 2.Highway, 3.RandomWaypoint, 4.Nomadic trace", scenario);
+  cmd.AddValue ("nomadicTrace", "BonnMotion Nomadic NS-2 movement file for scenario 4", nomadicTrace);
+  cmd.AddValue ("pilotAudit", "Record positions, traffic schedule and IPv4 control sends for one run", pilotAudit);
   cmd.AddValue ("routingTables", "Dump routing tables at t=5 seconds", routingTables);
   cmd.AddValue ("routingProtocol", "1=OLSR;2=AODV;3=DSDV;4=DSR", routingProtocol);
   cmd.AddValue ("routingProtocolName", "Name of the routing protocol used for creating file name for storing results", routingProtocolName);
@@ -371,6 +375,9 @@ RoutingExperiment::Run (int argc, char **argv)
   cmd.AddValue ("b", "ETX parmeter beta", b);
   
   cmd.Parse (argc, argv);
+  NS_ABORT_MSG_IF (nNodes < 2 || nSources > nNodes / 2, "Need distinct source and sink nodes");
+  NS_ABORT_MSG_IF ((scenario == 4) != !nomadicTrace.empty (),
+                   "Use --scenario=4 and --nomadicTrace together");
 
   // Should be placed after cmd.Parse () because user can overload rng run number with command line option "--currentRngRun"
   RngSeedManager::SetRun (m_rngRun);
@@ -476,6 +483,19 @@ RoutingExperiment::Run (int argc, char **argv)
   //---------------------------------------------
   std::string sc;
   switch (scenario){
+  case 4:
+  {
+    sc = "Nomadic";
+    NS_ABORT_MSG_IF (!std::ifstream (nomadicTrace), "Cannot read " << nomadicTrace);
+    Ns2MobilityHelper ns2 (nomadicTrace);
+    ns2.Install (vehicles.Begin (), vehicles.End ());
+    for (uint32_t i = 0; i < nNodes; ++i)
+      {
+        NS_ABORT_MSG_IF (!vehicles.Get (i)->GetObject<MobilityModel> (),
+                         "Missing movement trace for node " << i);
+      }
+    break;
+  }
   case 1:
   {
 	  // Create Ns2MobilityHelper with the specified trace log file as parameter
@@ -692,6 +712,20 @@ RoutingExperiment::Run (int argc, char **argv)
   addressAdhoc.SetBase ("10.1.0.0", "255.255.0.0");
   Ipv4InterfaceContainer adhocInterfaces;
   adhocInterfaces = addressAdhoc.Assign (devices);
+  PilotAudit audit;
+  const Time stopTime = Seconds (netStartupTime + simulationDuration + 1);
+  if (pilotAudit)
+    {
+      NS_ABORT_MSG_IF (!m_externalRngRunControl || routingProtocol != 2,
+                       "Pilot audit requires external run control and AODV");
+      audit.Start (vehicles, stopTime);
+      for (uint32_t i = 0; i < nNodes; ++i)
+        {
+          DoubleValue weight;
+          vehicles.Get (i)->GetObject<aodv::RoutingProtocol> ()->GetAttribute ("TrendWeight", weight);
+          std::cout << "Pilot node " << i << " TrendWeight=" << weight.Get () << std::endl;
+        }
+    }
 
   //---------------------------------------------
   // Applications configuration
@@ -699,9 +733,7 @@ RoutingExperiment::Run (int argc, char **argv)
   Ptr<UniformRandomVariable> var = CreateObject<UniformRandomVariable> ();
   for (uint32_t i = 0; i<nSources; i++)
     {
-      std::ostringstream oss;
-      oss <<  "10.1.0." << i+1;
-      InetSocketAddress destinationAddress = InetSocketAddress (Ipv4Address (oss.str().c_str ()), port); // destination address for sorce apps
+      InetSocketAddress destinationAddress (adhocInterfaces.GetAddress (i), port);
       InetSocketAddress sinkReceivingAddress = InetSocketAddress (Ipv4Address::GetAny (), port); // sink nodes receive from any address
       double appJitter = var->GetValue (0.0,0.5); // half of a second jitter
     
@@ -709,9 +741,18 @@ RoutingExperiment::Run (int argc, char **argv)
       StatsSourceHelper sourceAppH (transportProtocol, destinationAddress);
       sourceAppH.SetConstantRate (DataRate (rate));
       sourceAppH.SetAttribute ("PacketSize", UintegerValue(packetSize));
-      ApplicationContainer sourceApps = sourceAppH.Install (vehicles.Get (50-1-i));// PAZI !!! fiksirano na 50 vozila!
-      sourceApps.Start (Seconds (netStartupTime+i* appStartDiff+appJitter)); // Every app starts "appStartDiff" seconds after previous one
-      sourceApps.Stop (Seconds (netStartupTime+simulationDuration+appJitter)); // Every app stops after finishes runnig of "simulationDuration" seconds
+      const uint32_t source = nNodes - 1 - i;
+      const Time start = Seconds (netStartupTime + i * appStartDiff + appJitter);
+      const Time stop = Seconds (netStartupTime + simulationDuration + appJitter);
+      ApplicationContainer sourceApps = sourceAppH.Install (vehicles.Get (source));
+      sourceApps.Start (start);
+      sourceApps.Stop (stop);
+      if (pilotAudit)
+        {
+          audit.flows << source << ',' << i << ',' << adhocInterfaces.GetAddress (source) << ','
+                      << adhocInterfaces.GetAddress (i) << ',' << start.GetNanoSeconds () << ','
+                      << stop.GetNanoSeconds () << ',' << rate << ',' << packetSize << '\n';
+        }
     
       // Sink 
       StatsSinkHelper sink (transportProtocol, sinkReceivingAddress);
@@ -745,7 +786,7 @@ RoutingExperiment::Run (int argc, char **argv)
   //---------------------------------------------
   // Start-stop simulation
   // Stop event is set so that all applications have enough tie to finish 
-  Simulator::Stop (Seconds (netStartupTime+simulationDuration+1));
+  Simulator::Stop (stopTime);
   NS_LOG_INFO ("Current simulation run [" << m_startRngRun << "->" << m_stopRngRun << "]: " << m_rngRun);
   Simulator::Schedule (Seconds (0), &PrintCurrentTime);
   Simulator::Run ();

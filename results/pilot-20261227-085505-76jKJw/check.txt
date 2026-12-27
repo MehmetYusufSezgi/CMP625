@@ -1,0 +1,1 @@
+Nodes moving: 50/50. Samples: 2100 per run. Max error (m): 1.3955808704327983e-09

@@ -7,6 +7,7 @@
 #include "ns3/wave-module.h"
 #include "ns3/aodv-module.h"
 #include "ns3/applications-module.h"
+#include "plr-pilot-audit.h"
 #include <fstream>
 #include <iostream>
 #include <set>
@@ -90,6 +91,8 @@ int main (int argc, char **argv)
   CommandLine command;
   command.AddValue ("layout", "chain: 110m range; direct: 250m range", layout);
   command.AddValue ("relayForwarding", "Enable IP forwarding at node 1", relayForwarding);
+  bool pilotAudit = false;
+  command.AddValue ("pilotAudit", "Check pilot control accounting on the chain", pilotAudit);
   command.Parse (argc, argv);
   NS_ABORT_MSG_IF (layout != "chain" && layout != "direct", "Unknown layout");
   const double maxRange = layout == "chain" ? 110.0 : 250.0;
@@ -140,6 +143,11 @@ int main (int argc, char **argv)
   Ipv4AddressHelper address;
   address.SetBase ("10.2.0.0", "255.255.255.0");
   address.Assign (devices);
+  PilotAudit audit;
+  if (pilotAudit)
+    {
+      audit.Start (nodes, Seconds (30));
+    }
   Ptr<Ipv4> relayIp = nodes.Get (1)->GetObject<Ipv4> ();
   relayIp->SetForwarding (relayIp->GetInterfaceForDevice (devices.Get (1)), relayForwarding);
 

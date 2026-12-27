@@ -1,0 +1,11 @@
+Nodes moving: 50/50. Samples: 2100 per run. Max error (m): 1.3955808704327983e-09
+Identical positions and flow schedules. Startup 10 s, jitter 0-0.5 s, stop 41 s.
+Weight 0: sent=595 received=594 lost=1 relay IP sends=372 by source={'10.1.0.47': 238, '10.1.0.50': 125, '10.1.0.49': 9}
+Control sends=2398 {'LPP': 2050, 'RREQ': 316, 'RREP': 31, 'RERR': 1} UDP payload bytes=28747 {'LPP': 20500, 'RREQ': 7584, 'RREP': 651, 'RERR': 12}
+Distinct origin/ID pairs=8 RREQ sends by origin with nonzero hop count=7
+Weight 8: sent=595 received=594 lost=1 relay IP sends=372 by source={'10.1.0.47': 238, '10.1.0.50': 125, '10.1.0.49': 9}
+Control sends=2398 {'LPP': 2050, 'RREQ': 316, 'RREP': 31, 'RERR': 1} UDP payload bytes=28747 {'LPP': 20500, 'RREQ': 7584, 'RREP': 651, 'RERR': 12}
+Distinct origin/ID pairs=8 RREQ sends by origin with nonzero hop count=7
+data-ip.csv identical: True
+control-ip.csv identical: True
+pilot-Summary.csv identical: True

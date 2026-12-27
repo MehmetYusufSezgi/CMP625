@@ -12,7 +12,7 @@ Keep this document updated after each project step discussed in this conversatio
 
 ## Current checkpoint
 
-2026-12-27. Milestone 1 complete on the home computer. See Steps 21–25 and NEXT_SESSION.md. The shared RREP correction passed the controlled regressions. The self-route remains documented. Mobility work awaits approval.
+2026-12-27. Milestone 2 functional pilot complete on the home computer. See Steps 26–30, NOMADIC_PILOT.md and NEXT_SESSION.md. Milestone 3 awaits approval.
 
 ## Historical checkpoint
 
@@ -758,3 +758,33 @@ No new execution errors. Next inspect the self-route and compare historical trac
 Same home computer build. Used `source scripts/common.sh` and run_logged with `NS_LOG='AodvRoutingProtocol=level_all|prefix_time|prefix_node:AodvRoutingTable=level_all|prefix_time|prefix_node' python3 waf --cwd="$folder" --run 'plr-chain-check --layout=chain --relayForwarding=1'` from ns3. [Invocation](../logs/self-route-yusuf-20261227-083834-3WZk51.log) and [raw results](../results/self-route-20261227-083834-svvNIg/) retained. Inspected RecvRequest, RouteOutput and RouteInput. The returning duplicate RREQ created a two-hop self-route. The extra source rebroadcast matters for overhead interpretation. No self-directed lookup from RouteOutput or data misforwarding observed in this flow. See MULTIHOP_VALIDATION.md. No RREQ changes.
 
 Used `cmp`, `grep -a`, `git hash-object` (exact commands in comparison log above) and `git diff --check`. Matches were byte-for-byte for the December 25 work computer smoke summary, all three multihop summaries and forwarding CSVs, the additional chain trace versus the final chain, the pinned original diamond versus zero weight, and December 25 enabled versus current enabled. No general equivalence or mobility inference. Updated PROJECT_LOG, RREP_FRESHNESS_CHECK, MULTIHOP_VALIDATION and NEXT_SESSION under docs/. No outstanding regression failure. Stop for review before Milestone 2.
+
+## Step 26 — 2026-12-27 | Milestone 2 inventory and driver preparation
+
+Home computer, development/automated-evaluation, HEAD 21e8cc02f717d5cbb160b4af7a4d53877ccccb3e (Milestone 1 approved). Reviewed docs, `git status -sb`, `git log --all --name-only --pretty=format:`, repository file search for BonnMotion/Nomadic, proposal and zip names, `command -v bm bonnmotion java javac pdftotext` and `java -version`. OpenJDK 11.0.32.1 available. Neither generator command found. Step 02 records BonnMotion 3.0.1 historically. The bundled ns-3 example specifies RandomWaypoint. No proposal PDF, Nomadic parameter set or generator archive located. Requested the original inputs. No installation or download.
+
+Inspected `ns3/scratch/multi-run-power.cc` and Ns2MobilityHelper. Existing scenario 1 has a fixed ManhattanGrid path. Added a separate scenario 4 requiring an explicit Nomadic trace and installing it against vehicle container indices. Checked for missing mobility models. Replaced 50-1-i with nNodes-1-i, used assigned sink addresses and enforced the driver's stated disjoint endpoint constraint. Traffic duration remains simTime plus 10 s startup and 1 s drain for total simulation time.
+
+`bash scripts/run-smoke.sh` passed (595/595). `cmp` of plr-smoke-Summary.csv against the 083755 Milestone 1 reference returned 0. See `logs/smoke-yusuf-20261227-084811-ZIZ8NQ.log` and `results/smoke-yusuf-20261227-084811-4ogd1V/`. This is an existing driver regression only. The Nomadic input path awaits real traces. Next verify optional tracing.
+
+## Step 27 — 2026-12-27 | Validate pilot observations on existing fixtures
+
+Same home computer and revision 21e8cc0 plus local changes. Added opt-in `--pilotAudit=1` to multi-run-power, then shared the observer in `ns3/scratch/plr-pilot-audit.h` with `ns3/scratch/plr-chain-check.cc`. No routing or trend edits. Position samples use container index and node ID, including time zero, every integer second and the scheduled stop. The main driver logs traffic endpoint addresses and scheduled times. Control rows are outgoing IPv4 Tx events on non-loopback interfaces for UDP destination 654 with an AODV header. Each send counts once including rebroadcasts. This excludes link-layer retries and does not establish successful radio delivery.
+
+- `source scripts/common.sh` and run_logged with `python3 waf --cwd="$folder" --run "$args"` in ns3. [Exact smoke arguments](../results/driver-audit-20261227-084941-WEoqa4/arguments.txt) include pilotAudit. [Driver audit](../logs/driver-audit-yusuf-20261227-084941-CY6RxA.log) returned 0. The summary matched the Milestone 1 reference with cmp. Sources 49–45 mapped to sinks 0–4. Recorded 2100 position samples over 0–41 s, 2050 LPP transmissions and zero RREQs.
+- [Chain audit command and counts](../logs/control-audit-yusuf-20261227-085024-eFNulj.log) using `plr-chain-check --layout=chain --relayForwarding=1 --pilotAudit=1`. Exit 0, 12/12 delivered and forwarding.csv identical to Milestone 1. [IP sends](../results/control-audit-20261227-085024-LEGR2s/control-ip.csv) included 90 LPP, 2 RREP, 4 RREQ. Node 0 sent IDs 1 and 2 at hop zero and repeated ID 2 at hop two after node 1 sent it at hop one. The existing AODV trace also counted three source sends. No deduplication.
+- `git diff --check` clean. These checks validate instrumentation only. No Nomadic trace or paired pilot yet. Updated NEXT_SESSION.md. Resume once the original proposal requirements and generator are available.
+
+## Step 28 — 2026-12-27 | Recover inputs and generate Nomadic movements
+
+Home computer, HEAD 21e8cc0 plus local Milestone 2 edits. Read the supplied proposal with `pdftotext -layout CMP625_V2X_Project_Proposal.pdf -` and inspected dependencies/bonnmotion.zip using unzip and sha256sum. Proposal SHA-256 0d707bd3114c116fcfba3cb31c74cbae65814441799cd67ccbbc590d495dd8f2. Nomadic required, numerical settings provisional. Added scripts/generate-nomadic.sh. `bash scripts/generate-nomadic.sh` confirmed 3.0.1, compiled locally, generated 50 nodes for 41 s and exported NSFile without extra margin. [First log](../logs/nomadic-generation-yusuf-20261227-085432-ePyibV.log) and [artifacts](../results/nomadic-20261227-085432-jDJbkm/). Exit 0 with insertion warnings investigated below. Next integrate the actual trace.
+
+## Step 29 — 2026-12-27 | Matched functional pilot
+
+Same revision. Extended ns3/scratch/plr-pilot-audit.h with UDP payload sizes and data Tx records. Added scripts/run-nomadic-pilot.sh and scripts/check-nomadic-pilot.py. Ran `bash scripts/run-nomadic-pilot.sh results/nomadic-20261227-085432-jDJbkm`. [First pilot log](../logs/nomadic-pilot-yusuf-20261227-085505-icBiGK.log) and [raw results](../results/pilot-20261227-085505-76jKJw/). An early manual comparison while weight 8 was writing showed different file lengths. The finished pair passed cmp and native position verification, exit 0. Both weights delivered 594/595. Next confirm the loaded weights and repeatability.
+
+## Step 30 — 2026-12-27 | Verify reproducibility and close Milestone 2
+
+Same revision. Added per-node attribute readback in ns3/scratch/multi-run-power.cc and checks in the runner. Repeated `bash scripts/generate-nomadic.sh` ([log](../logs/nomadic-generation-yusuf-20261227-085607-GFeb5l.log)), compared trace.sha256 with cmp and ran `bash scripts/run-nomadic-pilot.sh results/nomadic-20261227-085607-tvTMt3` ([log](../logs/nomadic-pilot-yusuf-20261227-085609-J26rJM.log), [outputs](../results/pilot-20261227-085609-YxMsmf/)). Exit 0. Both generations produced identical manifests. All 50 attributes per run matched. Replayed flow, position, data, control and summary files matched byte-for-byte.
+
+Investigated 399 insertion warnings per generation in MobileNode.java and Nomadic.java. Added realized-speed reporting to the checker. `python3 scripts/check-nomadic-pilot.py results/pilot-20261227-085609-YxMsmf`, cmp, grep, bash -n and git diff --check passed ([verification](../logs/nomadic-verify-yusuf-20261227-085645-vEDZaN.log)). All nodes moved, max sampled error 1.396e-9 m. Four segments exceeded the nominal maximum. Both weights recorded 372 relay sends and 2398 control sends including seven returning origin rebroadcasts. No observed forwarding change. Documented choices and limitations in NOMADIC_PILOT.md and updated NEXT_SESSION.md. No routing changes. Pause for review before Milestone 3.
