@@ -14,9 +14,13 @@ main() {
     git -C "$CMP625_ROOT" rev-parse HEAD > "$run_dir/project-commit.txt"
     cd "$CMP625_ROOT/ns3"
     cp NS3_COMMIT.txt UPSTREAM_COMMIT.txt "$run_dir/"
-    printf '%s\n' plr-rrep-freshness-check > "$run_dir/arguments.txt"
+    local arguments=plr-rrep-freshness-check
+    if [[ ${1:-} == --edges ]]; then
+        arguments+=" --edges=1"
+    fi
+    printf '%s\n' "$arguments" > "$run_dir/arguments.txt"
     if NS_LOG='AodvRoutingProtocol=level_all|prefix_time|prefix_node' \
-        "$CMP625_PYTHON" waf --cwd="$run_dir" --run plr-rrep-freshness-check \
+        "$CMP625_PYTHON" waf --cwd="$run_dir" --run "$arguments" \
         > "$run_dir/console.log" 2>&1; then
         status=0
     else
@@ -26,7 +30,9 @@ main() {
     if [[ -f "$run_dir/summary.csv" ]]; then
         cat "$run_dir/summary.csv"
     fi
-    if [[ -f "$run_dir/outcome.txt" ]]; then
+    if [[ ${1:-} == --edges ]]; then
+        tail -n 12 "$run_dir/console.log"
+    elif [[ -f "$run_dir/outcome.txt" ]]; then
         printf 'RESULT: %s\n' "$(cat "$run_dir/outcome.txt")"
     else
         tail -n 60 "$run_dir/console.log"
@@ -34,4 +40,4 @@ main() {
     return "$status"
 }
 
-run_logged rrep-freshness main
+run_logged rrep-freshness main "$@"

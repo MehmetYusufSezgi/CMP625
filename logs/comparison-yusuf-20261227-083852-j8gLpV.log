@@ -1,0 +1,84 @@
+2026-12-27T08:38:52+03:00
+yusuf
+Project: /home/yusuf/Desktop/cmp625_project/CMP625
+8347d916a9d1849274ec4b5fac17e1ea570c399a
+ M docs/PROJECT_LOG.md
+ M ns3/scratch/plr-rrep-freshness-check.cc
+ M ns3/src/aodv/model/aodv-routing-protocol.cc
+ M scripts/run-rrep-freshness-check.sh
+?? logs/build-yusuf-20261227-083444-xo3PQX.log
+?? logs/build-yusuf-20261227-083444-xo3PQX.log.exit-status
+?? logs/build-yusuf-20261227-083722-JWUwLy.log
+?? logs/build-yusuf-20261227-083722-JWUwLy.log.exit-status
+?? logs/build-yusuf-20261227-083747-P8amM7.log
+?? logs/build-yusuf-20261227-083747-P8amM7.log.exit-status
+?? logs/comparison-yusuf-20261227-083852-j8gLpV.log
+?? logs/multihop-yusuf-20261227-083811-mMpVoI.log
+?? logs/multihop-yusuf-20261227-083811-mMpVoI.log.exit-status
+?? logs/rrep-freshness-yusuf-20261227-083652-DwjXmp.log
+?? logs/rrep-freshness-yusuf-20261227-083652-DwjXmp.log.exit-status
+?? logs/rrep-freshness-yusuf-20261227-083657-GYbNHt.log
+?? logs/rrep-freshness-yusuf-20261227-083657-GYbNHt.log.exit-status
+?? logs/rrep-freshness-yusuf-20261227-083727-2cfweg.log
+?? logs/rrep-freshness-yusuf-20261227-083727-2cfweg.log.exit-status
+?? logs/rrep-freshness-yusuf-20261227-083729-W1hcZk.log
+?? logs/rrep-freshness-yusuf-20261227-083729-W1hcZk.log.exit-status
+?? logs/rrep-freshness-yusuf-20261227-083751-AFvYUI.log
+?? logs/rrep-freshness-yusuf-20261227-083751-AFvYUI.log.exit-status
+?? logs/rrep-freshness-yusuf-20261227-083753-Z3l7Q3.log
+?? logs/rrep-freshness-yusuf-20261227-083753-Z3l7Q3.log.exit-status
+?? logs/self-route-yusuf-20261227-083834-3WZk51.log
+?? logs/self-route-yusuf-20261227-083834-3WZk51.log.exit-status
+?? logs/smoke-yusuf-20261227-083755-Ev7h29.log
+?? logs/smoke-yusuf-20261227-083755-Ev7h29.log.exit-status
+?? logs/trend-check-yusuf-20261227-083816-hxp6yS.log
+?? logs/trend-check-yusuf-20261227-083816-hxp6yS.log.exit-status
+?? results/multihop-yusuf-20261227-083811-h9jUrH/
+?? results/rrep-freshness-yusuf-20261227-083652-eEBM2a/
+?? results/rrep-freshness-yusuf-20261227-083657-vncJ4E/
+?? results/rrep-freshness-yusuf-20261227-083727-dPbLKk/
+?? results/rrep-freshness-yusuf-20261227-083729-ZFBhHV/
+?? results/rrep-freshness-yusuf-20261227-083751-s3lTld/
+?? results/rrep-freshness-yusuf-20261227-083753-YI8PGK/
+?? results/self-route-20261227-083834-svvNIg/
+?? results/smoke-yusuf-20261227-083755-jFmPsP/
+?? results/trend-yusuf-20261227-083816-W7JA79/
++ compare_milestone_runs
++ for c in chain chain-relay-off direct-relay-off
++ for f in summary.csv forwarding.csv
++ cmp results/multihop-ekin-20261225-072141-jzhlUc/chain/summary.csv results/multihop-yusuf-20261227-083811-h9jUrH/chain/summary.csv
++ for f in summary.csv forwarding.csv
++ cmp results/multihop-ekin-20261225-072141-jzhlUc/chain/forwarding.csv results/multihop-yusuf-20261227-083811-h9jUrH/chain/forwarding.csv
++ for c in chain chain-relay-off direct-relay-off
++ for f in summary.csv forwarding.csv
++ cmp results/multihop-ekin-20261225-072141-jzhlUc/chain-relay-off/summary.csv results/multihop-yusuf-20261227-083811-h9jUrH/chain-relay-off/summary.csv
++ for f in summary.csv forwarding.csv
++ cmp results/multihop-ekin-20261225-072141-jzhlUc/chain-relay-off/forwarding.csv results/multihop-yusuf-20261227-083811-h9jUrH/chain-relay-off/forwarding.csv
++ for c in chain chain-relay-off direct-relay-off
++ for f in summary.csv forwarding.csv
++ cmp results/multihop-ekin-20261225-072141-jzhlUc/direct-relay-off/summary.csv results/multihop-yusuf-20261227-083811-h9jUrH/direct-relay-off/summary.csv
++ for f in summary.csv forwarding.csv
++ cmp results/multihop-ekin-20261225-072141-jzhlUc/direct-relay-off/forwarding.csv results/multihop-yusuf-20261227-083811-h9jUrH/direct-relay-off/forwarding.csv
++ cmp results/self-route-20261227-083834-svvNIg/forwarding.csv results/multihop-yusuf-20261227-083811-h9jUrH/chain/forwarding.csv
++ cmp results/smoke-ekin-20261225-071717-YliWzy/plr-smoke-Summary.csv results/smoke-yusuf-20261227-083755-jFmPsP/plr-smoke-Summary.csv
++ cmp results/trend-checkpoint/upstream/forwarding.csv results/trend-yusuf-20261227-083816-W7JA79/zero/forwarding.csv
++ cmp results/trend-ekin-20261225-071732-NXPTuo/enabled/forwarding.csv results/trend-yusuf-20261227-083816-W7JA79/enabled/forwarding.csv
++ grep -aE 'node 0.*(Send RREQ|receive RREQ|Duplicate, but no|SendTo|SendPacket|Forwarding RREQ)' results/self-route-20261227-083834-svvNIg/console.log
++ head -12
++15.000000000s 0 [node 0] Send RREQ with id 1 to socket
++15.240000000s 0 [node 0] Send RREQ with id 2 to socket
++15.255576666s 0 [node 0] Duplicate, but no route in the table. Continue...
++15.255576666s 0 [node 0] 10.2.0.1 receive RREQ with hop count 2 ID 2 to destination 10.2.0.3
++15.262653664s 0 [node 0] AodvRoutingProtocol:SendPacketFromQueue(0x64a58b9a0750)
++ grep -a 'node 0.*RouteOutput(' results/self-route-20261227-083834-svvNIg/console.log
++ cut -d '>' -f2
++ sort
++ uniq -c
+      1  10.2.0.3)
+     12  10.2.0.3, 0)
++ git hash-object ns3/src/aodv/model/aodv-routing-protocol.cc ns3/scratch/plr-rrep-freshness-check.cc scripts/run-rrep-freshness-check.sh
+595c63e415394a28a40ba48510063d7d9e28dc12
+53e2a93c15882a51d51e72095dbeb38e65d9d1f8
+a0d47c697ed052070e62c29ad925ff679270738f
+++ printf 'Stage exit code: %s\n' 0
+Stage exit code: 0

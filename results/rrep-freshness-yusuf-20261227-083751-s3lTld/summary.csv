@@ -1,0 +1,4 @@
+case,initial_sequence,second_sequence,initial_advertised_cost,second_advertised_cost,first_received,second_received,gateway_before,gateway_after,expected_gateway
+stale,10,8,100,0,1,1,10.2.0.1,10.2.0.1,10.2.0.1
+equal,10,10,100,0,1,1,10.2.0.1,10.2.0.3,10.2.0.3
+newer,10,12,100,180,1,1,10.2.0.1,10.2.0.3,10.2.0.3

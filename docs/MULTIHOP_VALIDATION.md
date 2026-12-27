@@ -68,3 +68,11 @@ The controlled topology does not prove loop freedom, robust behavior under mobil
 - The upstream ETX fields are printed as `uint8_t` characters in some debug/table output. Preserve the raw output; use explicit numeric tracing when auditing costs.
 
 These observations are recorded without modifying the routing baseline or claiming a performance improvement. Next: review the targeted baseline correctness conditions, then create a controlled alternative-path case for penalty and route-selection validation.
+
+## Home computer follow-up, 2026-12-27
+
+The [instrumented chain](../results/self-route-20261227-083834-svvNIg/console.log) on the corrected build shows node 0 issuing RREQ ID 2 at 15.240 s and receiving it back from the relay at 15.255576666 s. In RecvRequest the PLR duplicate check continues when there is no existing route to the origin. The reverse-route insertion then installs the source's own address via the relay. The [snapshots](../results/self-route-20261227-083834-svvNIg/routing-tables.txt) show that two-hop entry UP at 16 s and DOWN at 27 s.
+
+A valid entry can be selected by the AODV lookup while active. The observed source RouteOutput calls targeted .3 only. All 12 data sequences traversed the relay once with TTL 63. Self-addressed application traffic was not exercised. No data impact was observed here.
+
+The source transmitted three RREQs for two locally initiated IDs. The relay discarded the returning duplicate at 15.263108997 s. Count actual control transmissions including rebroadcasts when measuring overhead. The duplicate handling could matter under mobility. Leave it common to both configurations and review its contribution in the pilot. No RREQ change was made.

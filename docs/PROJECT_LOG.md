@@ -12,6 +12,10 @@ Keep this document updated after each project step discussed in this conversatio
 
 ## Current checkpoint
 
+2026-12-27. Milestone 1 complete on the home computer. See Steps 21–25 and NEXT_SESSION.md. The shared RREP correction passed the controlled regressions. The self-route remains documented. Mobility work awaits approval.
+
+## Historical checkpoint
+
 29 November 2026: see Steps 18–19 for the implemented prototype, controlled two-relay result and latest run evidence. Earlier entries below preserve the decisions at the time.
 
 Restart update (2026-11-25): the user created a public Git repository at `/home/ekin/Desktop/cmp625/CMP625`. The work computer has now built the baseline successfully (2m5.072s) and passed the smoke test with 595/595 packets and exit status 0. The assistant's separate validation also passed. Preserve both sets of evidence. The source/scripts/logs/results have not yet been confirmed committed and pushed.
@@ -683,3 +687,74 @@ Results: /home/ekin/Desktop/cmp625/CMP625/results/multihop-ekin-20261225-072141-
 Outcome: all three case assertions passed; see per-case summary.csv, forwarding.csv and routing-tables.txt.
 
 The routing algorithm is unchanged. This checks one controlled topology, not loop freedom or performance under mobility.
+
+## Step 21 — 2026-12-27 | Home computer build and freshness reproduction
+
+Branch `development/automated-evaluation`, HEAD `8347d916a9d1849274ec4b5fac17e1ea570c399a`. Clean tracked tree at start. Checked `git status -sb`, `cat ns3/*COMMIT*`, Python 3.10.12 and G++ 11.4.0. Kept the tracked ns-3.29 tree. No downloads or installation.
+
+- `bash scripts/build-baseline.sh` succeeded (build 2m6.351s). Evidence in `logs/build-yusuf-20261227-083444-xo3PQX.log`.
+- `bash scripts/run-rrep-freshness-check.sh` returned 0 with STALE_RREP_ACCEPTED. All six replies arrived. The cheaper 8 replaced 10, and the equal and newer controls switched correctly. See `logs/rrep-freshness-yusuf-20261227-083652-DwjXmp.log` and `results/rrep-freshness-yusuf-20261227-083652-eEBM2a/`. No routing changes. Next check pending discovery.
+
+## Step 22 — 2026-12-27 | Exercise pending discovery, wrap and ACKs
+
+Same HEAD, added optional edge mode to `ns3/scratch/plr-rrep-freshness-check.cc` and `scripts/run-rrep-freshness-check.sh`. Default cases and expectations preserved. Inspected SendRequest, RecvReply and RoutingTableEntry::Invalidate. Expiry retains a valid sequence and SendRequest can advertise it during IN_SEARCH. The origin's unconditional second update could undo an equality guard alone.
+
+- `bash scripts/run-rrep-freshness-check.sh --edges` failed as expected on unchanged routing (exit 1). See `logs/rrep-freshness-yusuf-20261227-083657-GYbNHt.log` and `results/rrep-freshness-yusuf-20261227-083657-vncJ4E/`.
+- Output 0,1,2,0,1,1. The reverse wrap offer displaced sequence 0. A request advertised 10, but the reply with 8 released queued data at 17.050160333 s before sequence 12 arrived. Both requested ACKs were emitted. The final released column checks one send and final gateway only. The held_until_fresh column separately detects premature transmission. Next apply the approved shared correction and rerun.
+
+## Step 23 — 2026-12-27 | Shared RREP correction and fixture diagnosis
+
+Home computer, HEAD 8347d91 plus local edits. Changed only RecvReply in `ns3/src/aodv/model/aodv-routing-protocol.cc`. Use unsigned 32-bit subtraction and positive half-range ordering. Only equal sequence numbers enter activity/ETX/hop/lifetime comparisons. A stale reply receives a requested ACK, then returns before propagation or search completion. Removed the redundant unconditional IN_SEARCH write. No metric or packet changes.
+
+- `bash scripts/build-baseline.sh` passed (`logs/build-yusuf-20261227-083722-JWUwLy.log`). `bash scripts/run-rrep-freshness-check.sh` reported STALE_RREP_REJECTED with controls passing (`results/rrep-freshness-yusuf-20261227-083727-dPbLKk/`).
+- `bash scripts/run-rrep-freshness-check.sh --edges` returned 1 with 1,1,2,1,1,0 (`results/rrep-freshness-yusuf-20261227-083729-ZFBhHV/`). The table stayed IN_SEARCH after the stale reply. Fresh sequence 12 released the packet at 17.200160332 s. The left advertiser received it at 17.200633665 s and sent RERR because the synthetic destination does not exist. That invalidated the route before the final lookup. See the raw console and table, also runner logs with times 083727 and 083729. The chained suite stopped there.
+- Isolated this artifact in the new edge fixture only by disabling IP forwarding on both synthetic advertisers. This retains the final gateway assertion and all other expectations. Default diagnostic and production forwarding unchanged. Next repeat the full suite.
+
+### Automated multihop record for Step 24
+
+Date: 2026-12-27T08:38:16+03:00
+
+Command: bash scripts/run-multihop-check.sh
+
+Purpose: test a forced two-hop path, disable its relay, and check a direct-link control.
+
+Source commit: 8347d916a9d1849274ec4b5fac17e1ea570c399a (see raw log for working-tree status).
+
+Stage exit status: 0
+
+Results: /home/yusuf/Desktop/cmp625_project/CMP625/results/multihop-yusuf-20261227-083811-h9jUrH
+
+Outcome: all three case assertions passed; see per-case summary.csv, forwarding.csv and routing-tables.txt.
+
+This run includes the uncommitted shared RREP correction. This checks one controlled topology, not loop freedom or performance under mobility.
+
+### Trend validation run on 2026-12-27T08:38:23+03:00
+
+Host `yusuf`, source `8347d91`. Command `bash scripts/run-trend-check.sh`.
+
+Exit status `0`. [Run evidence](../results/trend-yusuf-20261227-083816-W7JA79).
+
+zero (sent, received, fading forwards, steady forwards) `8,8,8,0`.
+
+enabled (sent, received, fading forwards, steady forwards) `8,8,0,8`.
+
+## Step 24 — 2026-12-27 | Final regression suite
+
+Home computer, 8347d91 plus the three local source/script edits in Steps 22–23. The generated records above report HEAD. The exact tested files are identified by Git blob hashes in [the comparison log](../logs/comparison-yusuf-20261227-083852-j8gLpV.log). Each command below returned 0. Raw logs and sibling exit statuses are in logs/ with the indicated time on 20261227. Run directories contain individual artifacts.
+
+| Command | Log time | Result |
+|---|---|---|
+| `bash scripts/build-baseline.sh` | 083747 | Configured and built successfully |
+| `bash scripts/run-rrep-freshness-check.sh` | 083751 | [Stale rejected, equal and newer accepted](../results/rrep-freshness-yusuf-20261227-083751-s3lTld/summary.csv) |
+| `bash scripts/run-rrep-freshness-check.sh --edges` | 083753 | [1,1,2,1,1,1](../results/rrep-freshness-yusuf-20261227-083753-YI8PGK/console.log) including two ACKs and one data transmission after the fresh reply |
+| `bash scripts/run-smoke.sh` | 083755 | [595/595](../results/smoke-yusuf-20261227-083755-jFmPsP/plr-smoke-Summary.csv) |
+| `bash scripts/run-multihop-check.sh` | 083811 | [Chain, disabled relay, direct](../results/multihop-yusuf-20261227-083811-h9jUrH/) delivered 12, 0, 12 with 3, 3, 0 source RREQ transmissions |
+| `bash scripts/run-trend-check.sh` | 083816 | [All 12 metric cases](../results/trend-yusuf-20261227-083816-W7JA79/metric.log) matched. Both paths delivered 8/8. Weight 0 via A, weight 8 via B. |
+
+No new execution errors. Next inspect the self-route and compare historical traces.
+
+## Step 25 — 2026-12-27 | Self-route and equivalence audit
+
+Same home computer build. Used `source scripts/common.sh` and run_logged with `NS_LOG='AodvRoutingProtocol=level_all|prefix_time|prefix_node:AodvRoutingTable=level_all|prefix_time|prefix_node' python3 waf --cwd="$folder" --run 'plr-chain-check --layout=chain --relayForwarding=1'` from ns3. [Invocation](../logs/self-route-yusuf-20261227-083834-3WZk51.log) and [raw results](../results/self-route-20261227-083834-svvNIg/) retained. Inspected RecvRequest, RouteOutput and RouteInput. The returning duplicate RREQ created a two-hop self-route. The extra source rebroadcast matters for overhead interpretation. No self-directed lookup from RouteOutput or data misforwarding observed in this flow. See MULTIHOP_VALIDATION.md. No RREQ changes.
+
+Used `cmp`, `grep -a`, `git hash-object` (exact commands in comparison log above) and `git diff --check`. Matches were byte-for-byte for the December 25 work computer smoke summary, all three multihop summaries and forwarding CSVs, the additional chain trace versus the final chain, the pinned original diamond versus zero weight, and December 25 enabled versus current enabled. No general equivalence or mobility inference. Updated PROJECT_LOG, RREP_FRESHNESS_CHECK, MULTIHOP_VALIDATION and NEXT_SESSION under docs/. No outstanding regression failure. Stop for review before Milestone 2.

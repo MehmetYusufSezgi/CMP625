@@ -1706,8 +1706,11 @@ RoutingProtocol::RecvReply (Ptr<Packet> p, Ipv4Address receiver, Ipv4Address sen
                               /*nextHop=*/ sender, /*lifeTime=*/ rrepHeader.GetLifeTime (),
                               /*etx*/ rrepHeader.GetEtx ());
   RoutingTableEntry toDst;
+  bool stale = false;
   if (m_routingTable.LookupRoute (dst, toDst))
     {
+      // Subtract in unsigned sequence space so wraparound is defined.
+      const uint32_t delta = rrepHeader.GetDstSeqno () - toDst.GetSeqNo ();
       /*
        * The existing entry is updated only in the following circumstances:
        * (i) the sequence number in the routing table is marked as invalid in route table entry.
@@ -1718,12 +1721,12 @@ RoutingProtocol::RecvReply (Ptr<Packet> p, Ipv4Address receiver, Ipv4Address sen
           NS_LOG_DEBUG ("      Route updated: the sequence number in the routing table is marked as invalid in route table entry.");
         }
       // (ii)the Destination Sequence Number in the RREP is greater than the node's copy of the destination sequence number and the known value is valid,
-      else if ((int32_t (rrepHeader.GetDstSeqno ()) - int32_t (toDst.GetSeqNo ())) > 0)
+      else if (delta != 0 && delta < 0x80000000u)
         {
           m_routingTable.Update (newEntry);
           NS_LOG_DEBUG ("      Route updated: the Destination Sequence Number in the RREP is greater than the node's copy of the destination sequence number and the known value is valid.");
         }
-      else
+      else if (delta == 0)
         {
           // (iii) the sequence numbers are the same, but the route is marked as inactive.
           if (toDst.GetFlag () != VALID)
@@ -1751,6 +1754,10 @@ RoutingProtocol::RecvReply (Ptr<Packet> p, Ipv4Address receiver, Ipv4Address sen
               NS_LOG_DEBUG ("      Route updated: the same route, lite time is updated.");
             }
         }
+      else
+        {
+          stale = true;
+        }
     }
   else
     {
@@ -1764,13 +1771,20 @@ RoutingProtocol::RecvReply (Ptr<Packet> p, Ipv4Address receiver, Ipv4Address sen
       SendReplyAck (sender);
       rrepHeader.SetAckRequired (false);
     }
+  // Acknowledge receipt even when rejecting the route. Leave any pending
+  // discovery and its queue intact, and do not propagate the stale offer.
+  if (stale)
+    {
+      NS_LOG_DEBUG ("Ignoring stale RREP for " << dst);
+      return;
+    }
     
   NS_LOG_LOGIC ("receiver " << receiver << " origin " << rrepHeader.GetOrigin ());
   if (IsMyOwnAddress (rrepHeader.GetOrigin ()))
     {
       if (toDst.GetFlag () == IN_SEARCH)
         {
-          m_routingTable.Update (newEntry);
+          // The accepted reply already replaced the search entry above.
           m_addressReqTimer[dst].Remove ();
           m_addressReqTimer.erase (dst);
         }

@@ -1,6 +1,6 @@
 /* CMP625: controlled diagnostic of upstream RREP freshness.
  * The destination addresses are synthetic; only ns-3 simulated packets
- * are used. No routing-protocol implementation files are modified.
+ * are used. The optional edge tests share the same topology.
  */
 #include "ns3/core-module.h"
 #include "ns3/network-module.h"
@@ -98,9 +98,10 @@ Ptr<Socket> MakeSocket (Ptr<Node> node, Ipv4Address local)
   return socket;
 }
 
-void SendRrep (Ptr<Socket> socket, Ipv4Address dst, uint32_t seq, uint8_t cost)
+void SendOffer (Ptr<Socket> socket, Ipv4Address dst, uint32_t seq, uint8_t cost, bool shortLife, bool ack)
 {
-  aodv::RrepHeader rrep (0, 1, dst, seq, ORIGIN, Seconds (30), cost);
+  aodv::RrepHeader rrep (0, 1, dst, seq, ORIGIN, Seconds (shortLife ? 1 : 30), cost);
+  rrep.SetAckRequired (ack);
   Ptr<Packet> packet = Create<Packet> ();
   packet->AddHeader (rrep);
   packet->AddHeader (aodv::TypeHeader (aodv::AODVTYPE_RREP));
@@ -108,22 +109,118 @@ void SendRrep (Ptr<Socket> socket, Ipv4Address dst, uint32_t seq, uint8_t cost)
   NS_ABORT_MSG_IF (sent != static_cast<int> (packet->GetSize ()), "Synthetic RREP send failed");
 }
 
+void SendRrep (Ptr<Socket> socket, Ipv4Address dst, uint32_t seq, uint8_t cost)
+{
+  SendOffer (socket, dst, seq, cost, false, false);
+}
+
+const Ipv4Address SEARCH ("10.2.0.93");
+unsigned acks = 0;
+unsigned sends = 0;
+bool requestedTen = false;
+
+void ControlTx (Ptr<const Packet> packet)
+{
+  Ptr<Packet> copy = packet->Copy ();
+  aodv::TypeHeader type;
+  copy->RemoveHeader (type);
+  if (type.Get () == aodv::AODVTYPE_RREP_ACK)
+    {
+      ++acks;
+    }
+  if (type.Get () == aodv::AODVTYPE_RREQ)
+    {
+      aodv::RreqHeader request;
+      copy->RemoveHeader (request);
+      if (request.GetDst () == SEARCH && !request.GetUnknownSeqno () && request.GetDstSeqno () == 10)
+        {
+          requestedTen = true;
+        }
+    }
+}
+
+void DataTx (Ptr<const Packet> packet, Ptr<Ipv4>, uint32_t interface)
+{
+  Ipv4Header ip;
+  packet->PeekHeader (ip);
+  if (interface != 0 && ip.GetDestination () == SEARCH)
+    {
+      ++sends;
+    }
+}
+
+Ipv4Address Gateway (Ptr<aodv::RoutingProtocol> routing, Ipv4Address dst)
+{
+  Ipv4Header ip;
+  ip.SetSource (ORIGIN);
+  ip.SetDestination (dst);
+  ip.SetProtocol (17);
+  Socket::SocketErrno error = Socket::ERROR_NOTERROR;
+  Ptr<Ipv4Route> route = routing->RouteOutput (Create<Packet> (), ip, 0, error);
+  return route && error == Socket::ERROR_NOTERROR ? route->GetGateway () : Ipv4Address ("0.0.0.0");
+}
+
+bool initial = false, wrapped = false, held = false;
+
+void CheckGateway (Ptr<aodv::RoutingProtocol> routing, Ipv4Address dst, Ipv4Address expected, bool *ok)
+{
+  *ok = Gateway (routing, dst) == expected;
+}
+
+void StartSearch (Ptr<Socket> source)
+{
+  NS_ABORT_MSG_IF (source->SendTo (Create<Packet> (32), 0, InetSocketAddress (SEARCH, 9000)) != 32,
+                   "Cannot start search");
+}
+
+void CheckSearch (Ptr<aodv::RoutingProtocol> routing, Ptr<OutputStreamWrapper> table, bool after)
+{
+  routing->PrintRoutingTable (table);
+  if (after)
+    {
+      held = requestedTen && sends == 0 && acks == 2;
+    }
+}
+
+int RunEdges (Ptr<aodv::RoutingProtocol> routing, Ptr<Node> node, Ptr<Socket> left,
+              Ptr<Socket> right, Ptr<OutputStreamWrapper> table)
+{
+  NS_ABORT_MSG_IF (!routing->TraceConnectWithoutContext ("Tx", MakeCallback (&ControlTx)),
+                   "Cannot connect control trace");
+  NS_ABORT_MSG_IF (!node->GetObject<Ipv4L3Protocol> ()->TraceConnectWithoutContext (
+      "Tx", MakeCallback (&DataTx)), "Cannot connect data trace");
+  Ptr<Socket> source = MakeSocket (node, ORIGIN);
+  const Ipv4Address wrap ("10.2.0.94");
+  Simulator::Schedule (Seconds (15), &SendOffer, left, SEARCH, 10, 100, true, false);
+  Simulator::Schedule (Seconds (15.2), &SendRrep, left, wrap, UINT32_MAX, 0);
+  Simulator::Schedule (Seconds (15.4), &CheckGateway, routing, wrap, LEFT, &initial);
+  Simulator::Schedule (Seconds (15.6), &SendRrep, right, wrap, 0, 180);
+  Simulator::Schedule (Seconds (15.8), &CheckGateway, routing, wrap, RIGHT, &wrapped);
+  Simulator::Schedule (Seconds (16), &SendOffer, left, wrap, UINT32_MAX, 0, false, true);
+  // A real queued datagram starts discovery after the one-second route expires.
+  Simulator::Schedule (Seconds (17), &StartSearch, source);
+  Simulator::Schedule (Seconds (17.04), &CheckSearch, routing, table, false);
+  Simulator::Schedule (Seconds (17.05), &SendOffer, right, SEARCH, 8, 0, false, true);
+  Simulator::Schedule (Seconds (17.15), &CheckSearch, routing, table, true);
+  Simulator::Schedule (Seconds (17.2), &SendRrep, left, SEARCH, 12, 180);
+  Simulator::Stop (Seconds (17.4));
+  Simulator::Run ();
+  routing->PrintRoutingTable (table);
+  const bool wrapOk = initial && wrapped && Gateway (routing, wrap) == RIGHT;
+  const bool released = sends == 1 && Gateway (routing, SEARCH) == LEFT;
+  std::cout << "wrap_ok,requested_ten,acks,held_until_fresh,data_sends,released\n"
+            << wrapOk << ',' << requestedTen << ',' << acks << ',' << held << ','
+            << sends << ',' << released << std::endl;
+  Simulator::Destroy ();
+  return wrapOk && held && released ? 0 : 1;
+}
+
 void Snapshot (Ptr<aodv::RoutingProtocol> routing,
                Ptr<OutputStreamWrapper> stream, bool after)
 {
   for (auto &c : cases)
     {
-      Ipv4Header ip;
-      ip.SetSource (ORIGIN);
-      ip.SetDestination (c.dst);
-      ip.SetProtocol (17);
-      Socket::SocketErrno error = Socket::ERROR_NOTERROR;
-      Ptr<Ipv4Route> route = routing->RouteOutput (Create<Packet> (), ip, 0, error);
-      Ipv4Address gateway ("0.0.0.0");
-      if (route && error == Socket::ERROR_NOTERROR)
-        {
-          gateway = route->GetGateway ();
-        }
+      Ipv4Address gateway = Gateway (routing, c.dst);
       if (after)
         {
           c.after = gateway;
@@ -137,8 +234,12 @@ void Snapshot (Ptr<aodv::RoutingProtocol> routing,
 }
 } // namespace
 
-int main ()
+int main (int argc, char **argv)
 {
+  bool edges = false;
+  CommandLine cmd;
+  cmd.AddValue ("edges", "Check wraparound, acknowledgments and queued discovery", edges);
+  cmd.Parse (argc, argv);
   RngSeedManager::SetSeed (1);
   RngSeedManager::SetRun (1);
   NodeContainer nodes;
@@ -194,6 +295,18 @@ int main ()
   Ptr<Socket> rightSocket = MakeSocket (nodes.Get (2), RIGHT);
   AsciiTraceHelper ascii;
   Ptr<OutputStreamWrapper> table = ascii.CreateFileStream ("routing-tables.txt");
+  if (edges)
+    {
+      // Neither synthetic advertiser has a downstream route. Stop the test
+      // datagram at the chosen next hop so a subsequent RERR cannot erase
+      // the gateway before the final RouteOutput observation.
+      for (unsigned i : {0u, 2u})
+        {
+          Ptr<Ipv4> ip = nodes.Get (i)->GetObject<Ipv4> ();
+          ip->SetForwarding (ip->GetInterfaceForDevice (devices.Get (i)), false);
+        }
+      return RunEdges (routing, nodes.Get (1), leftSocket, rightSocket, table);
+    }
 
   // Allow probes to establish neighbor costs. All first RREPs use LEFT;
   // then send controlled candidate RREPs from RIGHT.

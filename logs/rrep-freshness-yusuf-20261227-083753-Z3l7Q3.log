@@ -1,0 +1,81 @@
+2026-12-27T08:37:53+03:00
+yusuf
+Project: /home/yusuf/Desktop/cmp625_project/CMP625
+8347d916a9d1849274ec4b5fac17e1ea570c399a
+ M docs/PROJECT_LOG.md
+ M ns3/scratch/plr-rrep-freshness-check.cc
+ M ns3/src/aodv/model/aodv-routing-protocol.cc
+ M scripts/run-rrep-freshness-check.sh
+?? logs/build-yusuf-20261227-083444-xo3PQX.log
+?? logs/build-yusuf-20261227-083444-xo3PQX.log.exit-status
+?? logs/build-yusuf-20261227-083722-JWUwLy.log
+?? logs/build-yusuf-20261227-083722-JWUwLy.log.exit-status
+?? logs/build-yusuf-20261227-083747-P8amM7.log
+?? logs/build-yusuf-20261227-083747-P8amM7.log.exit-status
+?? logs/rrep-freshness-yusuf-20261227-083652-DwjXmp.log
+?? logs/rrep-freshness-yusuf-20261227-083652-DwjXmp.log.exit-status
+?? logs/rrep-freshness-yusuf-20261227-083657-GYbNHt.log
+?? logs/rrep-freshness-yusuf-20261227-083657-GYbNHt.log.exit-status
+?? logs/rrep-freshness-yusuf-20261227-083727-2cfweg.log
+?? logs/rrep-freshness-yusuf-20261227-083727-2cfweg.log.exit-status
+?? logs/rrep-freshness-yusuf-20261227-083729-W1hcZk.log
+?? logs/rrep-freshness-yusuf-20261227-083729-W1hcZk.log.exit-status
+?? logs/rrep-freshness-yusuf-20261227-083751-AFvYUI.log
+?? logs/rrep-freshness-yusuf-20261227-083751-AFvYUI.log.exit-status
+?? logs/rrep-freshness-yusuf-20261227-083753-Z3l7Q3.log
+?? results/rrep-freshness-yusuf-20261227-083652-eEBM2a/
+?? results/rrep-freshness-yusuf-20261227-083657-vncJ4E/
+?? results/rrep-freshness-yusuf-20261227-083727-dPbLKk/
+?? results/rrep-freshness-yusuf-20261227-083729-ZFBhHV/
+?? results/rrep-freshness-yusuf-20261227-083751-s3lTld/
++ main --edges
++ require_python310
++ python3 -c '
+import sys
+if sys.version_info[:2] != (3, 10):
+    raise SystemExit("Use Python 3.10 for this baseline; set CMP625_PYTHON to its executable.")
+print(sys.version)
+'
+3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]
++ [[ -d /home/yusuf/Desktop/cmp625_project/CMP625/ns3/build ]]
++ mkdir -p /home/yusuf/Desktop/cmp625_project/CMP625/results
++ local machine stamp run_dir status
+++ hostname
+++ tr -d '\n'
+++ tr -c '[:alnum:]_-' _
++ machine=yusuf
+++ date +%Y%m%d-%H%M%S
++ stamp=20261227-083753
+++ mktemp -d /home/yusuf/Desktop/cmp625_project/CMP625/results/rrep-freshness-yusuf-20261227-083753-XXXXXX
++ run_dir=/home/yusuf/Desktop/cmp625_project/CMP625/results/rrep-freshness-yusuf-20261227-083753-YI8PGK
++ printf 'Results: %s\n' /home/yusuf/Desktop/cmp625_project/CMP625/results/rrep-freshness-yusuf-20261227-083753-YI8PGK
+Results: /home/yusuf/Desktop/cmp625_project/CMP625/results/rrep-freshness-yusuf-20261227-083753-YI8PGK
++ git -C /home/yusuf/Desktop/cmp625_project/CMP625 rev-parse HEAD
++ cd /home/yusuf/Desktop/cmp625_project/CMP625/ns3
++ cp NS3_COMMIT.txt UPSTREAM_COMMIT.txt /home/yusuf/Desktop/cmp625_project/CMP625/results/rrep-freshness-yusuf-20261227-083753-YI8PGK/
++ local arguments=plr-rrep-freshness-check
++ [[ --edges == --edges ]]
++ arguments+=' --edges=1'
++ printf '%s\n' 'plr-rrep-freshness-check --edges=1'
++ NS_LOG='AodvRoutingProtocol=level_all|prefix_time|prefix_node'
++ python3 waf --cwd=/home/yusuf/Desktop/cmp625_project/CMP625/results/rrep-freshness-yusuf-20261227-083753-YI8PGK --run 'plr-rrep-freshness-check --edges=1'
++ status=0
++ printf '%s\n' 0
++ [[ -f /home/yusuf/Desktop/cmp625_project/CMP625/results/rrep-freshness-yusuf-20261227-083753-YI8PGK/summary.csv ]]
++ [[ --edges == --edges ]]
++ tail -n 12 /home/yusuf/Desktop/cmp625_project/CMP625/results/rrep-freshness-yusuf-20261227-083753-YI8PGK/console.log
++17.399999999s -1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x5dfda5ae95f0, 10.2.0.94, +3000000000.0ns)
++17.399999999s -1 [node 1] Updating VALID route
++17.399999999s -1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x5dfda5ae95f0, 10.2.0.3, +3000000000.0ns)
++17.399999999s -1 [node 1] Updating VALID route
++17.399999999s -1 [node 1] AodvRoutingProtocol:RouteOutput(0x5dfda5ae95f0, tos 0x0 DSCP Default ECN Not-ECT ttl 0 id 0 protocol 17 offset (bytes) 0 flags [none] length: 20 10.2.0.2 > 10.2.0.93, 0)
++17.399999999s -1 [node 1] Exist route to 10.2.0.93 from interface 10.2.0.2
++17.399999999s -1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x5dfda5ae95f0, 10.2.0.93, +3000000000.0ns)
++17.399999999s -1 [node 1] Updating VALID route
++17.399999999s -1 [node 1] AodvRoutingProtocol:UpdateRouteLifeTime(0x5dfda5ae95f0, 10.2.0.1, +3000000000.0ns)
++17.399999999s -1 [node 1] Updating VALID route
+wrap_ok,requested_ten,acks,held_until_fresh,data_sends,released
+1,1,2,1,1,1
++ return 0
+++ printf 'Stage exit code: %s\n' 0
+Stage exit code: 0
