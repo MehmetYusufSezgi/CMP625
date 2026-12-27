@@ -12,7 +12,7 @@ Keep this document updated after each project step discussed in this conversatio
 
 ## Current checkpoint
 
-2026-12-27. Milestone 2 functional pilot complete on the home computer. See Steps 26–30, NOMADIC_PILOT.md and NEXT_SESSION.md. Milestone 3 awaits approval.
+2026-12-27. Milestone 3 completed on the home computer. See Steps 34–35 and MILESTONE3_BATCH.md. Awaiting review before formal Milestone 4 analysis.
 
 ## Historical checkpoint
 
@@ -788,3 +788,44 @@ Same revision. Extended ns3/scratch/plr-pilot-audit.h with UDP payload sizes and
 Same revision. Added per-node attribute readback in ns3/scratch/multi-run-power.cc and checks in the runner. Repeated `bash scripts/generate-nomadic.sh` ([log](../logs/nomadic-generation-yusuf-20261227-085607-GFeb5l.log)), compared trace.sha256 with cmp and ran `bash scripts/run-nomadic-pilot.sh results/nomadic-20261227-085607-tvTMt3` ([log](../logs/nomadic-pilot-yusuf-20261227-085609-J26rJM.log), [outputs](../results/pilot-20261227-085609-YxMsmf/)). Exit 0. Both generations produced identical manifests. All 50 attributes per run matched. Replayed flow, position, data, control and summary files matched byte-for-byte.
 
 Investigated 399 insertion warnings per generation in MobileNode.java and Nomadic.java. Added realized-speed reporting to the checker. `python3 scripts/check-nomadic-pilot.py results/pilot-20261227-085609-YxMsmf`, cmp, grep, bash -n and git diff --check passed ([verification](../logs/nomadic-verify-yusuf-20261227-085645-vEDZaN.log)). All nodes moved, max sampled error 1.396e-9 m. Four segments exceeded the nominal maximum. Both weights recorded 372 relay sends and 2398 control sends including seven returning origin rebroadcasts. No observed forwarding change. Documented choices and limitations in NOMADIC_PILOT.md and updated NEXT_SESSION.md. No routing changes. Pause for review before Milestone 3.
+
+### Trend validation run on 2026-12-27T09:25:01+03:00
+
+Host `yusuf`, source `ccdb4b3`. Command `bash scripts/run-trend-check.sh`.
+
+Exit status `0`. [Run evidence](../results/trend-yusuf-20261227-092454-46w32e).
+
+zero (sent, received, fading forwards, steady forwards) `8,8,8,0`.
+
+enabled (sent, received, fading forwards, steady forwards) `8,8,0,8`.
+
+## Step 31 — 2026-12-27 | Milestone 3 preparation and observations
+
+Home computer, development/automated-evaluation, HEAD ccdb4b3 plus local edits. Inspected StatsPacketSource, StatsPacketSink, StatsFlows, StatsHeader, AODV serialization and ETX lookup sites. Added optional application callbacks in ns3/scratch/{multi-run-power.cc,plr-pilot-audit.h} and NS_LOG_INFO observations only in ns3/src/aodv/model/{aodv-neighbor-etx.cc,aodv-routing-protocol.cc}. TrendPenalty is a read-only calculation. No changes to forwarding decisions, formulas or packets. `bash scripts/build-baseline.sh`, `bash scripts/run-trend-check.sh` and `bash scripts/run-rrep-freshness-check.sh` returned 0. See logs at 092447, 092454 and 092501. The automatic trend record above covers the local edits. All 12 metric cases and diamond checks passed. Outcome STALE_RREP_REJECTED. Next exercise the paired workflow.
+
+## Step 32 — 2026-12-27 | Two diagnostic pairs
+
+Same revision. Extended scripts/generate-nomadic.sh with an optional output directory and generator arguments. Added scripts/run-pair.py and scripts/check-pair.py. Commands run from repository root:
+
+- `python3 scripts/run-pair.py --speed 5 10 --run 101 --diagnose` ([pair A](../results/pair-20261227-092542-p5k55lvn/)).
+- `python3 scripts/run-pair.py --speed 15 25 --run 102 --bps 8192 --diagnose` ([pair B](../results/pair-20261227-092601-ctgx16zs/)).
+
+Both exited 0. The second generator started while the first enhanced run was finishing. Timings are approximate. Preserved the actual commands, config, elapsed times, logs, generated inputs and per-arm outputs. Neither model setting produced past-insertion warnings. No changes to BonnMotion. These are feasibility checks, not a speed or load comparison. The original Milestone 2 results are unchanged.
+
+Initial separate `python3 scripts/check-pair.py PAIR` checks failed on literal position CSV equality for both pairs. Inspected diffs, ConstantVelocityMobilityModel::DoGetPosition and ConstantVelocityHelper::Update. The helper accumulates distance at query times. Different events can produce different rounding. Same input trace for both arms, exact IDs and time grids. Largest pairwise deviation 4.23e-11 m. Now check both arms against native waypoints within the prior 1e-4 m tolerance and each other within 1e-6 m. Require exact schedules and offered application IDs and times. Rechecks passed for both. Stored metrics.json in each directory. No missing or duplicate application identifiers among Tx and no duplicate receptions. Next replay A with diagnostics disabled to test observational equivalence.
+
+## Step 33 — 2026-12-27 | Replay, measurement verification and approval checkpoint
+
+Home computer, ccdb4b3 plus local changes. Integrated automatic checking in scripts/run-pair.py. `python3 scripts/run-pair.py --speed 5 10 --run 101` replayed pair A with optional cost diagnostics off (exit 0, [artifacts](../results/pair-20261227-092727-90_lqzci/)). All six CSVs compared per arm and trace hashes matched. Initial recheck found a two-byte size difference from the checker's own newly written status ([failed log](../logs/pair-validation-yusuf-20261227-092804-5uH6Yd.log)). Excluded checker output metadata from pair_bytes in scripts/check-pair.py. Repeated cmp, python3 scripts/check-pair.py, python3 scripts/check-nomadic-pilot.py, git diff --check and bash -n scripts/generate-nomadic.sh successfully ([commands and results](../logs/pair-validation-yusuf-20261227-092813-vF1jvR.log)). Original identical outcome retained. Both diagnostic pairs showed local cost changes, higher delay and more control sends for weight 8. Delivery was unchanged in A and four packets higher in B. See [preparation report](COMPARATIVE_PREPARATION.md), PROPOSED_PAIRS.csv and NEXT_SESSION.md. No batch launched. Await owner review.
+
+## Step 34 — 2026-12-27 | Freeze approved comparative batch and launch
+
+Home computer, development/automated-evaluation, HEAD ccdb4b3dd8b63f0f82af7270265c38e15b9bb4eb plus the reviewed local instrumentation. Owner approved the 40 pairs in PROPOSED_PAIRS.csv. Checked `df -h .`, `git status -sb`, `git diff ccdb4b3 -- ns3/src`, `git diff --check` and SHA-256 hashes against preparation pilot 101. Both AODV files match the reviewed pilot. All production diff lines are diagnostic logging or comments. No routing changes for the batch. Free space 112310173696 bytes at launch.
+
+Added scripts/run-approved-batch.py. Ran `source scripts/common.sh` then `run_logged comparative python3 -u scripts/run-approved-batch.py` at 09:42:47 +03:00. [Preflight, frozen matrix, input hashes, production diff and attempts](../results/batch-20261227-094247-2c06rb0g/) and [execution log](../logs/comparative-yusuf-20261227-094247-mVVpxp.log). The wrapper validates all rows against the approved design and checks frozen hashes before and after each pair. Sequential baseline then enhanced. Retain any failed attempt and investigate separately. Next verify all 80 simulations, summarize paired differences including normalized control overhead and pause before formal analysis.
+
+## Step 35 — 2026-12-27 | Close and verify approved batch
+
+Home computer, ccdb4b3 plus frozen inputs recorded in Step 34. All 40 sequential pairs, 80 simulations, completed from 09:42:47 to 10:07:55 +03:00 in 1508.377 s including per-pair validation. No failed attempt, retry, seed replacement or exclusion. Added scripts/summarize-batch.py and ran `source scripts/common.sh` then `run_logged batch-verification python3 -u scripts/summarize-batch.py results/batch-20261227-094247-2c06rb0g`. Exit 0. All recomputed metrics matched. Verified 20 distinct movement inputs across 40 generations with no warning or speed exception. The per-arm, paired and condition tables contain 80, 40 and 56 data rows respectively.
+
+Used Python hashlib for the evidence manifest and `du -scB1` on the batch and pair directories, logs and new cache directories. Approximately 516.03 MiB allocated including 177.5 MiB caches. `sha256sum --quiet -c results/batch-20261227-094247-2c06rb0g/evidence.sha256` passed for 1764 files. Ran `git diff --check`. Updated docs/MILESTONE3_BATCH.md, PROJECT_LOG.md and NEXT_SESSION.md. [Results, validation, accounting rules and evidence links](MILESTONE3_BATCH.md). Weight 8 mean PDR differences for C1–C4 were −0.286, −0.054, +0.538 and −4.497 percentage points. All outcomes retained. Delay covers successful deliveries only. C4 raw overhead fell while normalized overhead increased. Stop for review before formal analysis.

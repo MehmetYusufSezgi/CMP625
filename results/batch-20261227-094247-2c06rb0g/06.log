@@ -1,0 +1,95 @@
+/home/yusuf/Desktop/cmp625_project/CMP625/results/pair-20261227-094537-8xbxhm3b
+{
+  "mobility": {
+    "warnings": 0,
+    "segments": 855,
+    "minimum": 5.000019939418379,
+    "maximum": 9.992603897492598,
+    "mean_mps": 6.957962284631242,
+    "above_max": 0,
+    "below_min": 0,
+    "max_error_m": 5.372053229140559e-08,
+    "pair_error_m": 3.5950934718225418e-12
+  },
+  "baseline": {
+    "tx": 2395,
+    "rx": 2387,
+    "duplicates": 0,
+    "pdr_pct": 99.66597077244259,
+    "delay_ms": 1.0852072735651457,
+    "control": 2167,
+    "payload_bytes": 23266,
+    "types": {
+      "LPP": 2050,
+      "RREQ": 109,
+      "RREP": 6,
+      "RERR": 2
+    },
+    "bytes_by_type": {
+      "LPP": 20500,
+      "RREQ": 2616,
+      "RREP": 126,
+      "RERR": 24
+    },
+    "origin_rebroadcasts": 2,
+    "diagnostics": {
+      "all_lookups": 125901,
+      "all_eligible": 120975,
+      "all_positive": 0,
+      "all_changed": 0,
+      "RREQ_lookups": 2082,
+      "RREQ_eligible": 2082,
+      "RREQ_positive": 0,
+      "RREQ_changed": 0,
+      "RREQ_path_changed": 0,
+      "RREP_lookups": 6,
+      "RREP_eligible": 6,
+      "RREP_positive": 0,
+      "RREP_changed": 0,
+      "RREP_path_changed": 0
+    },
+    "seconds": 17.194
+  },
+  "enhanced": {
+    "tx": 2395,
+    "rx": 2387,
+    "duplicates": 0,
+    "pdr_pct": 99.66597077244259,
+    "delay_ms": 1.0851067955592804,
+    "control": 2167,
+    "payload_bytes": 23266,
+    "types": {
+      "LPP": 2050,
+      "RREQ": 109,
+      "RREP": 6,
+      "RERR": 2
+    },
+    "bytes_by_type": {
+      "LPP": 20500,
+      "RREQ": 2616,
+      "RREP": 126,
+      "RERR": 24
+    },
+    "origin_rebroadcasts": 2,
+    "diagnostics": {
+      "all_lookups": 125933,
+      "all_eligible": 121011,
+      "all_positive": 68914,
+      "all_changed": 23124,
+      "RREQ_lookups": 2106,
+      "RREQ_eligible": 2106,
+      "RREQ_positive": 1305,
+      "RREQ_changed": 440,
+      "RREQ_path_changed": 440,
+      "RREP_lookups": 6,
+      "RREP_eligible": 6,
+      "RREP_positive": 6,
+      "RREP_changed": 1,
+      "RREP_path_changed": 1
+    },
+    "seconds": 17.25
+  },
+  "wall_seconds": 36.588,
+  "pair_bytes": 7498466
+}
+

@@ -1,0 +1,122 @@
+2026-12-27T09:42:47+03:00
+yusuf
+Project: /home/yusuf/Desktop/cmp625_project/CMP625
+ccdb4b3dd8b63f0f82af7270265c38e15b9bb4eb
+ M docs/NEXT_SESSION.md
+ M docs/PROJECT_LOG.md
+ M ns3/scratch/multi-run-power.cc
+ M ns3/scratch/plr-pilot-audit.h
+ M ns3/src/aodv/model/aodv-neighbor-etx.cc
+ M ns3/src/aodv/model/aodv-routing-protocol.cc
+ M scripts/generate-nomadic.sh
+?? docs/COMPARATIVE_PREPARATION.md
+?? docs/PROPOSED_PAIRS.csv
+?? logs/build-yusuf-20261227-092447-TShQTS.log
+?? logs/build-yusuf-20261227-092447-TShQTS.log.exit-status
+?? logs/comparative-yusuf-20261227-094247-mVVpxp.log
+?? logs/nomadic-generation-yusuf-20261227-092542-VZcT19.log
+?? logs/nomadic-generation-yusuf-20261227-092542-VZcT19.log.exit-status
+?? logs/nomadic-generation-yusuf-20261227-092601-L4B17x.log
+?? logs/nomadic-generation-yusuf-20261227-092601-L4B17x.log.exit-status
+?? logs/nomadic-generation-yusuf-20261227-092727-LjBIKC.log
+?? logs/nomadic-generation-yusuf-20261227-092727-LjBIKC.log.exit-status
+?? logs/pair-validation-yusuf-20261227-092804-5uH6Yd.log
+?? logs/pair-validation-yusuf-20261227-092804-5uH6Yd.log.exit-status
+?? logs/pair-validation-yusuf-20261227-092813-vF1jvR.log
+?? logs/pair-validation-yusuf-20261227-092813-vF1jvR.log.exit-status
+?? logs/rrep-freshness-yusuf-20261227-092501-y8NIjT.log
+?? logs/rrep-freshness-yusuf-20261227-092501-y8NIjT.log.exit-status
+?? logs/trend-check-yusuf-20261227-092454-uW8ixF.log
+?? logs/trend-check-yusuf-20261227-092454-uW8ixF.log.exit-status
+?? results/pair-20261227-092542-p5k55lvn/
+?? results/pair-20261227-092601-ctgx16zs/
+?? results/pair-20261227-092727-90_lqzci/
+?? results/rrep-freshness-yusuf-20261227-092501-1AJ5CU/
+?? results/trend-yusuf-20261227-092454-46w32e/
+?? scripts/check-pair.py
+?? scripts/run-approved-batch.py
+?? scripts/run-pair.py
++ python3 -u scripts/run-approved-batch.py
+results/batch-20261227-094247-2c06rb0g
+2026-12-27T09:42:47+03:00 1 python3 scripts/run-pair.py --speed 5 10 --run 201 --bps 2048 --diagnose
+2026-12-27T09:43:13+03:00 1 0 results/pair-20261227-094247-9l929lgt
+2026-12-27T09:43:13+03:00 2 python3 scripts/run-pair.py --speed 5 10 --run 201 --bps 8192 --diagnose
+2026-12-27T09:43:50+03:00 2 0 results/pair-20261227-094313-8clvldri
+2026-12-27T09:43:50+03:00 3 python3 scripts/run-pair.py --speed 15 25 --run 201 --bps 2048 --diagnose
+2026-12-27T09:44:24+03:00 3 0 results/pair-20261227-094350-84alumry
+2026-12-27T09:44:24+03:00 4 python3 scripts/run-pair.py --speed 15 25 --run 201 --bps 8192 --diagnose
+2026-12-27T09:45:10+03:00 4 0 results/pair-20261227-094424-54yq3cwt
+2026-12-27T09:45:10+03:00 5 python3 scripts/run-pair.py --speed 5 10 --run 202 --bps 2048 --diagnose
+2026-12-27T09:45:37+03:00 5 0 results/pair-20261227-094510-wah4lcfj
+2026-12-27T09:45:37+03:00 6 python3 scripts/run-pair.py --speed 5 10 --run 202 --bps 8192 --diagnose
+2026-12-27T09:46:15+03:00 6 0 results/pair-20261227-094537-8xbxhm3b
+2026-12-27T09:46:15+03:00 7 python3 scripts/run-pair.py --speed 15 25 --run 202 --bps 2048 --diagnose
+2026-12-27T09:46:47+03:00 7 0 results/pair-20261227-094615-idkkg9xg
+2026-12-27T09:46:47+03:00 8 python3 scripts/run-pair.py --speed 15 25 --run 202 --bps 8192 --diagnose
+2026-12-27T09:47:36+03:00 8 0 results/pair-20261227-094647-gxfbuos3
+2026-12-27T09:47:36+03:00 9 python3 scripts/run-pair.py --speed 5 10 --run 203 --bps 2048 --diagnose
+2026-12-27T09:48:12+03:00 9 0 results/pair-20261227-094736-kfzempe_
+2026-12-27T09:48:12+03:00 10 python3 scripts/run-pair.py --speed 5 10 --run 203 --bps 8192 --diagnose
+2026-12-27T09:49:01+03:00 10 0 results/pair-20261227-094812-bsnurm9u
+2026-12-27T09:49:01+03:00 11 python3 scripts/run-pair.py --speed 15 25 --run 203 --bps 2048 --diagnose
+2026-12-27T09:49:40+03:00 11 0 results/pair-20261227-094901-tkvmk1in
+2026-12-27T09:49:40+03:00 12 python3 scripts/run-pair.py --speed 15 25 --run 203 --bps 8192 --diagnose
+2026-12-27T09:50:37+03:00 12 0 results/pair-20261227-094940-66qf41tb
+2026-12-27T09:50:37+03:00 13 python3 scripts/run-pair.py --speed 5 10 --run 204 --bps 2048 --diagnose
+2026-12-27T09:51:10+03:00 13 0 results/pair-20261227-095037-q_5bm1f4
+2026-12-27T09:51:10+03:00 14 python3 scripts/run-pair.py --speed 5 10 --run 204 --bps 8192 --diagnose
+2026-12-27T09:51:56+03:00 14 0 results/pair-20261227-095110-b82b16ml
+2026-12-27T09:51:56+03:00 15 python3 scripts/run-pair.py --speed 15 25 --run 204 --bps 2048 --diagnose
+2026-12-27T09:52:32+03:00 15 0 results/pair-20261227-095156-g1a4r_g_
+2026-12-27T09:52:32+03:00 16 python3 scripts/run-pair.py --speed 15 25 --run 204 --bps 8192 --diagnose
+2026-12-27T09:53:18+03:00 16 0 results/pair-20261227-095232-akurg_sr
+2026-12-27T09:53:18+03:00 17 python3 scripts/run-pair.py --speed 5 10 --run 205 --bps 2048 --diagnose
+2026-12-27T09:53:47+03:00 17 0 results/pair-20261227-095318-colemrl0
+2026-12-27T09:53:47+03:00 18 python3 scripts/run-pair.py --speed 5 10 --run 205 --bps 8192 --diagnose
+2026-12-27T09:54:32+03:00 18 0 results/pair-20261227-095347-9q7op2u1
+2026-12-27T09:54:32+03:00 19 python3 scripts/run-pair.py --speed 15 25 --run 205 --bps 2048 --diagnose
+2026-12-27T09:55:01+03:00 19 0 results/pair-20261227-095432-g99xmdih
+2026-12-27T09:55:01+03:00 20 python3 scripts/run-pair.py --speed 15 25 --run 205 --bps 8192 --diagnose
+2026-12-27T09:55:41+03:00 20 0 results/pair-20261227-095501-y4rtlck8
+2026-12-27T09:55:41+03:00 21 python3 scripts/run-pair.py --speed 5 10 --run 206 --bps 2048 --diagnose
+2026-12-27T09:56:09+03:00 21 0 results/pair-20261227-095541-1qncwm2y
+2026-12-27T09:56:09+03:00 22 python3 scripts/run-pair.py --speed 5 10 --run 206 --bps 8192 --diagnose
+2026-12-27T09:56:53+03:00 22 0 results/pair-20261227-095609-ere_kmus
+2026-12-27T09:56:53+03:00 23 python3 scripts/run-pair.py --speed 15 25 --run 206 --bps 2048 --diagnose
+2026-12-27T09:57:24+03:00 23 0 results/pair-20261227-095653-4pofq56n
+2026-12-27T09:57:24+03:00 24 python3 scripts/run-pair.py --speed 15 25 --run 206 --bps 8192 --diagnose
+2026-12-27T09:58:05+03:00 24 0 results/pair-20261227-095724-jk1zxlvq
+2026-12-27T09:58:05+03:00 25 python3 scripts/run-pair.py --speed 5 10 --run 207 --bps 2048 --diagnose
+2026-12-27T09:58:40+03:00 25 0 results/pair-20261227-095805-xftlyc2b
+2026-12-27T09:58:40+03:00 26 python3 scripts/run-pair.py --speed 5 10 --run 207 --bps 8192 --diagnose
+2026-12-27T09:59:29+03:00 26 0 results/pair-20261227-095840-dhl56si8
+2026-12-27T09:59:29+03:00 27 python3 scripts/run-pair.py --speed 15 25 --run 207 --bps 2048 --diagnose
+2026-12-27T10:00:00+03:00 27 0 results/pair-20261227-095929-gwairmwu
+2026-12-27T10:00:00+03:00 28 python3 scripts/run-pair.py --speed 15 25 --run 207 --bps 8192 --diagnose
+2026-12-27T10:00:43+03:00 28 0 results/pair-20261227-100000-nhlmjziy
+2026-12-27T10:00:43+03:00 29 python3 scripts/run-pair.py --speed 5 10 --run 208 --bps 2048 --diagnose
+2026-12-27T10:01:10+03:00 29 0 results/pair-20261227-100043-vlis3gbe
+2026-12-27T10:01:10+03:00 30 python3 scripts/run-pair.py --speed 5 10 --run 208 --bps 8192 --diagnose
+2026-12-27T10:01:48+03:00 30 0 results/pair-20261227-100110-kip9v0f_
+2026-12-27T10:01:48+03:00 31 python3 scripts/run-pair.py --speed 15 25 --run 208 --bps 2048 --diagnose
+2026-12-27T10:02:19+03:00 31 0 results/pair-20261227-100148-vuav1do6
+2026-12-27T10:02:19+03:00 32 python3 scripts/run-pair.py --speed 15 25 --run 208 --bps 8192 --diagnose
+2026-12-27T10:03:03+03:00 32 0 results/pair-20261227-100219-6ai_ne22
+2026-12-27T10:03:03+03:00 33 python3 scripts/run-pair.py --speed 5 10 --run 209 --bps 2048 --diagnose
+2026-12-27T10:03:38+03:00 33 0 results/pair-20261227-100303-9vci6bay
+2026-12-27T10:03:38+03:00 34 python3 scripts/run-pair.py --speed 5 10 --run 209 --bps 8192 --diagnose
+2026-12-27T10:04:27+03:00 34 0 results/pair-20261227-100338-s5wgespc
+2026-12-27T10:04:27+03:00 35 python3 scripts/run-pair.py --speed 15 25 --run 209 --bps 2048 --diagnose
+2026-12-27T10:04:54+03:00 35 0 results/pair-20261227-100427-fez9zn9m
+2026-12-27T10:04:54+03:00 36 python3 scripts/run-pair.py --speed 15 25 --run 209 --bps 8192 --diagnose
+2026-12-27T10:05:28+03:00 36 0 results/pair-20261227-100454-1__d2aa8
+2026-12-27T10:05:28+03:00 37 python3 scripts/run-pair.py --speed 5 10 --run 210 --bps 2048 --diagnose
+2026-12-27T10:05:54+03:00 37 0 results/pair-20261227-100528-c2tyk0sn
+2026-12-27T10:05:54+03:00 38 python3 scripts/run-pair.py --speed 5 10 --run 210 --bps 8192 --diagnose
+2026-12-27T10:06:31+03:00 38 0 results/pair-20261227-100554-5slacsxo
+2026-12-27T10:06:31+03:00 39 python3 scripts/run-pair.py --speed 15 25 --run 210 --bps 2048 --diagnose
+2026-12-27T10:07:04+03:00 39 0 results/pair-20261227-100631-e1_c5_k_
+2026-12-27T10:07:04+03:00 40 python3 scripts/run-pair.py --speed 15 25 --run 210 --bps 8192 --diagnose
+2026-12-27T10:07:55+03:00 40 0 results/pair-20261227-100704-0ikercdm
+++ printf 'Stage exit code: %s\n' 0
+Stage exit code: 0

@@ -1,0 +1,3 @@
+results 349151232 bytes allocated 332.9765625 MiB
+logs 5820416 bytes allocated 5.55078125 MiB
+generator_caches 186122240 bytes allocated 177.5 MiB

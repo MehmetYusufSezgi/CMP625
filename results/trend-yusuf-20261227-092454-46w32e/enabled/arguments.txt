@@ -1,0 +1,1 @@
+plr-diamond-check --ns3::aodv::RoutingProtocol::TrendWeight=8

@@ -1,0 +1,22 @@
+Waf: Entering directory `/home/yusuf/Desktop/cmp625_project/CMP625/ns3/build'
+Waf: Leaving directory `/home/yusuf/Desktop/cmp625_project/CMP625/ns3/build'
+Build commands will be stored in build/compile_commands.json
+'build' finished successfully (1.552s)
+
+Modules built:
+antenna                   aodv                      applications              
+bridge                    buildings                 config-store              
+core                      csma                      dsdv                      
+dsr                       energy                    fd-net-device             
+internet                  lr-wpan                   lte                       
+mobility                  mpi                       netanim (no Python)       
+network                   olsr                      point-to-point            
+point-to-point-layout     propagation               spectrum                  
+stats                     traffic-control           uan                       
+virtual-net-device        wave                      wifi                      
+wimax                     
+
+Modules not built (see ns-3 tutorial for explanation):
+brite                     click                     openflow                  
+visualizer                
+

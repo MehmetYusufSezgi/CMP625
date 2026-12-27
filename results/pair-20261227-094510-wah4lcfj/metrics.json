@@ -1,0 +1,93 @@
+{
+  "mobility": {
+    "warnings": 0,
+    "segments": 855,
+    "minimum": 5.000019939418379,
+    "maximum": 9.992603897492598,
+    "mean_mps": 6.957962284631242,
+    "above_max": 0,
+    "below_min": 0,
+    "max_error_m": 5.3720324732308665e-08,
+    "pair_error_m": 3.6662903532026344e-12
+  },
+  "baseline": {
+    "tx": 595,
+    "rx": 595,
+    "duplicates": 0,
+    "pdr_pct": 100.0,
+    "delay_ms": 2.4417066117647055,
+    "control": 2173,
+    "payload_bytes": 23410,
+    "types": {
+      "LPP": 2050,
+      "RREQ": 115,
+      "RREP": 6,
+      "RERR": 2
+    },
+    "bytes_by_type": {
+      "LPP": 20500,
+      "RREQ": 2760,
+      "RREP": 126,
+      "RERR": 24
+    },
+    "origin_rebroadcasts": 2,
+    "diagnostics": {
+      "all_lookups": 126283,
+      "all_eligible": 121366,
+      "all_positive": 0,
+      "all_changed": 0,
+      "RREQ_lookups": 2203,
+      "RREQ_eligible": 2201,
+      "RREQ_positive": 0,
+      "RREQ_changed": 0,
+      "RREQ_path_changed": 0,
+      "RREP_lookups": 6,
+      "RREP_eligible": 6,
+      "RREP_positive": 0,
+      "RREP_changed": 0,
+      "RREP_path_changed": 0
+    },
+    "seconds": 12.402
+  },
+  "enhanced": {
+    "tx": 595,
+    "rx": 595,
+    "duplicates": 0,
+    "pdr_pct": 100.0,
+    "delay_ms": 2.4425350941176474,
+    "control": 2175,
+    "payload_bytes": 23458,
+    "types": {
+      "LPP": 2050,
+      "RREQ": 117,
+      "RREP": 6,
+      "RERR": 2
+    },
+    "bytes_by_type": {
+      "LPP": 20500,
+      "RREQ": 2808,
+      "RREP": 126,
+      "RERR": 24
+    },
+    "origin_rebroadcasts": 2,
+    "diagnostics": {
+      "all_lookups": 126347,
+      "all_eligible": 121436,
+      "all_positive": 69141,
+      "all_changed": 23184,
+      "RREQ_lookups": 2222,
+      "RREQ_eligible": 2220,
+      "RREQ_positive": 1355,
+      "RREQ_changed": 448,
+      "RREQ_path_changed": 431,
+      "RREP_lookups": 5,
+      "RREP_eligible": 5,
+      "RREP_positive": 5,
+      "RREP_changed": 1,
+      "RREP_path_changed": 1
+    },
+    "seconds": 12.653
+  },
+  "wall_seconds": 27.124,
+  "pair_bytes": 7089465
+}

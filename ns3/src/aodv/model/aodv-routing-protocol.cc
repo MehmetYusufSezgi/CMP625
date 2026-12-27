@@ -1349,6 +1349,7 @@ RoutingProtocol::RecvRequest (Ptr<Packet> p, Ipv4Address receiver, Ipv4Address s
 
   // Add in RREQ ETX metric for last hop from neighbor to this node
   // Now RREQ contains ETX from origin to this node
+  NS_LOG_INFO ("PLR_PATH,RREQ," << unsigned (rreqHeader.GetEtx ()));
   uint16_t etxLastLink = (uint16_t)m_nbEtx.GetEtxForNeighbor (src); // src is always neighbor, origin maybe isn't, etx
   uint16_t etxRoute = (uint16_t)rreqHeader.GetEtx () + etxLastLink; // cumulative etx
   if (etxRoute >= (uint16_t)NeighborEtx::EtxMaxValue ()) /*etx*/
@@ -1677,6 +1678,7 @@ RoutingProtocol::RecvReply (Ptr<Packet> p, Ipv4Address receiver, Ipv4Address sen
 
   // Add in RREP header ETX metric for last hop from neighbor to this node
   // Now RREP contains ETX from destination to this node
+  NS_LOG_INFO ("PLR_PATH,RREP," << unsigned (rrepHeader.GetEtx ()));
   uint16_t etxLastLink = (uint16_t)m_nbEtx.GetEtxForNeighbor (sender); // sender is always neighbor, destination maybe isn't
   uint16_t etxRoute = etxLastLink + (uint16_t)rrepHeader.GetEtx (); // cumulative ETX for route
   if (etxRoute >= (uint16_t)NeighborEtx::EtxMaxValue ())

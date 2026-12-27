@@ -1,0 +1,1 @@
+2026-12-27T09:42:47+03:00 free_bytes=112310173696 rows=40 diagnostic_only=yes

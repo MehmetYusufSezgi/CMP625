@@ -1,0 +1,70 @@
+2026-12-27T09:28:04+03:00
+yusuf
+Project: /home/yusuf/Desktop/cmp625_project/CMP625
+ccdb4b3dd8b63f0f82af7270265c38e15b9bb4eb
+ M docs/PROJECT_LOG.md
+ M ns3/scratch/multi-run-power.cc
+ M ns3/scratch/plr-pilot-audit.h
+ M ns3/src/aodv/model/aodv-neighbor-etx.cc
+ M ns3/src/aodv/model/aodv-routing-protocol.cc
+ M scripts/generate-nomadic.sh
+?? logs/build-yusuf-20261227-092447-TShQTS.log
+?? logs/build-yusuf-20261227-092447-TShQTS.log.exit-status
+?? logs/nomadic-generation-yusuf-20261227-092542-VZcT19.log
+?? logs/nomadic-generation-yusuf-20261227-092542-VZcT19.log.exit-status
+?? logs/nomadic-generation-yusuf-20261227-092601-L4B17x.log
+?? logs/nomadic-generation-yusuf-20261227-092601-L4B17x.log.exit-status
+?? logs/nomadic-generation-yusuf-20261227-092727-LjBIKC.log
+?? logs/nomadic-generation-yusuf-20261227-092727-LjBIKC.log.exit-status
+?? logs/pair-validation-yusuf-20261227-092804-5uH6Yd.log
+?? logs/rrep-freshness-yusuf-20261227-092501-y8NIjT.log
+?? logs/rrep-freshness-yusuf-20261227-092501-y8NIjT.log.exit-status
+?? logs/trend-check-yusuf-20261227-092454-uW8ixF.log
+?? logs/trend-check-yusuf-20261227-092454-uW8ixF.log.exit-status
+?? results/pair-20261227-092542-p5k55lvn/
+?? results/pair-20261227-092601-ctgx16zs/
+?? results/pair-20261227-092727-90_lqzci/
+?? results/rrep-freshness-yusuf-20261227-092501-1AJ5CU/
+?? results/trend-yusuf-20261227-092454-46w32e/
+?? scripts/check-pair.py
+?? scripts/run-pair.py
++ verify_pairs
++ for w in baseline enhanced
++ for f in application.csv control-ip.csv data-ip.csv positions.csv flows.csv pair-Summary.csv
++ cmp results/pair-20261227-092542-p5k55lvn/baseline/application.csv results/pair-20261227-092727-90_lqzci/baseline/application.csv
++ for f in application.csv control-ip.csv data-ip.csv positions.csv flows.csv pair-Summary.csv
++ cmp results/pair-20261227-092542-p5k55lvn/baseline/control-ip.csv results/pair-20261227-092727-90_lqzci/baseline/control-ip.csv
++ for f in application.csv control-ip.csv data-ip.csv positions.csv flows.csv pair-Summary.csv
++ cmp results/pair-20261227-092542-p5k55lvn/baseline/data-ip.csv results/pair-20261227-092727-90_lqzci/baseline/data-ip.csv
++ for f in application.csv control-ip.csv data-ip.csv positions.csv flows.csv pair-Summary.csv
++ cmp results/pair-20261227-092542-p5k55lvn/baseline/positions.csv results/pair-20261227-092727-90_lqzci/baseline/positions.csv
++ for f in application.csv control-ip.csv data-ip.csv positions.csv flows.csv pair-Summary.csv
++ cmp results/pair-20261227-092542-p5k55lvn/baseline/flows.csv results/pair-20261227-092727-90_lqzci/baseline/flows.csv
++ for f in application.csv control-ip.csv data-ip.csv positions.csv flows.csv pair-Summary.csv
++ cmp results/pair-20261227-092542-p5k55lvn/baseline/pair-Summary.csv results/pair-20261227-092727-90_lqzci/baseline/pair-Summary.csv
++ for w in baseline enhanced
++ for f in application.csv control-ip.csv data-ip.csv positions.csv flows.csv pair-Summary.csv
++ cmp results/pair-20261227-092542-p5k55lvn/enhanced/application.csv results/pair-20261227-092727-90_lqzci/enhanced/application.csv
++ for f in application.csv control-ip.csv data-ip.csv positions.csv flows.csv pair-Summary.csv
++ cmp results/pair-20261227-092542-p5k55lvn/enhanced/control-ip.csv results/pair-20261227-092727-90_lqzci/enhanced/control-ip.csv
++ for f in application.csv control-ip.csv data-ip.csv positions.csv flows.csv pair-Summary.csv
++ cmp results/pair-20261227-092542-p5k55lvn/enhanced/data-ip.csv results/pair-20261227-092727-90_lqzci/enhanced/data-ip.csv
++ for f in application.csv control-ip.csv data-ip.csv positions.csv flows.csv pair-Summary.csv
++ cmp results/pair-20261227-092542-p5k55lvn/enhanced/positions.csv results/pair-20261227-092727-90_lqzci/enhanced/positions.csv
++ for f in application.csv control-ip.csv data-ip.csv positions.csv flows.csv pair-Summary.csv
++ cmp results/pair-20261227-092542-p5k55lvn/enhanced/flows.csv results/pair-20261227-092727-90_lqzci/enhanced/flows.csv
++ for f in application.csv control-ip.csv data-ip.csv positions.csv flows.csv pair-Summary.csv
++ cmp results/pair-20261227-092542-p5k55lvn/enhanced/pair-Summary.csv results/pair-20261227-092727-90_lqzci/enhanced/pair-Summary.csv
++ cmp results/pair-20261227-092542-p5k55lvn/trace/trace.sha256 results/pair-20261227-092727-90_lqzci/trace/trace.sha256
++ for d in results/pair-*
++ python3 scripts/check-pair.py results/pair-20261227-092542-p5k55lvn
++ cmp - results/pair-20261227-092542-p5k55lvn/metrics.json
++ for d in results/pair-*
++ python3 scripts/check-pair.py results/pair-20261227-092601-ctgx16zs
++ cmp - results/pair-20261227-092601-ctgx16zs/metrics.json
++ for d in results/pair-*
++ python3 scripts/check-pair.py results/pair-20261227-092727-90_lqzci
++ cmp - results/pair-20261227-092727-90_lqzci/metrics.json
+- results/pair-20261227-092727-90_lqzci/metrics.json differ: byte 1266, line 62
+++ printf 'Stage exit code: %s\n' 1
+Stage exit code: 1

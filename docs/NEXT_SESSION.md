@@ -15,3 +15,13 @@
 The supplied proposal and dependencies/bonnmotion.zip were recovered. See [Nomadic pilot](NOMADIC_PILOT.md) for commands, settings, results and limitations. Two generations and a same-seed replay matched. All 50 nodes moved, both weights delivered 594/595 with 372 data relay sends and identical control and forwarding observations. Count actual transmissions including returning duplicate RREQs. There was no observable path change in this pilot. Do not infer general equivalence or performance from it.
 
 Review generator insertion warnings and realized speed overshoot before treating configured speeds as bounds. Distinguish the controlled diamond from mobile results. After approval, propose a matched experiment matrix and measurement definitions, address whether candidate ranking changes can be observed, and estimate resources before any larger batch. No Milestone 3 work has started.
+
+## 2026-12-27 — Milestone 3 preparation complete, batch approval pending
+
+Home computer, branch development/automated-evaluation at ccdb4b3 with local preparation edits. The earlier Milestone 2 checkpoint is historical. Read [preparation report](COMPARATIVE_PREPARATION.md), [proposed rows](PROPOSED_PAIRS.csv) and Steps 31–33. Two exploratory pairs and one same-input replay completed. No proposed batch rows executed. Optional NS_LOG observations only in AODV. Run one pair at a time after owner approval. Recheck realized speeds, warnings, endpoint matching, application counters and costs per run. Preserve all results including poor outcomes. Do not count pilots or the replay as batch repetitions.
+
+## 2026-12-27 — Milestone 3 completed, awaiting Milestone 4 approval
+
+This supersedes the earlier pending batch checkpoint. No rerun needed. Home computer, ccdb4b3 plus local changes, no automatic commit or push. Read [Milestone 3 results](MILESTONE3_BATCH.md) and Steps 34–35 in PROJECT_LOG.md. The authoritative batch is results/batch-20261227-094247-2c06rb0g with verification-m2hwcq5j. Its attempts.csv indexes 40 sibling pair directories, all validated on first execution. Preserve those directories, logs, frozen scripts and checksums. Preparation runs 101/102 and the Milestone 2 pilot are separate.
+
+No formal analysis yet. After approval retain the paired run as the unit within each condition, with ten blocks shared across conditions. Delay is conditional on delivery. Preserve both absolute and per-delivery overhead and all results, including C4 blocks 202 and 203. See the approved preparation document for the planned analysis.

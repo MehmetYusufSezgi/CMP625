@@ -1,0 +1,89 @@
+{
+  "mobility": {
+    "warnings": 0,
+    "segments": 622,
+    "minimum": 5.001415172893228,
+    "maximum": 9.971044900295325,
+    "mean_mps": 7.353058250166996,
+    "above_max": 0,
+    "below_min": 0,
+    "max_error_m": 3.7943771996463405e-08,
+    "pair_error_m": 5.916086516325635e-12
+  },
+  "baseline": {
+    "tx": 595,
+    "rx": 593,
+    "duplicates": 0,
+    "pdr_pct": 99.66386554621849,
+    "delay_ms": 0.43929065261382766,
+    "control": 2221,
+    "payload_bytes": 24568,
+    "types": {
+      "LPP": 2050,
+      "RREQ": 159,
+      "RREP": 12
+    },
+    "bytes_by_type": {
+      "LPP": 20500,
+      "RREQ": 3816,
+      "RREP": 252
+    },
+    "origin_rebroadcasts": 6,
+    "diagnostics": {
+      "all_lookups": 127899,
+      "all_eligible": 122980,
+      "all_positive": 0,
+      "all_changed": 0,
+      "RREQ_lookups": 3003,
+      "RREQ_eligible": 2992,
+      "RREQ_positive": 0,
+      "RREQ_changed": 0,
+      "RREQ_path_changed": 0,
+      "RREP_lookups": 12,
+      "RREP_eligible": 12,
+      "RREP_positive": 0,
+      "RREP_changed": 0,
+      "RREP_path_changed": 0
+    },
+    "seconds": 12.22
+  },
+  "enhanced": {
+    "tx": 595,
+    "rx": 592,
+    "duplicates": 0,
+    "pdr_pct": 99.49579831932773,
+    "delay_ms": 0.4345961655405405,
+    "control": 2204,
+    "payload_bytes": 24163,
+    "types": {
+      "LPP": 2050,
+      "RREQ": 143,
+      "RREP": 11
+    },
+    "bytes_by_type": {
+      "LPP": 20500,
+      "RREQ": 3432,
+      "RREP": 231
+    },
+    "origin_rebroadcasts": 5,
+    "diagnostics": {
+      "all_lookups": 127930,
+      "all_eligible": 123002,
+      "all_positive": 53209,
+      "all_changed": 17982,
+      "RREQ_lookups": 3100,
+      "RREQ_eligible": 3090,
+      "RREQ_positive": 1231,
+      "RREQ_changed": 406,
+      "RREQ_path_changed": 406,
+      "RREP_lookups": 11,
+      "RREP_eligible": 11,
+      "RREP_positive": 6,
+      "RREP_changed": 1,
+      "RREP_path_changed": 1
+    },
+    "seconds": 12.385
+  },
+  "wall_seconds": 26.627,
+  "pair_bytes": 7169156
+}

@@ -1,0 +1,14 @@
+{
+  "run": 207,
+  "speed": [
+    5,
+    10
+  ],
+  "nodes": 50,
+  "flows": 5,
+  "seconds": 30,
+  "side": 2000,
+  "bps": 8192,
+  "weight": 8,
+  "diagnose": true
+}

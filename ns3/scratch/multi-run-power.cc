@@ -757,6 +757,12 @@ RoutingExperiment::Run (int argc, char **argv)
       // Sink 
       StatsSinkHelper sink (transportProtocol, sinkReceivingAddress);
       ApplicationContainer sinkApps = sink.Install (vehicles.Get (i));
+      if (pilotAudit)
+        {
+          NS_ABORT_MSG_IF (!sourceApps.Get (0)->TraceConnectWithoutContext ("Tx", MakeCallback (&PilotAudit::Sent, &audit))
+                           || !sinkApps.Get (0)->TraceConnectWithoutContext ("Rx", MakeCallback (&PilotAudit::Received, &audit)),
+                           "Cannot connect application accounting");
+        }
       sinkApps.Start (Seconds (0.0)); // start at the begining and wait for first packet
       sinkApps.Stop (Seconds (netStartupTime+simulationDuration+1)); // stop a bit later then source to receive the last packet
     }

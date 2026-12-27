@@ -1,0 +1,61 @@
+{
+  "mobility": {
+    "warnings": 0,
+    "segments": 1460,
+    "minimum": 15.005699286652558,
+    "maximum": 24.995811250879417,
+    "mean_mps": 19.529096587628032,
+    "above_max": 0,
+    "below_min": 0,
+    "max_error_m": 2.2693260748205226e-07,
+    "pair_error_m": 0.0
+  },
+  "baseline": {
+    "tx": 2395,
+    "rx": 2395,
+    "duplicates": 0,
+    "pdr_pct": 100.0,
+    "delay_ms": 0.2848966154488509,
+    "control": 2050,
+    "payload_bytes": 20500,
+    "types": {
+      "LPP": 2050
+    },
+    "bytes_by_type": {
+      "LPP": 20500
+    },
+    "origin_rebroadcasts": 0,
+    "diagnostics": {
+      "all_lookups": 123938,
+      "all_eligible": 118108,
+      "all_positive": 0,
+      "all_changed": 0
+    },
+    "seconds": 15.684
+  },
+  "enhanced": {
+    "tx": 2395,
+    "rx": 2395,
+    "duplicates": 0,
+    "pdr_pct": 100.0,
+    "delay_ms": 0.2848966154488509,
+    "control": 2050,
+    "payload_bytes": 20500,
+    "types": {
+      "LPP": 2050
+    },
+    "bytes_by_type": {
+      "LPP": 20500
+    },
+    "origin_rebroadcasts": 0,
+    "diagnostics": {
+      "all_lookups": 123938,
+      "all_eligible": 118108,
+      "all_positive": 54288,
+      "all_changed": 36413
+    },
+    "seconds": 15.855
+  },
+  "wall_seconds": 33.563,
+  "pair_bytes": 7379901
+}

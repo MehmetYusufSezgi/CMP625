@@ -4,11 +4,25 @@
 #include "ns3/aodv-module.h"
 #include "ns3/mobility-module.h"
 #include "ns3/internet-module.h"
+#include "ns3/stats-header.h"
 
 namespace ns3 {
 struct PilotAudit
 {
   std::ofstream positions, flows, controls, data;
+  std::ofstream packets;
+
+  void PacketEvent (Ptr<const Packet> packet, int64_t sink)
+  {
+    StatsHeader h;
+    packet->PeekHeader (h);
+    packets << Simulator::Now ().GetNanoSeconds () << ',' << h.GetNodeId () << ','
+            << h.GetApplicationId () << ',' << h.GetSeq () << ',' << sink << ','
+            << h.GetTs ().GetNanoSeconds () << '\n';
+  }
+
+  void Sent (Ptr<const Packet> p) { PacketEvent (p, -1); }
+  void Received (Ptr<const Packet> p, uint32_t node, uint32_t, Address) { PacketEvent (p, node); }
 
   // One row per IPv4 control send, including repeated RREQs. Exclude loopback.
   void ControlSend (Ptr<const Packet> packet, Ptr<Ipv4> ipv4, uint32_t interface)
@@ -62,6 +76,9 @@ struct PilotAudit
     flows.open ("flows.csv");
     controls.open ("control-ip.csv");
     data.open ("data-ip.csv");
+    packets.open ("application.csv");
+    NS_ABORT_MSG_IF (!packets, "Cannot create packet log");
+    packets << "time_ns,source,app,seq,sink,created_ns\n";
     NS_ABORT_MSG_IF (!positions || !flows || !controls || !data, "Cannot create pilot outputs");
     positions.precision (17);
     positions << "time_ns,trace_index,node,x_m,y_m,z_m\n";

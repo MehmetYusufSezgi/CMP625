@@ -1,0 +1,6 @@
+Waf: Entering directory `/home/yusuf/Desktop/cmp625_project/CMP625/ns3/build'
+Waf: Leaving directory `/home/yusuf/Desktop/cmp625_project/CMP625/ns3/build'
+Build commands will be stored in build/compile_commands.json
+'build' finished successfully (1.562s)
+sent,received,fading_forwards,steady_forwards
+8,8,8,0

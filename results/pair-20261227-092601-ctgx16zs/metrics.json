@@ -1,0 +1,93 @@
+{
+  "mobility": {
+    "warnings": 0,
+    "segments": 1763,
+    "minimum": 15.006365912046979,
+    "maximum": 24.992257604233167,
+    "mean_mps": 19.25718083536384,
+    "above_max": 0,
+    "below_min": 0,
+    "max_error_m": 2.5363881513073025e-07,
+    "pair_error_m": 4.229150363244116e-11
+  },
+  "baseline": {
+    "tx": 2395,
+    "rx": 2326,
+    "duplicates": 0,
+    "pdr_pct": 97.11899791231733,
+    "delay_ms": 6.452483637145308,
+    "control": 2705,
+    "payload_bytes": 36093,
+    "types": {
+      "LPP": 2050,
+      "RREQ": 619,
+      "RREP": 33,
+      "RERR": 3
+    },
+    "bytes_by_type": {
+      "LPP": 20500,
+      "RREQ": 14856,
+      "RREP": 693,
+      "RERR": 44
+    },
+    "origin_rebroadcasts": 8,
+    "diagnostics": {
+      "all_lookups": 152491,
+      "all_eligible": 146106,
+      "all_positive": 0,
+      "all_changed": 0,
+      "RREQ_lookups": 11688,
+      "RREQ_eligible": 11639,
+      "RREQ_positive": 0,
+      "RREQ_changed": 0,
+      "RREQ_path_changed": 0,
+      "RREP_lookups": 33,
+      "RREP_eligible": 33,
+      "RREP_positive": 0,
+      "RREP_changed": 0,
+      "RREP_path_changed": 0
+    },
+    "seconds": 23.053
+  },
+  "enhanced": {
+    "tx": 2395,
+    "rx": 2330,
+    "duplicates": 0,
+    "pdr_pct": 97.28601252609603,
+    "delay_ms": 7.745929894420616,
+    "control": 2890,
+    "payload_bytes": 40502,
+    "types": {
+      "LPP": 2050,
+      "RREQ": 791,
+      "RREP": 46,
+      "RERR": 3
+    },
+    "bytes_by_type": {
+      "LPP": 20500,
+      "RREQ": 18984,
+      "RREP": 966,
+      "RERR": 52
+    },
+    "origin_rebroadcasts": 8,
+    "diagnostics": {
+      "all_lookups": 160492,
+      "all_eligible": 154007,
+      "all_positive": 78555,
+      "all_changed": 54081,
+      "RREQ_lookups": 15573,
+      "RREQ_eligible": 15472,
+      "RREQ_positive": 8009,
+      "RREQ_changed": 5642,
+      "RREQ_path_changed": 5641,
+      "RREP_lookups": 45,
+      "RREP_eligible": 45,
+      "RREP_positive": 26,
+      "RREP_changed": 18,
+      "RREP_path_changed": 18
+    },
+    "seconds": 23.462
+  },
+  "wall_seconds": 48.772,
+  "pair_bytes": 9970014
+}

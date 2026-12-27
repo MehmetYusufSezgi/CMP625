@@ -205,6 +205,8 @@ NeighborEtx::CalculateBinaryShiftedEtx (const Etx &etxStruct) const
         x = std::abs (etxStruct.m_rxPower);
       }
       double etxd = std::round (m_b * std::log10 (10.0 / (double)Lpp10bMapToCnt (etxStruct.m_lppMyCnt10bMap) * (1.0+m_a*x) ));
+      // Optional observation only. No sample history is read at weight zero.
+      NS_LOG_INFO ("PLR_BASE," << etxd << "," << (m_trendWeight > 0 && TrendPenalty (etxStruct) > 0));
       if (m_trendWeight > 0)
         {
           etxd += std::round (m_trendWeight * TrendPenalty (etxStruct));
@@ -214,7 +216,7 @@ NeighborEtx::CalculateBinaryShiftedEtx (const Etx &etxStruct) const
           etx = (uint8_t) etxd;
         }
     }
-  //NS_LOG_UNCOND ("ETX binary: " << etx);
+  NS_LOG_INFO ("PLR_LINK," << unsigned (etx));
   return etx;
 }
 
@@ -226,6 +228,7 @@ NeighborEtx::GetEtxForNeighbor (Ipv4Address addr) const
   if (i == m_neighborEtx.end ())
     {
       // No address, ETX -> oo (ETX max value)
+      NS_LOG_INFO ("PLR_LINK," << unsigned (EtxMaxValue ()));
       etx = EtxMaxValue ();
       return etx;
     }
