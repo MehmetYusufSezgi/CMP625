@@ -25,3 +25,7 @@ Home computer, branch development/automated-evaluation at ccdb4b3 with local pre
 This supersedes the earlier pending batch checkpoint. No rerun needed. Home computer, ccdb4b3 plus local changes, no automatic commit or push. Read [Milestone 3 results](MILESTONE3_BATCH.md) and Steps 34–35 in PROJECT_LOG.md. The authoritative batch is results/batch-20261227-094247-2c06rb0g with verification-m2hwcq5j. Its attempts.csv indexes 40 sibling pair directories, all validated on first execution. Preserve those directories, logs, frozen scripts and checksums. Preparation runs 101/102 and the Milestone 2 pilot are separate.
 
 No formal analysis yet. After approval retain the paired run as the unit within each condition, with ten blocks shared across conditions. Delay is conditional on delivery. Preserve both absolute and per-delivery overhead and all results, including C4 blocks 202 and 203. See the approved preparation document for the planned analysis.
+
+## 2026-12-27 — Milestone 4 complete, awaiting review
+
+Supersedes the Milestone 3 handoff. Home computer, committed input 07d4ba2, local analysis outputs uncommitted. Read [formal analysis](STATISTICAL_ANALYSIS.md), Step 36 and results/milestone4/. Reproduce with `bash scripts/analyze-batch.sh`. Use only the verified 80 simulations. Keep both adverse C4 blocks and all other observations. Intervals are pointwise and delay covers successful deliveries only. No simulator or routing changes. Await owner approval before Milestone 5 reporting.

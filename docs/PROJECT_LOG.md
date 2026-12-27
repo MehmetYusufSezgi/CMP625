@@ -12,7 +12,7 @@ Keep this document updated after each project step discussed in this conversatio
 
 ## Current checkpoint
 
-2026-12-27. Milestone 3 completed on the home computer. See Steps 34–35 and MILESTONE3_BATCH.md. Awaiting review before formal Milestone 4 analysis.
+2026-12-27. Milestone 4 complete on the home computer. See Step 36 and STATISTICAL_ANALYSIS.md. Awaiting review before Milestone 5.
 
 ## Historical checkpoint
 
@@ -829,3 +829,9 @@ Added scripts/run-approved-batch.py. Ran `source scripts/common.sh` then `run_lo
 Home computer, ccdb4b3 plus frozen inputs recorded in Step 34. All 40 sequential pairs, 80 simulations, completed from 09:42:47 to 10:07:55 +03:00 in 1508.377 s including per-pair validation. No failed attempt, retry, seed replacement or exclusion. Added scripts/summarize-batch.py and ran `source scripts/common.sh` then `run_logged batch-verification python3 -u scripts/summarize-batch.py results/batch-20261227-094247-2c06rb0g`. Exit 0. All recomputed metrics matched. Verified 20 distinct movement inputs across 40 generations with no warning or speed exception. The per-arm, paired and condition tables contain 80, 40 and 56 data rows respectively.
 
 Used Python hashlib for the evidence manifest and `du -scB1` on the batch and pair directories, logs and new cache directories. Approximately 516.03 MiB allocated including 177.5 MiB caches. `sha256sum --quiet -c results/batch-20261227-094247-2c06rb0g/evidence.sha256` passed for 1764 files. Ran `git diff --check`. Updated docs/MILESTONE3_BATCH.md, PROJECT_LOG.md and NEXT_SESSION.md. [Results, validation, accounting rules and evidence links](MILESTONE3_BATCH.md). Weight 8 mean PDR differences for C1–C4 were −0.286, −0.054, +0.538 and −4.497 percentage points. All outcomes retained. Delay covers successful deliveries only. C4 raw overhead fell while normalized overhead increased. Stop for review before formal analysis.
+
+## Step 36 — 2026-12-27 | Formal paired analysis
+
+Home computer, HEAD 07d4ba2b69bcf764793d2fa67f3d8df2caa676d8. Verified the committed Milestone 3 evidence manifest with sha256sum --quiet -c. Added scripts/analyze-batch.py and scripts/analyze-batch.sh, results/milestone4/ tables and figures, docs/STATISTICAL_ANALYSIS.md, and updated PROJECT_LOG and NEXT_SESSION. The default Python imports mixed NumPy 2 with incompatible system extensions. Used PYTHONPATH=/usr/lib/python3/dist-packages and python3 -s locally (NumPy 1.21.5, SciPy 1.8.0, Matplotlib 3.5.1). No installation.
+
+Ran `bash scripts/analyze-batch.sh` twice, adjusting tick density after inspecting PDF renders with pdftoppm and montage. Both returned 0 ([initial](../logs/formal-analysis-yusuf-20261227-102254-Nlrw54.log), [final](../logs/formal-analysis-yusuf-20261227-102308-nRWvZ1.log)). Reconciled 80 arms, 40 differences per metric, 24 paired t intervals and all 50 C4 flow pairs. No simulations or exclusions. All delivery and overhead intervals cover zero. C1 and C4 delivered-packet delay intervals are above zero, subject to multiplicity and small-sample limitations. C4 blocks 202 and 203 account for 961 of 1077 net fewer deliveries. See the [analysis](STATISTICAL_ANALYSIS.md). Stop for review before Milestone 5.
