@@ -12,6 +12,14 @@ print(sys.version)
 '
 }
 
+project_revision() {
+    if [[ -e "$CMP625_ROOT/.git" ]]; then
+        git -C "$CMP625_ROOT" rev-parse "$@" HEAD
+    else
+        printf '%s\n' 'unavailable (source export)'
+    fi
+}
+
 run_logged() {
     local label=$1
     shift
@@ -28,8 +36,10 @@ run_logged() {
         date -Is
         hostname
         printf 'Project: %s\n' "$CMP625_ROOT"
-        git -C "$CMP625_ROOT" rev-parse HEAD
-        git -C "$CMP625_ROOT" status --short
+        project_revision
+        if [[ -e "$CMP625_ROOT/.git" ]]; then
+            git -C "$CMP625_ROOT" status --short
+        fi
         set -x
         "$@"
     ) 2>&1 | tee "$log"

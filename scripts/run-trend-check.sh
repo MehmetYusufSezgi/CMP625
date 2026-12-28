@@ -8,7 +8,7 @@ output=$(mktemp -d "$CMP625_ROOT/results/trend-$(hostname)-$(date +%Y%m%d-%H%M%S
 main() {
     require_python310
     printf 'Results: %s\n' "$output"
-    git -C "$CMP625_ROOT" rev-parse HEAD > "$output/project-commit.txt"
+    project_revision > "$output/project-commit.txt"
     cd "$CMP625_ROOT/ns3"
     cp NS3_COMMIT.txt UPSTREAM_COMMIT.txt "$output/"
     # The full build also refreshes exported ns3/ headers on an existing checkout.
@@ -63,7 +63,8 @@ status=$?
 printf '%s\n' "$status" > "$output/exit-status.txt"
 {
     printf '\n### Trend validation run on %s\n\n' "$(date -Is)"
-    printf 'Host `%s`, source `%s`. Command `bash scripts/run-trend-check.sh`.\n\n'         "$(hostname)" "$(git -C "$CMP625_ROOT" rev-parse --short HEAD)"
+    printf 'Host `%s`, source `%s`. Command `bash scripts/run-trend-check.sh`.\n\n' \
+        "$(hostname)" "$(project_revision --short)"
     printf 'Exit status `%s`. [Run evidence](../%s).\n' "$status" "${output#"$CMP625_ROOT/"}"
     for name in zero enabled; do
         if [[ -f "$output/$name/console.log" ]]; then
