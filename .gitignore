@@ -9,7 +9,15 @@
 __pycache__/
 *.pyc
 
-# Large generated simulation traces; keep small CSV results and logs
+# Logs and new simulation run directories
+/logs/
+/results/*/
+!/results/batch-20261227-094247-2c06rb0g/
+!/results/milestone4/
+!/results/trend-checkpoint/
+/results/batch-20261227-094247-2c06rb0g/verification-*/
+
+# Large generated simulation traces
 /results/**/*.pcap
 /results/**/*.tr
 /results/**/*.xml

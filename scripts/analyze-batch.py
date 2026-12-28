@@ -15,6 +15,7 @@ from scipy.stats import t, sem
 root = Path(__file__).resolve().parents[1]
 batch = root/'results/batch-20261227-094247-2c06rb0g'
 verified = batch/'verification-m2hwcq5j'
+inputs = batch/'analysis-inputs'
 out = root/'results/milestone4'
 out.mkdir(exist_ok=True)
 conditions = ['C1','C2','C3','C4']
@@ -53,7 +54,7 @@ check(len(arms)==80 and len(delta)==40, 'Repeated identifiers')
 for a in attempts:
     key = a['condition'],int(a['run'])
     check(a['status']=='0' and delta[key]['directory']==a['directory'], 'Unvalidated pair')
-    data = json.loads((root/a['directory']/'metrics.json').read_text())
+    data = json.loads((inputs/Path(a['directory']).name/'metrics.json').read_text())
     for w, label in [(0,'baseline'),(8,'enhanced')]:
         r = arms[(*key,w)]
         m = data[label]
@@ -83,7 +84,7 @@ save('paired.csv',paired)
 # Reconstruct each C4 flow from source attempts and first matching sink arrivals.
 flows = []
 for i in blocks:
-    folder = root/delta['C4',i]['directory']
+    folder = inputs/Path(delta['C4',i]['directory']).name
     events = []
     for arm,w in [('baseline',0),('enhanced',8)]:
         sent,received = set(),set()

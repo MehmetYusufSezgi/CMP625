@@ -1,6 +1,6 @@
 # Baseline setup on Ubuntu 22.04
 
-The previously working host and the new work computer both use Ubuntu 22.04.5, Python 3.10.12 and G++ 11.4.0. The simulator is ns-3.29 with the earlier published PLR-ETX implementation. The proposed signal-trend penalty is not implemented yet.
+The two project computers used Ubuntu 22.04.5, Python 3.10.12 and G++ 11.4.0. The simulator is based on ns-3.29 and the earlier published PLR-ETX implementation. The project adds a selectable signal-trend penalty and an RREP freshness correction.
 
 ## Install dependencies
 
@@ -37,9 +37,9 @@ Run package-install, inspection, Git and other manual commands in the new shell.
 
 After each meaningful step, update `docs/PROJECT_LOG.md` with the date, purpose, exact command or script, observed result, errors/fixes, relevant log/result paths and next action. Distinguish completed work from planned commands. Keep failed-attempt logs and record the source revision and parameters for experiments. Historical steps written as pending describe their state at that time; later numbered entries record their completion.
 
-Track `ns3/` source files, scripts, documentation, settings and selected small logs/CSV results in this repository. Ignore generated binaries, Waf caches and large traces using `.gitignore`. Build separately on each computer. Keep upstream license files/headers with imported source.
+Track `ns3/` source files, scripts, documentation, settings and curated analysis inputs and outputs. Git ignores generated binaries, Waf caches, new run directories and terminal logs. Build separately on each computer. Keep upstream license files and headers with imported source.
 
-After the initial source setup and successful checks, review `git status` and commit the source tree and relevant evidence, including the small files under `results/`. This makes subsequent source edits and the trend extension available on both computers. A fresh clone that already includes `ns3/` can go straight to the build script.
+A fresh clone that already includes `ns3/` can go straight to the build script. See the [batch record](MILESTONE3_BATCH.md#verification-and-preservation) for the archived logs and original simulation outputs.
 
 Before working on the other computer, commit and push intended changes; on that computer, pull the branch before editing. Local source edits must be committed to travel between computers. The scripts deliberately do not commit, push, change system Python or install packages automatically.
 
@@ -58,4 +58,4 @@ The expected summary is `results/smoke-*/plr-smoke-Summary.csv`. The script chec
 
 The first source is the official ns-3.29 tag. The second accompanies Jevtic and Malnar's 2019 IEEE Access work. The 2024 PeerJ supplement previously inspected contained stock AODV model files, so it did not establish an exact copy of that paper's evaluated implementation. Document this earlier baseline explicitly; do not claim exact reproduction of the 2024 paper's experiments.
 
-Next project work: audit represented link/path costs and route-update rules, validate a controlled multihop case, then implement and test the selectable signal-trend penalty.
+See the [multihop validation](MULTIHOP_VALIDATION.md) and [final paired analysis](STATISTICAL_ANALYSIS.md) for the subsequent project results.

@@ -1,6 +1,6 @@
 # Milestone 3 preparation — 2026-12-27
 
-**Proposed batch pending owner approval.** [Exact 40-pair plan](PROPOSED_PAIRS.csv). No proposed batch row has been executed.
+This document records the preparation and pilot runs. See the [completed batch](MILESTONE3_BATCH.md) and [exact 40-pair plan](PROPOSED_PAIRS.csv).
 
 ## Design
 
@@ -26,10 +26,9 @@ Use Python 3.10, the existing debug build and the supplied BonnMotion 3.0.1 arch
 ```bash
 bash scripts/build-baseline.sh
 python3 scripts/run-pair.py --speed 5 10 --run 101 --diagnose
-python3 scripts/check-pair.py results/pair-20261227-092542-p5k55lvn
 ```
 
-The last command rechecks saved pilot A. Use --help for node count, side length, duration, flow count, bit rate and enabled weight overrides. The generator retains its original no-argument pilot settings. The runner calls it with a new destination and explicit model arguments. Raw application, IP, position, schedule and control CSVs, generator output, checksums, source revision, commands and elapsed times accompany metrics.json. The root console and exit status cover generation. Each arm has separate logs and status. The runner now checks both arms automatically. For the two first diagnostic pairs the checker was run separately.
+Use `--help` for node count, side length, duration, flow count, bit rate and enabled weight overrides. The generator retains its original no-argument pilot settings. The runner calls it with a new destination and explicit model arguments. Raw application, IP, position, schedule and control CSVs, generator output, checksums, source revision, commands and elapsed times accompany metrics.json. The root console and exit status cover generation. Each arm has separate logs and status. The runner checks both arms automatically. To recheck saved pilot A, use `python3.10 scripts/check-pair.py results/pair-20261227-092542-p5k55lvn` from the [evidence checkout](MILESTONE3_BATCH.md#verification-and-preservation).
 
 ## Measurement rules
 
@@ -39,7 +38,7 @@ The last command rechecks saved pilot A. Use --help for node count, side length,
 
 ## Observations and limits
 
-[Pair A](../results/pair-20261227-092542-p5k55lvn/metrics.json) used block 101, slower groups and 2048 bps. [Pair B](../results/pair-20261227-092601-ctgx16zs/metrics.json) used block 102, faster groups and 8192 bps. [A replay](../results/pair-20261227-092727-90_lqzci/metrics.json) disabled cost logging. [Checks](../logs/pair-validation-yusuf-20261227-092813-vF1jvR.log) confirmed identical per-arm application, control, forwarding, position, schedule and summary files across A and its replay.
+[Pair A](https://github.com/MehmetYusufSezgi/CMP625/blob/3b14f027b6ceea808a602fba7a81b270a326f247/results/pair-20261227-092542-p5k55lvn/metrics.json) used block 101, slower groups and 2048 bps. [Pair B](https://github.com/MehmetYusufSezgi/CMP625/blob/3b14f027b6ceea808a602fba7a81b270a326f247/results/pair-20261227-092601-ctgx16zs/metrics.json) used block 102, faster groups and 8192 bps. [A replay](https://github.com/MehmetYusufSezgi/CMP625/blob/3b14f027b6ceea808a602fba7a81b270a326f247/results/pair-20261227-092727-90_lqzci/metrics.json) disabled cost logging. [Checks](https://github.com/MehmetYusufSezgi/CMP625/blob/3b14f027b6ceea808a602fba7a81b270a326f247/logs/pair-validation-yusuf-20261227-092813-vF1jvR.log) confirmed identical per-arm application, control, forwarding, position, schedule and summary files across A and its replay.
 
 | Pair, weight | Delivered / sent | PDR % | Mean ms | Control sends | Payload B | Origin rebroadcasts |
 |---|---:|---:|---:|---:|---:|---:|

@@ -1,9 +1,11 @@
 # CMP625
 
-Course project: evaluating a bounded signal-trend penalty added to AODV-PLR routing in ns-3.
+Course project evaluating a bounded signal-trend penalty in AODV-PLR routing using ns-3. The controlled evaluation covered 80 simulations. The paired analysis found no consistent improvement in delivery or routing overhead with the tested penalty.
 
-- [Setup and work on both computers](docs/SETUP.md)
-- [Project log, verified results and pending work](docs/PROJECT_LOG.md)
+- [Final analysis and figures](docs/STATISTICAL_ANALYSIS.md)
+- [Batch design, verification and raw evidence](docs/MILESTONE3_BATCH.md)
+- [Setup and simulator checks](docs/SETUP.md)
+- [Project log](docs/PROJECT_LOG.md)
 - [Ara sunum için Türkçe çalışma notları](docs/PRESENTATION_RECAP_TR.md)
 
 On Ubuntu 22.04 with Python 3.10 and the dependencies listed in the setup guide, run these separately from the repository root:
@@ -14,6 +16,6 @@ bash scripts/build-baseline.sh
 bash scripts/run-smoke.sh
 ```
 
-Each script saves a separate dated log under `logs/`. The source appears in `ns3/`; generated build files stay local to each computer. On this milestone branch the selectable trend prototype is implemented. After building, run `bash scripts/run-trend-check.sh` to test the metric and compare actual forwarding on two available paths.
+The simulator source is under `ns3/`. Build files, new run directories and dated logs stay local. After building, run `bash scripts/run-trend-check.sh` to check the metric and compare forwarding on two available paths.
 
-For manual commands, start a recorded shell with `bash scripts/start-session.sh` and type `exit` when finished. Keep step explanations in `docs/PROJECT_LOG.md`; commit the relevant `logs/` and small `results/` files with the code.
+Run `bash scripts/analyze-batch.sh` to regenerate the final tables and figures from the included inputs. The [full evaluation evidence](https://github.com/MehmetYusufSezgi/CMP625/tree/3b14f027b6ceea808a602fba7a81b270a326f247) includes the original run logs and packet-level outputs.

@@ -1,1 +1,0 @@
-scripts/run-pair.py --speed 15 25 --run 204 --bps 8192 --diagnose
